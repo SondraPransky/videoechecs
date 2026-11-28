@@ -19,7 +19,7 @@ Les e-mails 01 à 17, 29, 30 et 65 à 122 remplacent des modèles existants du s
 
 ## 1. Intégration
 
-1. **Héberger `emails-ee/img/`** et remplacer `[URL_IMAGES]` par son adresse dans les 32 fichiers.
+1. **Héberger `emails-ee/img/`** et remplacer `[URL_IMAGES]` par son adresse dans tous les fichiers.
 2. **Variables** : chaque `[VARIABLE]` est remplacée par la donnée correspondante (§ 3). Aucune ne doit partir telle quelle : valeur par défaut ou pas d'envoi.
 3. **Expéditeur** : « Europe Échecs » ; « Le service abonnement » signe les e-mails 10, 16, 29 et 30. Adresse de réponse lue par une personne.
 4. **Délivrabilité (1)** : domaine d'envoi authentifié SPF, DKIM, DMARC ; en-têtes `List-Unsubscribe` et `List-Unsubscribe-Post`
@@ -65,7 +65,7 @@ après le 27 sans clic sur « Oui, je reste », plus d'e-mails d'information (le
 
 | Source | Variables |
 |---|---|
-| Compte | `[PSEUDO]`, `[CODE_ACTIVATION]`, `[GESTIONNAIRE]` (pseudo du gestionnaire), `[SERVICES_MULTICOMPTE]`, `[DATE_SUPPRESSION]`, `[HEURE_SUPPRESSION]` (GMT) |
+| Compte | `[PSEUDO]`, `[CODE_ACTIVATION]`, `[GESTIONNAIRE]` (pseudo du gestionnaire), `[SERVICES_MULTICOMPTE]`, `[DATE_SUPPRESSION]`, `[HEURE_SUPPRESSION]` (heure de Paris) |
 | Abonnement | `[SERVICE]` et `[PACK]` (nom de la formule, ex. « Pack Intégral »), `[DATE_FIN]`, `[MONTANT]`, `[MOIS]`, `[DATE_PROCHAIN_PAIEMENT]`, `[MOYEN_PAIEMENT]` (« Carte •••• 4242 »), `[CARTE_4_CHIFFRES]`, `[MOIS_EXPIRATION]` |
 | Passage à l'année (23), selon la formule | Pack Jeu+ : `[PRIX_MENSUEL]` = « 4,90 € par mois », `[PRIX_ANNUEL]` = « 39,90 € pour 1 an », `[PRIX_2ANS]` = « 59,90 € », `[ECONOMIE]` = « 18,90 € ». Pack Intégral : « 11,90 € par mois », « 99,90 € pour 1 an », « 149,90 € », « 42,90 € » |
 | Commande | `[NUMERO_COMMANDE]`, `[PRODUIT]`, `[QUANTITE]`, `[PRIX_LIGNE]` (une ligne par produit), `[FRAIS_PORT]` (ligne affichée seulement s'ils dépassent 0 €), `[TOTAL]` |
@@ -76,7 +76,7 @@ après le 27 sans clic sur « Oui, je reste », plus d'e-mails d'information (le
 **Liens** (`[LIEN_…]`) : `ACTIVATION`, `MOT_DE_PASSE`, `CONNEXION`, `MES_SERVICES`, `MOYEN_PAIEMENT` (mise à jour de la carte), `ABONNEMENTS` (page des formules),
 `ZONE_DE_JEU`, `ENTRAINEMENT_TACTIQUE`, `VIDEOS`, `VIDEO_1..4`, `REVUE`, `AIDE`, `CARTE_CADEAU_PDF`, `PREFERENCES`, `DESINSCRIPTION`, `RESTER_ABONNE` (27 : confirme l'envoi des e-mails).
 Liens fixes déjà écrits : page des tarifs, tarifs de la revue, activation d'un code cadeau, boutique.echecs.com.
-Ajouter `utm_source=email&utm_medium=email&utm_campaign=ee-<nom du fichier>`. Ces tableaux couvrent toutes les variables des 32 e-mails.
+Ajouter `utm_source=email&utm_medium=email&utm_campaign=ee-<nom du fichier>`. La liste complète des variables est dans `_emails-ee_variables.txt`.
 
 ## 4. Miniatures des vidéos (e-mail 28)
 
