@@ -147,6 +147,20 @@ correspondance modèle par modèle dans `EMAILS-EE.md`. Les doublons du site son
 - 117 (invitation de parrainage) part vers une personne **sans compte** : son pied dit « … car [EMAIL_PARRAIN] vous a invité » (champ `pourquoi`), avec le lien de désinscription.
 - 108 : la réponse passe par l'e-mail, comme aujourd'hui ; à revoir (l'adresse de l'expéditeur est dévoilée au destinataire).
 
+## 4 sexies. Gabarits, diagrammes et notation figurine (validés le 28 novembre 2026)
+
+- **Trois gabarits**, déjà appliqués dans les fichiers HTML : *standard* (grand bandeau marine, damier, pièce) pour la plupart des e-mails ;
+  *compact* pour les notifications fréquentes (79 à 114) ; *revue* pour l'éditorial (28, 33, 42, 43, police Merriweather en plus de Signika).
+  Rien à faire de plus : chaque fichier contient déjà son gabarit.
+- **Diagrammes (79, 81)** : `[URL_IMAGE_POSITION]` est une image de la position générée par le site, 640 px de côté environ, en JPEG ou PNG :
+  cases claires `#EAF0FA`, cases foncées `#8FB3E0`, cases de départ et d'arrivée du dernier coup teintées de jaune `#FAE361`, coordonnées (1 à 8, a à h) en gris-bleu `#5A6480`,
+  pièces du jeu de la zone de jeu. Blancs en bas pour le joueur qui a les Blancs, Noirs en bas pour celui qui a les Noirs. 81 : la position finale, et `[DERNIER_COUP]` (ex. « 4. ♕xf7# »).
+  Les aperçus montrent le rendu attendu (`apercus/`, positions vérifiées : partie espagnole après 3…a6 ; mat du berger 4. Dxf7#).
+- **Notation figurine** dans `[LISTE_COUPS]` et `[DERNIER_COUP]` : ♔ Roi, ♕ Dame, ♖ Tour, ♗ Fou, ♘ Cavalier (U+2654 à U+2658), chacun suivi de U+FE0E (affichage texte et non émoji) ;
+  pas de figurine pour le pion. Entourer chaque figurine de
+  `<span style="font-size:1.2em;line-height:1;font-weight:700;font-family:'Segoe UI Symbol','Apple Symbols','DejaVu Sans',sans-serif">…</span>` pour un rendu net sur Gmail, iPhone et Outlook.
+  Exemple : `1. e4 e5 2. ♘f3 ♘c6 3. ♗b5 a6`.
+
 ## 5. Points à trancher avant la mise en service
 
 - **Mot de passe** : choisi par l'utilisateur à la création, il n'est plus dans aucun e-mail. À confirmer pour le 02 : comment le membre d'une offre multicompte choisit-il le sien ?

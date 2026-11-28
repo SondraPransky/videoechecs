@@ -5,6 +5,37 @@ S_COMPTE, S_DIFFERE, S_TOURNOIS, S_EVENEMENTS = "Compte · suite", "Jeu en diff�
 S_FAIRPLAY, S_COMMU, S_SUPPORT, S_PREDI, S_PARRAIN = "Fair-play", "Communauté", "Support", "PrediChess", "Parrainage"
 INFO_SITE = " · modèle actuel du site"
 
+# Coups en notation figurine : ♔ ♕ ♖ ♗ ♘ (U+2654 à U+2658, suivis de U+FE0E pour éviter l'affichage en émoji), le pion sans figurine
+_FIGURINES = {"R": "♔", "D": "♕", "T": "♖", "F": "♗", "C": "♘"}
+def FIG(coups):
+    return re.sub(r"(?<![A-Za-z])([RDTFC])(?=[a-h1-8x])", lambda m: '<span style="font-size:1.2em;line-height:1;font-weight:700;font-family:\'Segoe UI Symbol\',\'Apple Symbols\',\'DejaVu Sans\',sans-serif">' + _FIGURINES[m.group(1)] + '︎</span>', coups)
+
+# Diagrammes d'exemple, dessinés comme le site devra les générer (cases bleues, dernier coup en jaune, coordonnées) ; positions vérifiées
+def _diagramme(fen, nom, depuis, vers, cote=640):
+    from PIL import Image as _Im, ImageDraw as _Dr, ImageFont as _Fo
+    cl, fo, hl = (234, 240, 250), (143, 179, 224), (250, 227, 97)
+    m = 36; case = (cote - m) // 8; W = case * 8 + m
+    im = _Im.new("RGB", (W, W + m), (255, 255, 255)); d = _Dr.Draw(im)
+    try: f = _Fo.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    except Exception: f = _Fo.load_default()
+    for r in range(8):
+        for c in range(8):
+            col = fo if (r + c) % 2 else cl
+            if "abcdefgh"[c] + str(8 - r) in (depuis, vers): col = tuple(int(a * .45 + b * .55) for a, b in zip(col, hl))
+            d.rectangle([m + c * case, r * case, m + (c + 1) * case - 1, (r + 1) * case - 1], fill=col)
+    for r, ligne in enumerate(fen.split()[0].split("/")):
+        c = 0
+        for ch in ligne:
+            if ch.isdigit(): c += int(ch); continue
+            pi = _Im.open(ICI / f"assets/pieces/{'w' if ch.isupper() else 'b'}{ch.upper()}.png").convert("RGBA").resize((case, case), _Im.LANCZOS)
+            im.paste(pi, (m + c * case, r * case), pi); c += 1
+    for i in range(8):
+        d.text((10, i * case + case // 2 - 12), str(8 - i), fill=(90, 100, 128), font=f)
+        d.text((m + i * case + case // 2 - 7, W + 4), "abcdefgh"[i], fill=(90, 100, 128), font=f)
+    im.save(APER / "img" / nom, quality=90)
+_diagramme("r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4", "position-79.jpg", "a7", "a6")   # partie espagnole, les Noirs viennent de jouer a6
+_diagramme("r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", "position-81.jpg", "h5", "f7")   # mat du berger, 4. Dxf7#
+
 def lignes_partie():   # la partie en cours : joueurs et coups (une ligne par coup, à dupliquer)
     return ('<!-- COUPS : une ligne par coup -->' f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 22px;border:1px solid #e4e1d8;border-radius:12px">'
             f'<tr><td style="padding:12px 16px;font:bold 14px {SANS};color:{C["texte"]};border-bottom:1px solid #e4e1d8">[BLANCS] (Blancs) · [NOIRS] (Noirs)</td></tr>'
@@ -92,6 +123,7 @@ mail(id="78-newsletter-confirmer", cat=P_NEWS, marketing=False, quand="Pour mett
 # ---------- Jeu en différé ----------
 mail(id="79-differe-coup-joue", cat=S_DIFFERE, marketing=False, quand="À chaque coup de l'adversaire dans une partie en différé (jeudiffcoupjoue)" + INFO_SITE,
      objet="[ADVERSAIRE] a joué : à vous !", pre="Votre partie commencée le [DATE_DEBUT] continue. Voyez la nouvelle position et jouez votre coup.", sur="Jeu en différé", titre="À vous | de jouer !",
+     exemples={"URL_IMAGE_POSITION": "img/position-79.jpg", "LISTE_COUPS": FIG("1. e4 e5 2. Cf3 Cc6 3. Fb5 a6")},
      corps=[para("Bonjour [PSEUDO], <b>[ADVERSAIRE]</b> a joué un coup dans votre partie commencée le [DATE_DEBUT]."),
             '<a href="[LIEN_PARTIE]"><img src="[URL_IMAGE_POSITION]" width="300" alt="La nouvelle position" style="display:block;width:300px;max-width:100%;height:auto;border:0;border-radius:10px;margin:0 auto 18px"></a>',
             bouton("Jouer mon coup", "[LIEN_PARTIE]"), lignes_partie()])
@@ -102,7 +134,10 @@ mail(id="80-differe-partie-commencee", cat=S_DIFFERE, marketing=False, quand="Au
             bouton("Voir la partie", "[LIEN_PARTIE]")])
 mail(id="81-differe-partie-terminee", cat=S_DIFFERE, marketing=False, quand="À la fin d'une partie en différé (jeudiffpartietermine)" + INFO_SITE,
      objet="Partie en différé terminée contre [ADVERSAIRE] : [RESULTAT]", pre="[BLANCS] – [NOIRS], [RESULTAT] ([RAISON_FIN]).", sur="Jeu en différé", titre="Partie | terminée.",
+     exemples={"URL_IMAGE_POSITION": "img/position-81.jpg", "RAISON_FIN": "échec et mat", "DERNIER_COUP": FIG("4. Dxf7#")},
      corps=[para("Bonjour [PSEUDO], votre partie en différé est terminée :"),
+            '<a href="[LIEN_PARTIE]"><img src="[URL_IMAGE_POSITION]" width="320" alt="La position finale" style="display:block;width:320px;max-width:100%;height:auto;border:0;border-radius:10px;margin:0 auto 6px"></a>'
+            f'<p style="margin:0 0 4px;text-align:center;font:14px/1.5 {SANS};color:{C["gris"]}">Position finale · [DERNIER_COUP]</p>',
             infos([("Partie", "[BLANCS] – [NOIRS]"), ("Résultat", "[RESULTAT] ([RAISON_FIN])"), ("Cadence", "[CADENCE]"), ("Début", "[DATE_DEBUT]")]),
             bouton("Revoir la partie", "[LIEN_PARTIE]"),
             para(petit('Partie de tournoi ? <a href="[LIEN_TOURNOI]" style="color:#6b6b66">Voir la fiche du tournoi</a>.'))])

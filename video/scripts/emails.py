@@ -209,7 +209,16 @@ DAMIER = False        # série ee : bande en damier jaune et marine sous l'en-t�
 PIED_NUIT = False     # série ee : pied de page sur fond marine, avec le logo blanc
 REMAP = {}   # teintes propres à une série : chaque couleur de base remplacée partout (styles et mode sombre), voir emails-contenu-ee.py
 DOC = ICI / "pack/EMAILS.md"
+GABARITS = {}   # série ee : variantes de mise en page par e-mail (clé "gabarit") : réglages à changer, et retouches du HTML
 def page(e):
+    g = GABARITS.get(e.get("gabarit"))
+    if not g: return page_base(e)
+    avant = {k: globals()[k] for k in g["reglages"]}
+    globals().update(g["reglages"])
+    try: h = page_base(e)
+    finally: globals().update(avant)
+    return g.get("retouche", lambda h: h)(h)
+def page_base(e):
     pied = (e.get("pourquoi", POURQUOI) + " "
             + ('<a href="[LIEN_PREFERENCES]" style="color:#6b6b66">Gérer mes e&#8209;mails</a> · <a href="[LIEN_DESINSCRIPTION]" style="color:#6b6b66">Se désinscrire</a>' if e.get("marketing", True)
                else PIED_COMPTE))

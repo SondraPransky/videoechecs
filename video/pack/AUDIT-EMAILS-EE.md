@@ -123,6 +123,8 @@ modules de la boutique (54, 56, 57) et page de préférences à créer (63).
 **Maquettes** (actuel à gauche, puis la piste, sur 4 ou 5 e-mails chacune) : https://claude.ai/artifact/CRtoDDQT44ftdMP9tSZkeD — générées par `scripts/maquettes-ee.py`.
 Recommandation : compact + diagramme pour le jeu en différé et les tournois, Revue pour l'éditorial, gabarit actuel pour tout le reste.
 
+**Validé et appliqué le 28 novembre 2026** : gabarit compact pour 79 à 114, gabarit Revue pour 28, 33, 42 et 43, diagramme de la vraie position dans 79 et 81, coups en notation figurine (♘f3, ♗b5, ♕xf7#). Détails techniques : `DEVELOPPEURS-EE.md`, section 4 sexies.
+
 ## 6. Plan sur 90 jours (AARRR)
 
 **Objectif principal :** le nombre d'abonnés payants actifs (Pack Jeu+ ou Pack Intégral, au moins une connexion dans le mois).
@@ -148,6 +150,34 @@ Recommandation : compact + diagramme pour le jeu en différé et les tournois, R
   c'est aussi la seule cible où une prospection par e-mail aurait du sens (clubs, écoles), à faire depuis une adresse dédiée et avec une liste vérifiée.
 - **Après une masterclass ou un tournoi d'Europe Échecs** : un e-mail de remerciement avec le replay ou les résultats, et la prochaine date.
 - **Pause plutôt que désinscription** : sur la page « Mes e-mails », un bouton « Pause 30 jours », qui retient une partie de ceux qui partiraient.
+
+### Autres suggestions (28 novembre 2026, à valider, aucune n'est faite)
+
+**Garder les joueurs (rétention)**
+1. **« Plus que 24 h pour jouer »** (jeu en différé) : rappel avant de perdre au temps. C'est l'e-mail le plus utile qui manque : une partie perdue au temps fait souvent partir le joueur.
+2. **Récapitulatif quotidien au lieu d'un e-mail par coup** (79) : option « un e-mail par jour » pour les joueurs qui ont plusieurs parties en cours. Moins d'e-mails, moins de désinscriptions.
+3. **Raison du départ en un clic** dans le 11 (abonnement annulé) : 4 ou 5 choix (prix, manque de temps, contenus, technique, autre). On apprend pourquoi les gens partent, et le 21 (reconquête) peut s'adapter à la réponse.
+4. **Passer au mois plutôt qu'annuler** : dans le 10 et le 29 (échéance d'un abonnement de 1 ou 2 ans), rappeler que le paiement au mois existe dès 4,90 €, pour ceux qui hésitent à reprendre un an.
+5. **Arrêt automatique des e-mails d'information** après 6 mois sans ouverture ni connexion, avec un dernier e-mail « On arrête ? ». Ça protège la délivrabilité de tous les autres envois.
+
+**Faire venir et activer**
+6. **Avant les grands événements** (championnat du monde, Olympiades, championnat de France) : un e-mail « Suivez le match en direct sur Europe Échecs » avec l'invitation à jouer au PrediChess. Le PrediChess existe déjà et donne des lots (115, 116) : il ne manque que l'e-mail qui y amène.
+7. **Abonnés à la newsletter sans compte** (77) : 2 ou 3 e-mails pour créer un compte gratuit et jouer une première partie.
+8. **Les applications mobiles** : un e-mail aux joueurs qui ne jouent que sur ordinateur, avec les liens iPhone et Android (ces liens existent déjà dans le 117).
+
+**Vendre plus (revenu)**
+9. **Cadeaux toute l'année, pas seulement à Noël** : Fête des pères (juin) et rentrée des clubs (septembre), sur le modèle de 39 à 41.
+10. **Carte cadeau non activée** : un rappel au destinataire 30 jours après (« Votre cadeau vous attend »), puis un e-mail à l'acheteur quand le cadeau est activé. Le second fait souvent racheter.
+11. **Changement de tarif** : un modèle prêt à l'emploi pour prévenir les abonnés au mois avant une hausse (à envoyer avant d'appliquer un nouveau prix à un abonnement en cours, avec la date d'effet et la façon de résilier ; le délai exact est à vérifier avec le service juridique).
+
+**Communauté et contenus**
+12. **Appel aux parties des lecteurs** : inviter les abonnés à envoyer une partie, dont une est commentée dans la revue ou en vidéo. Ça crée du contenu et de l'attachement. À valider avec la rédaction.
+13. **Battle de puzzles du mois** : un classement mensuel des battles (110, 111 existent déjà), annoncé par e-mail aux participants.
+
+**Prospection par e-mail (B2B uniquement, depuis une adresse dédiée, listes vérifiées)**
+14. **CSE et comités d'entreprise** : cartes cadeaux et abonnements en volume pour Noël et les fêtes. L'accord de l'Académie echecs.com avec la CCAS montre que ce type de partenariat fonctionne.
+15. **Clubs, écoles, comités départementaux** : offre multicompte et organisation de tournois sur la zone de jeu (les e-mails de tournoi 86 à 97 sont prêts).
+Je peux écrire ces deux séquences de prospection (3 e-mails chacune, courtes, sans pièce jointe ni suivi d'ouverture).
 
 Pas retenu : la partie du jour et le Black Friday (écartés), et la prospection par e-mail auprès des particuliers (non sollicitée, et contraire au RGPD).
 

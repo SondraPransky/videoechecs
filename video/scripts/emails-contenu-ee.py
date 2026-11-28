@@ -699,6 +699,28 @@ LOGO_RUBRIQUE.update(LOGO_SITE)
 for e in E: e["logo"] = LOGO_RUBRIQUE[e["cat"]]
 # Identité visuelle : damier sous l'en-tête, pièce en filigrane par rubrique, pied marine
 DAMIER = PIED_NUIT = True
+# Deux gabarits de plus (pistes validées le 28 novembre 2026) :
+# « compact » pour les notifications fréquentes (79 à 114) : bande marine fine, titre dans le corps, pied clair ;
+# « revue » pour l'éditorial (28, 33, 42, 43) : logo centré, « La revue des échecs depuis 1959 », double filet, titres en serif.
+SERIF_REVUE = "'Merriweather', Georgia, 'Times New Roman', serif"
+def _retouche_revue(h):
+    h = h.replace('<h1 style="margin:0 0 22px;', '<h1 style="margin:0 0 22px;text-align:center;font-size:30px;', 1).replace(">&mdash;&nbsp;", ">", 1)
+    h = h.replace('margin:0 0 14px">', 'margin:0 0 14px;text-align:center">', 1)
+    h = re.sub(r"font:(bold|700|800|900) (1[89]|2\d|3\d)px/([\d.]+) 'Signika'[^;\"]*", lambda m: f"font:700 {m.group(2)}px/{m.group(3)} {SERIF_REVUE}", h)
+    return h.replace("{FONTS}", "{FONTS}" + '<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">', 1)
+_FIN_NUIT = f'<tr><td height="4" style="height:4px;background:{C["jaune"]};font-size:0;line-height:0">&nbsp;</td></tr>'
+GABARITS = {
+    "compact": {"reglages": {"TITRE_SUR_NUIT": False, "DAMIER": False, "PIED_NUIT": False,
+        "ENTETE": f'<tr><td class="m-pad" style="background:{C["nuit"]};padding:14px 32px"><img src="{{IMG}}/logo-blanc.png" width="104" alt="Europe Échecs" style="display:block;border:0;width:104px;height:auto"></td></tr>' + _FIN_NUIT}},
+    "revue": {"reglages": {"TITRE_SUR_NUIT": False, "DAMIER": False, "SERIF": SERIF_REVUE,
+        "ENTETE": (f'<tr><td align="center" style="background:{C["nuit"]};padding:16px 32px"><img src="{{IMG}}/logo-blanc.png" width="120" alt="Europe Échecs" style="display:block;margin:0 auto;border:0;width:120px;height:auto"></td></tr>'
+                   f'<tr><td align="center" style="padding:14px 32px 0;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.32em;color:{C["gris"]};text-transform:uppercase">La revue des échecs depuis 1959</td></tr>'
+                   f'<tr><td style="padding:12px 32px 0"><div style="border-top:3px solid {C["nuit"]};border-bottom:1px solid {C["nuit"]};height:3px;font-size:0;line-height:0">&nbsp;</div></td></tr>')},
+        "retouche": _retouche_revue}}
+for e in E:
+    n = int(e["id"].split("-")[0])
+    if 79 <= n <= 114: e["gabarit"] = "compact"
+    elif n in (28, 33, 42, 43): e["gabarit"] = "revue"
 PIECE_RUBRIQUE = {"Compte": "K", "Découverte": "N", "Abonnement": "Q", "Nouvelles formules": "Q", "Revue": "R", "Cadeaux": "B",
                   P_PAIEMENT: "R", P_FIDELITE: "K", P_GRATUITS: "N", P_NEWS: "B", P_BOUTIQUE: "P", P_TEMPS: "N", P_RDV: "R", P_CHIFFRES: "K", P_FIDELE: "Q", P_COMMANDE: "P", P_DEMARRER: "N", P_PONTS: "B"}
 PIECE_RUBRIQUE.update(PIECE_SITE)
