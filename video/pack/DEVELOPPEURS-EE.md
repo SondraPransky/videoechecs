@@ -158,7 +158,7 @@ correspondance modèle par modèle dans `EMAILS-EE.md`. Les doublons du site son
   Les aperçus montrent le rendu attendu (`apercus/`, positions vérifiées : partie espagnole après 3…a6 ; mat du berger 4. Dxf7#).
 - **Notation figurine** dans `[LISTE_COUPS]` et `[DERNIER_COUP]` : ♔ Roi, ♕ Dame, ♖ Tour, ♗ Fou, ♘ Cavalier (U+2654 à U+2658), chacun suivi de U+FE0E (affichage texte et non émoji) ;
   pas de figurine pour le pion. Entourer chaque figurine de
-  `<span style="font-size:1.2em;line-height:1;font-weight:700;font-family:'Segoe UI Symbol','Apple Symbols','DejaVu Sans',sans-serif">…</span>` pour un rendu net sur Gmail, iPhone et Outlook.
+  `<span style="font-size:1.05em;line-height:1;font-family:'Segoe UI Symbol','Apple Symbols','DejaVu Sans',sans-serif">…</span>` pour un rendu net sur Gmail, iPhone et Outlook.
   Exemple : `1. e4 e5 2. ♘f3 ♘c6 3. ♗b5 a6`.
 
 ## 5. Points à trancher avant la mise en service

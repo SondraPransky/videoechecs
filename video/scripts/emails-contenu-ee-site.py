@@ -8,7 +8,7 @@ INFO_SITE = " · modèle actuel du site"
 # Coups en notation figurine : ♔ ♕ ♖ ♗ ♘ (U+2654 à U+2658, suivis de U+FE0E pour éviter l'affichage en émoji), le pion sans figurine
 _FIGURINES = {"R": "♔", "D": "♕", "T": "♖", "F": "♗", "C": "♘"}
 def FIG(coups):
-    return re.sub(r"(?<![A-Za-z])([RDTFC])(?=[a-h1-8x])", lambda m: '<span style="font-size:1.2em;line-height:1;font-weight:700;font-family:\'Segoe UI Symbol\',\'Apple Symbols\',\'DejaVu Sans\',sans-serif">' + _FIGURINES[m.group(1)] + '︎</span>', coups)
+    return re.sub(r"(?<![A-Za-z])([RDTFC])(?=[a-h1-8x])", lambda m: '<span style="font-size:1.05em;line-height:1;font-family:\'Segoe UI Symbol\',\'Apple Symbols\',\'DejaVu Sans\',sans-serif">' + _FIGURINES[m.group(1)] + '︎</span>', coups)
 
 # Diagrammes d'exemple, dessinés comme le site devra les générer (cases bleues, dernier coup en jaune, coordonnées) ; positions vérifiées
 def _diagramme(fen, nom, depuis, vers, cote=640):
