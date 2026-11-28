@@ -63,8 +63,8 @@ aucun prix, délai, service ou chiffre qui ne figure pas dans les sources. Les f
 | 95 Appariement manuel · 96 tournoi terminé · 97 instructions | `tourn_round_manualpairingrequired`, `tourn_end` (objet corrigé), `tourn_instructions` (raccourci) | — |
 | 98 à 100 Événement : en attente, validé, refusé | `event_waiting`, `event_confirm` (sans l'ancienne branche Zoom), `event_reject` | — |
 | 101 Cours · 102 masterclass · 103 invitation masterclass | `course_confirmation`, `masterclass_confirm`, `masterclass_invit` | — |
-| 104 Fair-play : suite d'un signalement | les 5 `fairplaycase_*_to_reporter` (5 en 1) | — |
-| 105 Fair-play : décision sur un adversaire | les 3 `fairplaycase_*_to_third_party_player` (3 en 1) | — |
+| 104 Fair-play : suite d'un signalement | `fairplaycase_violation_to_reporter`, `fairplaycase_violation_no_sanction_to_reporter`, `fairplaycase_noviolation_to_reporter`, `fairplaycase_unsure_to_reporter`, `fairplaycase_unprocessed_to_reporter` (5 en 1) | — |
+| 105 Fair-play : décision sur un adversaire | `fairplaycase_violation_to_third_party_player`, `fairplaycase_violation_no_sanction_to_third_party_player`, `fairplaycase_unsure_to_third_party_player` (3 en 1) | — |
 | 106 Fair-play : avertissement | `fairplaycase_violation_to_suspect` | — |
 | 107 Problème traité | `problem_solved`, `problem_solved_user` (identiques, 2 en 1) | — |
 | 108 Message d'un joueur · 109 commentaire non publié | `contactjoueursmsg`, `refuscommentaire` | — |
@@ -72,7 +72,9 @@ aucun prix, délai, service ou chiffre qui ne figure pas dans les sources. Les f
 | 112 Demande enregistrée · 113 réponse · 114 message de l'équipe | `supportdemenreg`, `supportdemchgetat`, `support_mail_direct` et `mail_direct` (2 en 1) | — |
 | 115 PrediChess 1er · 116 top 4 et top 20 | `predichess_prize_first` · `predichess_prize_top4`, `predichess_prize_top20` (2 en 1) | — |
 | 117 Parrainage : invitation et rappel | `sponsorship_invitation`, `sponsorship_remind_invitation` (identiques, 2 en 1) | — |
-| 118 à 122 Parrainage : ami inscrit, validé, abonné, relancez, adresse en erreur | `sponsorship_create_account`, `sponsorship_activate_account` (+ `_level_up`), `sponsorship_activate_subscription` (+ `_level_up`), `sponsorship_remind_sponsor_activation`, `sponsorship_email_error` | — |
+| 118 à 122 Parrainage : ami inscrit, validé, abonné, relancez, adresse en erreur | `sponsorship_create_account`, `sponsorship_activate_account`, `sponsorship_activate_account_level_up`, `sponsorship_activate_subscription`, `sponsorship_activate_subscription_level_up`, `sponsorship_remind_sponsor_activation`, `sponsorship_email_error` | — |
+| 13, 14 Pack Progresser · 15 Pack Jeu | `relancepackprogresser`, `relanceoldpackjeu` (même texte) | — |
+| 51 Commande confirmée · 52 commande expédiée | `cmdconfirm`, `cmdsentcode` (et `cmdsent`) | — |
 
 Non repris : `ccas_tournament_soon` (série CCAS), `questionnaire_satisfaction_fr` (remplacé par le 47), `cmdsent` (couvert par le 52), `welcome_subscription` envoyait le mot de passe en clair (supprimé dans le 07).
 
