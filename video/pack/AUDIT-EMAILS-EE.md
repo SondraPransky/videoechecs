@@ -195,6 +195,14 @@ Recommandation : compact + diagramme pour le jeu en différé et les tournois, R
 15. **Clubs, écoles, comités départementaux** : offre multicompte et organisation de tournois sur la zone de jeu (les e-mails de tournoi 86 à 97 sont prêts).
 Je peux écrire ces deux séquences de prospection (3 e-mails chacune, courtes, sans pièce jointe ni suivi d'ouverture).
 
+### Nouvelles idées marketing (29 novembre 2026, à valider)
+
+16. **Test « Quel est votre niveau ? »** : 10 positions, un Elo estimé, une formule conseillée ; outil gratuit qui ramène des comptes qualifiés (positions à vérifier par un joueur fort).
+17. **Défi « 30 jours de tactique »** : un exercice par jour, seulement pour les inscrits au défi, puis bilan au jour 30 et passage au Pack Jeu+.
+18. **Clubs partenaires** : un code par club, une offre pour ses membres, un avantage pour le club ; 5 clubs pilotes, suivi par code.
+19. **Trophées des lecteurs** : vote pour la partie de l'année (5 parties choisies par la rédaction), résultat en janvier avec le 49.
+20. **Pages « parties célèbres » tirées des archives de la revue**, une page par partie pour la recherche Google (archives et droits à vérifier).
+
 Pas retenu : la partie du jour et le Black Friday (écartés), et la prospection par e-mail auprès des particuliers (non sollicitée, et contraire au RGPD).
 
 ## 8. Corrections faites pendant l'audit
