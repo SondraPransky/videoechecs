@@ -183,11 +183,14 @@ DARK = """<meta name="color-scheme" content="light dark"><meta name="supported-c
 def typo(h):   # espace insécable avant : ; ? ! » % et après «, entre un nombre et son unité ; seulement dans le texte, jamais dans les balises
     def t(x):
         x = re.sub(r" ([:;?!»%])", "\u00a0\\1", x); x = x.replace("« ", "«\u00a0")
-        x = re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])", "’", x)   # apostrophe typographique
+        x = re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "’", x)   # apostrophe typographique
         x = re.sub(r"\be-mail", "e\u2011mail", x)   # « e-mail » jamais coupé au trait d'union
         x = re.sub(r"\b1(er|re)\b", r"1<sup>\1</sup>", x)
         x = re.sub(r"(\d) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)", "\\1\u00a0\\2", x)   # 18 novembre
         x = re.sub(r"\b(Objectif|n°|N°|Calcul Gagnant) (\d)", "\\1\u00a0\\2", x)   # Objectif 1400, n° 780
+        x = re.sub(r"(n°|N°) (?=\[)", "\\1\u00a0", x)   # n° [NUMERO_COMMANDE]
+        x = re.sub(r"\bPack (Jeu\+|Jeu|Intégral|Progresser|Steinitz)", "Pack\u00a0\\1", x)   # « Pack Intégral » jamais coupé
+        x = re.sub(r"(\d) (parties|joueurs|exercices|fois|coups?|rondes?|numéros?)(?!\w)", "\\1\u00a0\\2", x)
         x = re.sub(r"(\d) (h|min|€|s|jours?|leçons|exercices|points|ans?|semaines?|mois|heures?|vidéos)(?!\w)", "\\1\u00a0\\2", x)   # (?!\w) et non \b : « € » n\'est pas une lettre
         x = re.sub(r"(\d\u00a0h) (\d)", "\\1\u00a0\\2", x)   # 20 h 30
         return re.sub(r"(\d) (\d{3})\b", "\\1\u00a0\\2", x)
@@ -301,7 +304,7 @@ EXEMPLES = {"PRENOM": "Léa", "DATE": "18 novembre", "HEURE": "20 h 30", "JOUR":
 # Contenu de la série (mails, TITRES, MASCOTTES, ENTETES ; peut compléter EXEMPLES et changer les réglages ci-dessus)
 exec(compile((ICI / f"scripts/emails-contenu-{PROFIL}.py").read_text(), f"emails-contenu-{PROFIL}.py", "exec"))
 for e in E:   # objet et pré-en-tête : apostrophe typographique aussi
-    for k in ("objet", "pre"): e[k] = re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])", "’", e[k])
+    for k in ("objet", "pre"): e[k] = re.sub(r"(?<=[^\W\d_])'(?=[^\W\d_])", "’", e[k])
     if e["id"][:2] in ENTETES: e["img"] = "b-" + ENTETES[e["id"][:2]]
     e["titre"] = TITRES.get(e["id"], e["titre"])
     if e["id"] in MASCOTTES: e["mascotte"] = MASCOTTES[e["id"]]

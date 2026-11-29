@@ -150,7 +150,7 @@ mail(id="13-pack-progresser-en-cours", cat="Nouvelles formules", marketing=False
             bouton("Découvrir les deux formules", L("ABONNEMENTS"))])
 mail(id="14-pack-progresser-expire", cat="Nouvelles formules", quand="À l'échéance d'un abonnement Pack Progresser",
      objet="Votre Pack Progresser est arrivé à échéance", pre="Pack Jeu+ ou Pack Intégral, à l'année ou au mois : à vous de choisir.", sur="Nouvelles formules", titre="Choisissez | votre nouvelle formule.",
-     corps=[para("Bonjour [PSEUDO], votre abonnement au Pack Progresser est arrivé à échéance. Elle laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
+     corps=[para("Bonjour [PSEUDO], votre abonnement au Pack Progresser est arrivé à échéance. Cette formule laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
             para("Pour continuer à vivre votre passion sur Europe Échecs, choisissez :"),
             JEU_PLUS, INTEGRAL,
             encadre("<b>Nouveau :</b> payez au mois, sans engagement, dès 4,90 €. Et avec un Pack de 1 ou 2 ans, ajoutez la revue papier pour 60 € (Pack Jeu+) ou 50 € (Pack Intégral), au lieu de 79,95 € seule."),
@@ -158,7 +158,7 @@ mail(id="14-pack-progresser-expire", cat="Nouvelles formules", quand="À l'éch�
      sign="Merci de votre fidélité !<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="15-pack-jeu-expire", cat="Nouvelles formules", quand="À l'échéance d'un abonnement Pack Jeu",
      objet="Votre Pack Jeu est arrivé à échéance", pre="Pack Jeu+ ou Pack Intégral, à l'année ou au mois : à vous de choisir.", sur="Nouvelles formules", titre="Choisissez | votre nouvelle formule.",
-     corps=[para("Bonjour [PSEUDO], votre abonnement au Pack Jeu est arrivé à échéance. Elle laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
+     corps=[para("Bonjour [PSEUDO], votre abonnement au Pack Jeu est arrivé à échéance. Cette formule laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
             para("Pour continuer à vivre votre passion sur Europe Échecs, choisissez :"),
             JEU_PLUS, INTEGRAL,
             encadre("<b>Nouveau :</b> payez au mois, sans engagement, dès 4,90 €. Et avec un Pack de 1 ou 2 ans, ajoutez la revue papier pour 60 € (Pack Jeu+) ou 50 € (Pack Intégral), au lieu de 79,95 € seule."),
@@ -215,7 +215,7 @@ def video_semaine(n, serie="[SERIE_{n}]", jour="[JOUR_VIDEO_{n}]"):   # une vid�
             f'<div style="margin-top:4px;font:14px/1.5 {SANS};color:{C["gris"]}">Avec [AUTEUR_{n}]</div></td></tr></table>')
 
 # Paiement mensuel
-mail(id="18-paiement-refuse", cat=P_PAIEMENT, marketing=False, quand="Échec d'un prélèvement mensuel : l'accès est suspendu tout de suite (1er avis ; si rien n'a changé à J+3 : e-mail 31)" + INFO_PROPOSITION,
+mail(id="18-paiement-refuse", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=P_PAIEMENT, marketing=False, quand="Échec d'un prélèvement mensuel : l'accès est suspendu tout de suite (1er avis ; si rien n'a changé à J+3 : e-mail 31)" + INFO_PROPOSITION,
      objet="Votre accès [SERVICE] est suspendu", pre="Le prélèvement de [MONTANT] n'a pas abouti. Mettez à jour votre carte pour retrouver votre accès.", sur="Votre abonnement", titre="Un souci | avec votre paiement.",
      corps=[para("Bonjour [PSEUDO], le prélèvement de <b>[MONTANT]</b> pour votre abonnement <b>[SERVICE]</b> n'a pas pu être effectué. Cela arrive par exemple avec une carte expirée ou un plafond atteint. En attendant, votre accès est suspendu."),
             infos([("Formule", "[SERVICE]"), ("Montant", "[MONTANT]"), ("Accès", "suspendu")]),
@@ -234,7 +234,7 @@ mail(id="20-recu-renouvellement", cat=P_PAIEMENT, marketing=False, quand="À cha
             para(petit("Facture téléchargeable dans « Mon compte ». Vous pouvez arrêter le renouvellement à tout moment."))],
      sign="Merci de votre confiance,<br><b>L'équipe d'Europe Échecs</b>")
 
-mail(id="31-paiement-refuse-relance", cat=P_PAIEMENT, marketing=False, quand="J+3 après l'e-mail 18, si la carte n'a toujours pas été mise à jour (2e et dernier avis)" + INFO_PROPOSITION,
+mail(id="31-paiement-refuse-relance", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=P_PAIEMENT, marketing=False, quand="J+3 après l'e-mail 18, si la carte n'a toujours pas été mise à jour (2e et dernier avis)" + INFO_PROPOSITION,
      objet="Votre accès [SERVICE] est toujours suspendu", pre="Une minute pour mettre votre carte à jour, ou une autre formule dès 4,90 € par mois, sans engagement.", sur="Votre abonnement", titre="Retrouvez | votre accès.",
      corps=[para("Bonjour [PSEUDO], le paiement de <b>[MONTANT]</b> pour votre <b>[SERVICE]</b> n'est toujours pas passé, et votre accès reste suspendu. Pour le retrouver, mettez simplement votre carte à jour."),
             bouton("Retrouver mon accès", L("MOYEN_PAIEMENT")),
@@ -487,7 +487,7 @@ mail(id="46-panier-abandonne", cat=P_FIDELE, quand="1 heure après avoir quitté
             para(petit("Une question avant de vous décider ? Notre page d'aide répond aux plus fréquentes, et le support est joignable depuis votre compte."))])
 mail(id="47-satisfaction-30j", cat=P_FIDELE, quand="30 jours après le début d'un abonnement payant, une seule fois" + INFO_DONNEES,
      objet="Un mois sur Europe Échecs : votre avis ?", pre="Une question, un clic : vous recommanderiez Europe Échecs à un ami ?", sur="Votre avis", titre="Votre avis | nous aide.",
-     corps=[para("Bonjour [PSEUDO], cela fait un mois que vous êtes abonné au <b>[SERVICE]</b>. Une seule question :"),
+     corps=[para("Bonjour [PSEUDO], votre abonnement au <b>[SERVICE]</b> a commencé il y a un mois. Une seule question :"),
             para("<b>Recommanderiez-vous Europe Échecs à un ami joueur d'échecs ?</b>"),
             '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 10px"><tr>' + "".join(
                 f'<td width="9%" align="center" style="padding:0 2px"><a href="[LIEN_AVIS]?note={n}" style="display:block;padding:11px 0;border-radius:8px;background:{("#fde2e1" if n <= 6 else "#fff1b8" if n <= 8 else "#d8f3dc")};font:bold 15px {SANS};color:{("#9b1c1c" if n <= 6 else "#7a5a00" if n <= 8 else "#1b6b34")};text-decoration:none">{n}</a></td>' for n in range(11)) + '</tr></table>',
@@ -495,7 +495,7 @@ mail(id="47-satisfaction-30j", cat=P_FIDELE, quand="30 jours après le début d'
             para(petit("Un clic suffit. Si vous voulez en dire plus, une page s'ouvre pour laisser un commentaire."))])
 mail(id="48-anniversaire-abonnement", cat=P_FIDELE, quand="Au 1er anniversaire d'un abonnement (puis chaque année), 30 jours avant l'échéance pour les formules de 1 an" + INFO_DONNEES,
      objet="Un an avec vous, [PSEUDO] : merci !", pre="[NB_PARTIES_AN] parties, [NB_VIDEOS_AN] vidéos et [NB_EXERCICES_AN] exercices en un an.", sur="Votre anniversaire", titre="Un an | ensemble.",
-     corps=[para("Bonjour [PSEUDO], vous êtes abonné au <b>[SERVICE]</b> depuis un an. Merci de votre fidélité ! Votre année en chiffres :"),
+     corps=[para("Bonjour [PSEUDO], votre abonnement au <b>[SERVICE]</b> a un an aujourd'hui. Merci de votre fidélité ! Votre année en chiffres :"),
             tuiles([("[NB_PARTIES_AN]", "parties jouées"), ("[NB_VIDEOS_AN]", "vidéos vues"), ("[NB_EXERCICES_AN]", "exercices réussis")]),
             bouton("Continuer à progresser", L("ZONE_DE_JEU")),
             para(petit("Votre abonnement arrive à échéance le [DATE_FIN] : vous recevrez un rappel avant cette date."))],
@@ -582,7 +582,7 @@ mail(id="55-remboursement", cat=P_COMMANDE, marketing=False, quand="Quand un rem
             bouton("Voir ma commande", "[LIEN_COMMANDE]")],
      sign="La boutique Europe Échecs")
 mail(id="56-retour-en-stock", cat=P_COMMANDE, quand="Quand un produit épuisé revient en stock, à ceux qui ont demandé à être prévenus (une seule fois)" + INFO_BOUTIQUE,
-     objet="[NOM_ARTICLE_1] est de retour en stock", pre="Vous avez demandé à être prévenu : il est de nouveau disponible sur la boutique.", sur="La boutique", titre="De retour | en stock !",
+     objet="[NOM_ARTICLE_1] est de retour en stock", pre="Comme vous nous l'aviez demandé, nous vous prévenons : il est de nouveau disponible.", sur="La boutique", titre="De retour | en stock !",
      corps=[para("Bonjour, vous nous aviez demandé de vous prévenir : <b>[NOM_ARTICLE_1]</b> est de nouveau disponible."),
             '<a href="[LIEN_PRODUIT_1]"><img src="[URL_IMAGE_PRODUIT_STOCK]" width="260" alt="[NOM_ARTICLE_1]" style="display:block;width:260px;max-width:100%;height:auto;border:0;margin:0 auto 22px"></a>',
             bouton("Voir le produit", "[LIEN_PRODUIT_1]")],
@@ -651,7 +651,7 @@ mail(id="61-abonne-inactif", cat=P_DEMARRER, quand="Abonnés payants sans aucune
 # D'un produit à l'autre
 mail(id="62-livre-auteur-en-video", cat=P_PONTS, quand="15 jours après la livraison d'un livre dont l'auteur a des vidéos sur Europe Échecs, à ceux qui n'ont pas le Pack Intégral" + INFO_PROPOSITION,
      objet="[AUTEUR_LIVRE] vous attend aussi en vidéo", pre="L'auteur de votre livre présente [SERIE_AUTEUR] chaque semaine sur Europe Échecs.", sur="De la page à l'écran", titre="Votre auteur, | en vidéo.",
-     corps=[para("Bonjour [PRENOM_CLIENT], vous lisez le livre de <b>[AUTEUR_LIVRE]</b> ? Il vous donne aussi rendez-vous chaque semaine sur Europe Échecs, en vidéo :"),
+     corps=[para("Bonjour [PRENOM_CLIENT], vous lisez le livre de <b>[AUTEUR_LIVRE]</b> ? Son auteur vous donne aussi rendez-vous chaque semaine sur Europe Échecs, en vidéo :"),
             coach("[AUTEUR_LIVRE]", "[TITRE_AUTEUR]", "[URL_PHOTO_AUTEUR]", "[SERIE_AUTEUR] chaque [JOUR_SERIE_AUTEUR]"),
             video_semaine(4, "La Minute Finale", "Vendredi"),
             bouton("Découvrir le Pack Intégral", L("ABONNEMENTS")),
@@ -717,11 +717,43 @@ GABARITS = {
                    f'<tr><td align="center" style="padding:14px 32px 0;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.32em;color:{C["gris"]};text-transform:uppercase">La revue des échecs depuis 1959</td></tr>'
                    f'<tr><td style="padding:12px 32px 0"><div style="border-top:3px solid {C["nuit"]};border-bottom:1px solid {C["nuit"]};height:3px;font-size:0;line-height:0">&nbsp;</div></td></tr>')},
         "retouche": _retouche_revue}}
+# « affiche » pour les e-mails qui vendent (validé le 29 novembre 2026) : grand bandeau jaune, titre très gros en marine
+def _retouche_affiche(h):
+    m = re.search(r'<div style="font-family:[^"]*margin:0 0 14px">&mdash;&nbsp;(.*?)</div><h1 style="[^"]*">(.*?)</h1>', h, re.S)
+    if not m: return h
+    titre = re.sub(r'color:#[0-9a-fA-F]{6}">', f'color:{C["nuit"]};font-weight:400">', m.group(2))
+    bande = (f'<tr><td class="m-pad" align="center" style="background:{C["jaune"]};padding:30px 32px 32px;text-align:center">'
+             f'<div style="font:800 12px/1.4 {SANS};letter-spacing:.18em;text-transform:uppercase;color:{C["nuit"]};margin:0 0 12px">{m.group(1)}</div>'
+             f'<div style="font:800 36px/1.08 {SANS};letter-spacing:-.01em;color:{C["nuit"]}">{titre}</div></td></tr>'
+             f'<tr><td height="6" style="height:6px;background:{C["nuit"]};font-size:0;line-height:0">&nbsp;</td></tr>')
+    return h.replace(m.group(0), "", 1).replace("<!--BANDEAU-->", bande, 1)
+GABARITS["affiche"] = {"reglages": {"TITRE_SUR_NUIT": False, "DAMIER": False,
+    "ENTETE": f'<tr><td class="m-pad" style="background:{C["nuit"]};padding:14px 32px"><img src="{{IMG}}/logo-blanc.png" width="104" alt="Europe Échecs" style="display:block;border:0;width:104px;height:auto"></td></tr><!--BANDEAU-->'},
+    "retouche": _retouche_affiche}
+# « carte » pour les e-mails d'abonnement (validé le 29 novembre 2026) : une carte de membre au pseudo du joueur, avec sa formule et sa date
+CARTES_MEMBRE = {7: ("Membre Europe Échecs", "Bienvenue parmi nos membres"), 8: ("[SERVICE]", "Abonnement au mois, sans engagement"),
+                 10: ("[PACK]", "Valable jusqu'au [DATE_FIN]"), 20: ("[SERVICE]", "Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT]"),
+                 29: ("[PACK]", "Valable jusqu'au [DATE_FIN]"), 32: ("[PACK]", "Arrivé à échéance le [DATE_FIN]"), 48: ("Membre depuis un an", "[SERVICE]")}
+def carte_membre(ligne2, ligne3):
+    return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:420px;margin:0 auto 26px;border-radius:18px;background:{C["nuit"]};background-image:linear-gradient(135deg,{C["nuit"]} 0%,#0b3a5c 100%)">'
+            f'<tr><td style="padding:20px 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+            f'<td><img src="{{IMG}}/logo-blanc.png" width="92" alt="Europe Échecs" style="display:block;width:92px;height:auto;border:0"></td>'
+            f'<td align="right" style="font:800 10px/1.3 {SANS};letter-spacing:.22em;text-transform:uppercase;color:{C["jaune"]}">Carte de membre</td></tr></table></td></tr>'
+            f'<tr><td style="padding:22px 22px 4px;font:700 24px/1.2 {SANS};color:#ffffff">[PSEUDO]</td></tr>'
+            f'<tr><td style="padding:0 22px 2px;font:600 15px/1.5 {SANS};color:{C["jaune"]}">{ligne2}</td></tr>'
+            f'<tr><td style="padding:0 22px 20px;font:14px/1.5 {SANS};color:#c9d7e5">{ligne3}</td></tr>'
+            f'<tr><td height="8" style="height:8px;font-size:0;line-height:0;background:{C["jaune"]};border-radius:0 0 18px 18px">&nbsp;</td></tr></table>')
+_DEBUT_CORPS = '<tr><td class="m-pad" style="padding:34px 32px 30px">\n'
+for _n, (_l2, _l3) in CARTES_MEMBRE.items():
+    GABARITS[f"carte-{_n}"] = {"reglages": {}, "retouche": (lambda c: (lambda h: h.replace(_DEBUT_CORPS, _DEBUT_CORPS + c, 1)))(carte_membre(_l2, _l3))}
 for e in E:
     n = int(e["id"].split("-")[0])
     if 79 <= n <= 114: e["gabarit"] = "compact"
+    elif n in CARTES_MEMBRE: e["gabarit"] = f"carte-{n}"
+    elif n in (6, 23, 24, 34, 39, 40, 41): e["gabarit"] = "affiche"
     elif n in (28, 33, 42, 43): e["gabarit"] = "revue"
 # Pièces les plus lisibles en silhouette : Roi, Dame, Tour, Cavalier (le pion et le Fou ne sont plus utilisés)
 PIECE_RUBRIQUE = {"Compte": "K", "Découverte": "N", "Abonnement": "Q", "Nouvelles formules": "Q", "Revue": "R", "Cadeaux": "Q",
                   P_PAIEMENT: "R", P_FIDELITE: "K", P_GRATUITS: "N", P_NEWS: "N", P_BOUTIQUE: "R", P_TEMPS: "N", P_RDV: "R", P_CHIFFRES: "K", P_FIDELE: "Q", P_COMMANDE: "R", P_DEMARRER: "N", P_PONTS: "N"}
 PIECE_RUBRIQUE.update(PIECE_SITE)
+PIECE_RUBRIQUE = {}   # 29 novembre 2026 : plus de pièce en filigrane dans le bandeau (jugée peu élégante)

@@ -53,7 +53,7 @@ mail(id="65-bienvenue-compte", cat=S_COMPTE, marketing=False, quand="Après l'ac
             bouton("Jouer une partie", L("ZONE_DE_JEU")),
             liste(['<b>Nos vidéos</b>, pour progresser à votre rythme', '<b>Notre revue</b>, chaque mois', '<b>Nos livres</b>, sur boutique.echecs.com']),
             para(petit('Une question ? <a href="[LIEN_AIDE]" style="color:#6b6b66">Contactez-nous</a>.'))])
-mail(id="66-suppression-demandee", cat=S_COMPTE, marketing=False, quand="À la demande de suppression d'un compte (deletion_request)" + INFO_SITE,
+mail(id="66-suppression-demandee", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=S_COMPTE, marketing=False, quand="À la demande de suppression d'un compte (deletion_request)" + INFO_SITE,
      objet="Demande de suppression de votre compte", pre="Vous avez jusqu'au [DATE_ANNULATION] pour l'annuler depuis « Mon compte ».", sur="Votre compte", titre="Suppression | demandée.",
      corps=[para("Bonjour, une demande de suppression du compte <b>[PSEUDO]</b> a été faite le [DATE_DEMANDE]."),
             infos([("Annulation possible jusqu'au", "[DATE_ANNULATION]"), ("Suppression définitive avant le", "[DATE_SUPPRESSION]")]),
@@ -64,7 +64,7 @@ mail(id="67-suppression-annulee", cat=S_COMPTE, marketing=False, quand="Quand le
      corps=[para("Bonjour, comme vous l'avez demandé, la suppression du compte <b>[PSEUDO]</b> est annulée. Rien ne change pour vous."),
             bouton("Retourner sur Europe Échecs", L("ZONE_DE_JEU"))])
 mail(id="68-compte-inactif-6-mois", cat=S_COMPTE, marketing=False, quand="Compte inutilisé depuis 6 mois, avant sa suppression (suppr_compte_avert1)" + INFO_SITE,
-     objet="Votre compte [PSEUDO] va être supprimé le [DATE_SUPPRESSION]", pre="Il n'a pas été utilisé depuis 6 mois. Pour le garder, il suffit de vous reconnecter ou de renouveler votre abonnement.", sur="Votre compte", titre="On garde | votre compte ?",
+     objet="Votre compte [PSEUDO] va être supprimé le [DATE_SUPPRESSION]", pre="Il n'a pas été utilisé depuis 6 mois. Pour le conserver, renouvelez votre abonnement.", sur="Votre compte", titre="On garde | votre compte ?",
      corps=[para("Bonjour, le compte <b>[PSEUDO]</b> n'a pas été utilisé depuis 6 mois. Il sera supprimé le <b>[DATE_SUPPRESSION]</b>."),
             para("Pour le conserver, renouvelez votre abonnement dès maintenant :"),
             bouton("Garder mon compte", L("ABONNEMENTS"))],
@@ -109,7 +109,7 @@ mail(id="76-multicompte-detache", cat=S_COMPTE, marketing=False, quand="Quand le
             JEU_PLUS, INTEGRAL,
             bouton("Voir les formules", L("ABONNEMENTS"))])
 mail(id="77-newsletter-inscription", cat=P_NEWS, marketing=False, quand="À l'inscription à la newsletter (newsletter_confirm)" + INFO_SITE,
-     objet="Vous êtes inscrit à la newsletter Europe Échecs", pre="Les actualités des échecs à ne pas rater, chaque semaine.", sur="La newsletter", titre="Bienvenue | dans la newsletter !",
+     objet="Inscription confirmée à la newsletter Europe Échecs", pre="Les actualités des échecs à ne pas rater, chaque semaine.", sur="La newsletter", titre="Bienvenue | dans la newsletter !",
      corps=[para("Merci de votre inscription ! Vous recevrez la newsletter Europe Échecs <b>chaque semaine</b> : tournois, interviews, analyses et nouveautés du site."),
             bouton("Lire l'actualité", "https://www.europe-echecs.com")],
      sign="Bonne lecture,<br><b>La rédaction d'Europe Échecs</b>")
@@ -148,7 +148,7 @@ mail(id="82-differe-invitation-tournoi", cat=S_DIFFERE, marketing=False, quand="
             bouton("M'inscrire au tournoi", "[LIEN_TOURNOI]")])
 mail(id="83-differe-tournoi-commence", cat=S_DIFFERE, marketing=False, quand="Au démarrage d'un tournoi en différé (jeudifftourndebut)" + INFO_SITE,
      objet="Le tournoi en différé n° [ID_TOURNOI] commence", pre="Ses parties sont ajoutées à vos parties en cours.", sur="Jeu en différé", titre="Le tournoi | commence !",
-     corps=[para("Bonjour [PSEUDO], le tournoi n° <b>[ID_TOURNOI]</b> auquel vous êtes inscrit démarre. Ses parties sont ajoutées à vos parties en cours."),
+     corps=[para("Bonjour [PSEUDO], le tournoi n° <b>[ID_TOURNOI]</b> démarre. Ses parties sont ajoutées à vos parties en cours."),
             fiche_tournoi(), para("<b>Participants :</b> [LISTE_PARTICIPANTS]"),
             bouton("Voir le tournoi", "[LIEN_TOURNOI]")])
 mail(id="84-differe-tournoi-termine", cat=S_DIFFERE, marketing=False, quand="À la fin d'un tournoi en différé (jeudifftournfin)" + INFO_SITE,
@@ -158,21 +158,21 @@ mail(id="84-differe-tournoi-termine", cat=S_DIFFERE, marketing=False, quand="À 
             bouton("Voir les résultats", "[LIEN_TOURNOI]")])
 mail(id="85-differe-tournoi-annule", cat=S_DIFFERE, marketing=False, quand="Quand un tournoi en différé est annulé faute de participants (jeudifftournannul)" + INFO_SITE,
      objet="Le tournoi en différé n° [ID_TOURNOI] est annulé", pre="Il n'a pas réuni assez de participants. D'autres tournois vous attendent.", sur="Jeu en différé", titre="Tournoi | annulé.",
-     corps=[para("Bonjour [PSEUDO], le tournoi n° <b>[ID_TOURNOI]</b> auquel vous étiez inscrit est annulé : il n'a pas réuni assez de participants."),
+     corps=[para("Bonjour [PSEUDO], le tournoi n° <b>[ID_TOURNOI]</b> est annulé : il n'a pas réuni assez de participants."),
             fiche_tournoi(),
             bouton("Voir les autres tournois", "[LIEN_TOURNOIS_DIFFERE]")])
 
 # ---------- Tournois en direct ----------
 mail(id="86-tournoi-invitation", cat=S_TOURNOIS, marketing=False, quand="Invitation à un tournoi en direct (tourn_invitation)" + INFO_SITE,
-     objet="[ORGANISATEUR] vous invite à son tournoi", pre="Découvrez le programme et donnez votre réponse en un clic.", sur="Tournoi", titre="Vous êtes | invité !",
+     objet="[ORGANISATEUR] vous invite à son tournoi", pre="Découvrez le programme et donnez votre réponse en un clic.", sur="Tournoi", titre="Une invitation | pour vous !",
      corps=[para("Bonjour [PSEUDO], <b>[ORGANISATEUR]</b> organise un tournoi et vous y invite. Découvrez le programme et donnez votre réponse :"),
             bouton("Voir l'invitation", "[LIEN_INVITATION_TOURNOI]")])
 mail(id="87-tournoi-en-ligne", cat=S_TOURNOIS, marketing=False, quand="Quand un tournoi est mis en ligne : aux participants ; variante organisateur dans le guide (tourn_created)" + INFO_SITE,
-     objet="Tournoi [NOM_TOURNOI] : votre participation est enregistrée", pre="Début le [DATE_DEBUT_TOURNOI]. Toutes les infos sont sur la fiche du tournoi.", sur="Tournoi", titre="Vous êtes | inscrit !",
+     objet="Tournoi [NOM_TOURNOI] : votre participation est enregistrée", pre="Début le [DATE_DEBUT_TOURNOI]. Toutes les infos sont sur la fiche du tournoi.", sur="Tournoi", titre="Inscription | confirmée !",
      corps=[para("Bonjour [PSEUDO], le tournoi <b>[NOM_TOURNOI]</b>, organisé par [ORGANISATEUR], est en ligne. Votre participation est enregistrée."),
             infos([("Début", "[DATE_DEBUT_TOURNOI]")]), bouton("Voir le tournoi", "[LIEN_TOURNOI]"), para(GMT)])
 mail(id="88-tournoi-demarre-bientot", cat=S_TOURNOIS, marketing=False, quand="Avant le début d'un tournoi (tourn_start)" + INFO_SITE,
-     objet="Tournoi [NOM_TOURNOI] : début le [DATE_DEBUT_TOURNOI]", pre="Connectez-vous quelques minutes avant pour être prêt.", sur="Tournoi", titre="Le tournoi | approche.",
+     objet="Tournoi [NOM_TOURNOI] : début le [DATE_DEBUT_TOURNOI]", pre="Connectez-vous quelques minutes avant le début.", sur="Tournoi", titre="Le tournoi | approche.",
      corps=[billet("[NOM_TOURNOI]", [("Début", "[HEURE_DEBUT]"), ("Organisateur", "[ORGANISATEUR]")], jour="[JJ]", mois="[MOIS_COURT]"),
             bouton("Voir le tournoi", "[LIEN_TOURNOI]"), para(GMT)])
 mail(id="89-tournoi-nouvelle-ronde", cat=S_TOURNOIS, marketing=False, quand="Au début de chaque ronde (tourn_startround)" + INFO_SITE,
@@ -215,7 +215,7 @@ mail(id="96-tournoi-termine", cat=S_TOURNOIS, marketing=False, quand="À la fin 
      corps=[para("Bonjour [PSEUDO], le tournoi <b>[NOM_TOURNOI]</b>, organisé par [ORGANISATEUR], est terminé. Merci d'y avoir participé !"),
             bouton("Voir les résultats", "[LIEN_TOURNOI]")])
 mail(id="97-tournoi-instructions", cat=S_TOURNOIS, marketing=False, quand="Quelques heures avant un événement-tournoi d'Europe Échecs (tourn_instructions)" + INFO_SITE,
-     objet="[NOM_EVENEMENT] : les instructions", pre="Le [DATE_EVENEMENT], heure de Paris. Tout ce qu'il faut savoir pour bien jouer.", sur="Tournoi · instructions", titre="Prêt pour | le tournoi ?",
+     objet="[NOM_EVENEMENT] : les instructions", pre="Le [DATE_EVENEMENT], heure de Paris. Tout ce qu'il faut savoir pour bien jouer.", sur="Tournoi · instructions", titre="Tout pour | bien jouer.",
      corps=[billet("[NOM_EVENEMENT]", [("Heure", "[HEURE_EVENEMENT], heure de Paris"), ("Où", "la zone de jeu Europe Échecs")], jour="[JJ]", mois="[MOIS_COURT]"),
             para("Connectez-vous un peu avant pour vous familiariser avec la zone de jeu."),
             etapes([("Suivre le tournoi", "L'heure, la cadence et les rondes s'affichent sur la zone de jeu. À gauche, un compte à rebours annonce chaque ronde ; « l'œil » du tournoi donne les résultats, le classement et les parties en cours."),
@@ -240,7 +240,7 @@ mail(id="99-evenement-valide", cat=S_EVENEMENTS, marketing=False, quand="Inscrip
             para("D'ici là, découvrez la zone de jeu si vous ne la connaissez pas encore :"),
             bouton("Découvrir la zone de jeu", L("ZONE_DE_JEU"))],
      sign="À très bientôt !<br><b>L'équipe d'Europe Échecs</b>")
-mail(id="100-evenement-refuse", cat=S_EVENEMENTS, marketing=False, quand="Inscription à un événement refusée (event_reject)" + INFO_SITE,
+mail(id="100-evenement-refuse", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=S_EVENEMENTS, marketing=False, quand="Inscription à un événement refusée (event_reject)" + INFO_SITE,
      objet="[NOM_EVENEMENT] : votre inscription n'a pas pu être validée", pre="Contactez-nous pour en savoir plus.", sur="Votre inscription", titre="Inscription | non validée.",
      corps=[para("Bonjour [PSEUDO], nous n'avons malheureusement pas pu valider votre inscription à <b>[NOM_EVENEMENT]</b>. Contactez-nous pour en savoir plus :"),
             bouton("Contacter l'équipe", "[LIEN_AIDE]")])
@@ -250,12 +250,12 @@ mail(id="101-cours-inscription", cat=S_EVENEMENTS, marketing=False, quand="Inscr
             para(petit('Une question ? <a href="[LIEN_AIDE]" style="color:#6b6b66">Contactez-nous</a>.'))],
      sign="Merci de votre confiance, et à bientôt !<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="102-masterclass-inscription", cat=S_EVENEMENTS, marketing=False, quand="Inscription à une masterclass (masterclass_confirm)" + INFO_SITE,
-     objet="Masterclass « [TITRE_MASTERCLASS] » : vous êtes inscrit", pre="Retrouvez la page de la masterclass pour la date et le lien.", sur="Masterclass", titre="Vous êtes | inscrit !",
+     objet="Masterclass « [TITRE_MASTERCLASS] » : inscription confirmée", pre="Retrouvez la page de la masterclass pour la date et le lien.", sur="Masterclass", titre="Inscription | confirmée !",
      corps=[para("Bonjour [PSEUDO], votre inscription à la masterclass <b>« [TITRE_MASTERCLASS] »</b> est confirmée."),
             bouton("Voir la masterclass", "[LIEN_MASTERCLASS]")])
 mail(id="103-masterclass-invitation", cat=S_EVENEMENTS, marketing=False, quand="Invitation gratuite à une masterclass, avec un code (masterclass_invit)" + INFO_SITE,
      objet="Votre invitation à la masterclass « [TITRE_MASTERCLASS] »", pre="Votre place est offerte : 3 étapes pour l'activer avec votre code.", sur="Masterclass", titre="Votre place | est offerte.",
-     corps=[para("Bonjour [PSEUDO], vous êtes invité à la masterclass <b>« [TITRE_MASTERCLASS] »</b>. Pour activer votre place :"),
+     corps=[para("Bonjour [PSEUDO], une place vous est offerte pour la masterclass <b>« [TITRE_MASTERCLASS] »</b>. Pour l'activer :"),
             etapes([("Ouvrez la page de la masterclass", "Cliquez sur « S'inscrire à cette Masterclass » : elle s'ajoute à votre panier."),
                     ("Saisissez votre code", "Dans « Vous disposez d'une réduction ? », entrez <b>[CODE_INVITATION]</b> : la masterclass devient gratuite."),
                     ("Terminez la commande", "Vous recevrez un e-mail de confirmation.")]),
@@ -281,7 +281,7 @@ mail(id="106-fairplay-avertissement", cat=S_FAIRPLAY, marketing=False, quand="Au
             para("La situation et les éventuelles restrictions appliquées à votre compte sont détaillées ici. Merci d'en prendre connaissance :"),
             bouton("Voir mon dossier", "[LIEN_DOSSIER]")],
      sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>")
-mail(id="107-probleme-traite", cat=S_FAIRPLAY, marketing=False, quand="Après le traitement d'un problème sur une ou plusieurs parties (problem_solved et problem_solved_user, identiques)" + INFO_SITE,
+mail(id="107-probleme-traite", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=S_FAIRPLAY, marketing=False, quand="Après le traitement d'un problème sur une ou plusieurs parties (problem_solved et problem_solved_user, identiques)" + INFO_SITE,
      objet="Un problème sur vos parties a été traité", pre="[PROBLEME] : voici la solution adoptée.", sur="Vos parties", titre="Problème | traité.",
      corps=[para("Bonjour [PSEUDO], nous avons traité un problème concernant les parties suivantes :"),
             '<!-- PARTIE : une ligne par partie -->' + infos([("[BLANCS_1] – [NOIRS_1]", "[DATE_PARTIE_1]")]),
@@ -294,7 +294,7 @@ mail(id="108-message-d-un-joueur", cat=S_COMMU, marketing=False, quand="Quand un
      corps=[para("Bonjour, <b>[EXPEDITEUR_PSEUDO]</b> vous a écrit depuis Europe Échecs :"),
             encadre("[MESSAGE]"),
             para(petit("Pour lui répondre, répondez simplement à cet e-mail."))])
-mail(id="109-commentaire-non-valide", cat=S_COMMU, marketing=False, quand="Quand un commentaire d'article n'est pas validé (refuscommentaire)" + INFO_SITE,
+mail(id="109-commentaire-non-valide", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=S_COMMU, marketing=False, quand="Quand un commentaire d'article n'est pas validé (refuscommentaire)" + INFO_SITE,
      objet="Votre commentaire n'a pas été publié", pre="Sur l'article « [TITRE_ARTICLE] ». La charte de publication est en bas de chaque article.", sur="Vos commentaires", titre="Commentaire | non publié.",
      corps=[para("Bonjour, votre commentaire n'a pas été publié."),
             infos([("Article", "[TITRE_ARTICLE]"), ("Raison", "[RAISON_REFUS]")]),
@@ -329,7 +329,7 @@ mail(id="114-message-de-l-equipe", cat=S_SUPPORT, marketing=False, quand="Messag
 
 # ---------- PrediChess ----------
 mail(id="115-predichess-premier", cat=S_PREDI, marketing=False, quand="Au 1er du classement PrediChess d'un événement (predichess_prize_first)" + INFO_SITE,
-     objet="PrediChess [EVENEMENT] : vous avez gagné !", pre="1re place : un sweat Europe Échecs vous attend. Il nous faut votre adresse, votre taille et votre couleur.", sur="PrediChess · [EVENEMENT]", titre="Félicitations, | [PSEUDO] !",
+     objet="PrediChess [EVENEMENT] : vous avez gagné !", pre="Première place : un sweat Europe Échecs vous attend. Il nous faut votre adresse, votre taille et votre couleur.", sur="PrediChess · [EVENEMENT]", titre="Félicitations, | [PSEUDO] !",
      corps=[para("Bravo [PSEUDO] : vous terminez <b>1<sup>er</sup></b> du classement PrediChess de [EVENEMENT], et vous gagnez <b>un sweat Europe Échecs</b> !"),
             para("Pour vous l'envoyer, il nous faut votre adresse postale, la couleur et la taille de votre choix :"),
             bouton("Envoyer mes informations", "[LIEN_AIDE]"),
@@ -350,10 +350,10 @@ mail(id="117-parrainage-invitation", cat=S_PARRAIN, quand="Invitation envoyée p
      objet="[PRENOM_OU_EMAIL_PARRAIN] vous invite à jouer aux échecs", pre="Créez votre compte gratuit et défiez des joueurs du monde entier. Votre période d'essai est doublée.", sur="Invitation", titre="Une partie | d'échecs ?",
      corps=[para("Bonjour, <b>[EMAIL_PARRAIN]</b> vous invite à découvrir la zone de jeu d'Europe Échecs : défiez des joueurs du monde entier et progressez."),
             liste(["[AVANTAGE_1]", "[AVANTAGE_2]", "[AVANTAGE_3]"]),
-            encadre("<b>Invité par un ami, votre période d'essai est doublée.</b> Et en jouant au moins [NB_PARTIES_PARRAINAGE] parties, vous offrez un bonus à votre parrain."),
+            encadre("<b>Grâce à cette invitation, votre période d'essai est doublée.</b> Et en jouant au moins [NB_PARTIES_PARRAINAGE] parties, vous offrez un bonus à votre parrain."),
             bouton("Créer mon compte gratuit", "[LIEN_INSCRIPTION]"),
             para(petit('Jouez aussi sur mobile : <a href="[LIEN_APP_IOS]" style="color:#6b6b66">iPhone</a> · <a href="[LIEN_APP_ANDROID]" style="color:#6b6b66">Android</a>.'))],
-     sign="Soyez le bienvenu !<br><b>L'équipe d'Europe Échecs</b>")
+     sign="À très bientôt sur Europe Échecs !<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="118-parrainage-ami-inscrit", cat=S_PARRAIN, marketing=False, quand="Au parrain, quand un ami invité crée son compte (sponsorship_create_account)" + INFO_SITE,
      objet="Votre ami a créé son compte", pre="Après [NB_PARTIES_PARRAINAGE] parties jouées, votre parrainage sera validé.", sur="Parrainage", titre="Votre ami | vous a rejoint !",
      corps=[para("Bonne nouvelle : votre ami <b>[EMAIL_FILLEUL]</b> a créé son compte. Pour que votre parrainage soit validé, il doit jouer au moins [NB_PARTIES_PARRAINAGE] parties. Encouragez-le !"),
@@ -372,7 +372,7 @@ mail(id="121-parrainage-relancez", cat=S_PARRAIN, quand="Au parrain dont des inv
      objet="Vos amis n'ont pas encore activé leur compte", pre="Relancez-les : chaque parrainage validé prolonge votre abonnement.", sur="Parrainage", titre="Un petit | rappel ?",
      corps=[para("Certains des amis que vous avez invités n'ont pas encore activé leur compte. Relancez-les : chaque parrainage validé vous rapproche d'un bonus."),
             bouton("Relancer mes amis", "[LIEN_PARRAINAGES]")])
-mail(id="122-parrainage-adresse-erreur", cat=S_PARRAIN, marketing=False, quand="Quand l'invitation n'a pas pu être envoyée (sponsorship_email_error)" + INFO_SITE,
+mail(id="122-parrainage-adresse-erreur", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=S_PARRAIN, marketing=False, quand="Quand l'invitation n'a pas pu être envoyée (sponsorship_email_error)" + INFO_SITE,
      objet="Votre invitation n'a pas pu être envoyée à [EMAIL_FILLEUL]", pre="Vérifiez l'adresse dans « Mes parrainages » et corrigez-la si besoin.", sur="Parrainage", titre="Adresse | à vérifier.",
      corps=[para("Nous n'avons pas pu envoyer votre invitation à <b>[EMAIL_FILLEUL]</b>. Vérifiez l'adresse dans vos parrainages et corrigez-la si besoin :"),
             bouton("Vérifier l'adresse", "[LIEN_PARRAINAGES]")])

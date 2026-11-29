@@ -130,7 +130,16 @@ Recommandation : compact + diagramme pour le jeu en différé et les tournois, R
 2. **Affiche jaune** (offres : 06, 24, 34, 39 à 41, 23) : bandeau jaune pleine largeur, titre très gros, pièce marine.
 3. **Carte de membre** (abonnement : 07, 08, 10, 20, 29, 32, 48) : une carte au pseudo du joueur, avec sa formule et sa date.
 
-**Pièce en filigrane** : le pion (qui ressemblait à un bonhomme de neige) et le Fou ne sont plus utilisés ; seulement Roi, Dame, Tour et Cavalier (appliqué le 29 novembre 2026).
+**Décidé le 29 novembre 2026** : Affiche jaune retenue (sans pièce, titre centré) pour 06, 23, 24, 34, 39, 40 et 41 ; Carte de membre retenue pour 07, 08, 10, 20, 29, 32 et 48 ; Feuille de partie abandonnée. La pièce en filigrane est retirée de tous les bandeaux.
+
+**Relecture complète des 117 e-mails (29 novembre 2026)** :
+- 14 et 15 : « Elle laisse la place » → « Cette formule laisse la place » (erreur de grammaire).
+- 97 : apostrophe droite dans « l'œil » corrigée (le moteur traite maintenant toutes les lettres, œ compris).
+- 68 : le pré-en-tête parlait de se reconnecter, ce que le modèle du site ne dit pas → « Pour le conserver, renouvelez votre abonnement. »
+- Espaces insécables ajoutées : « n° » devant le numéro de commande, « Pack Jeu+ », « Pack Intégral » (jamais coupés en fin de ligne), « 42 parties ».
+- Accords neutres : « Inscription confirmée » au lieu de « Vous êtes inscrit » (77, 87, 102), « Une invitation pour vous » (86), « une place vous est offerte » (103), « Membre Europe Échecs » (07), « votre abonnement a un an » (47, 48), « Son auteur vous donne rendez-vous » (62), 56, 83, 85, 88, 97, 117.
+- Signature « Cordialement » au lieu de « Bonnes parties ! » dans les e-mails délicats : paiement refusé (18, 31), suppression (66), inscription refusée (100), problème traité (107), commentaire refusé (109), adresse en erreur (122).
+- 115 : « Première place » dans le pré-en-tête (l'exposant ne s'affiche pas dans la boîte de réception).
 
 ## 6. Plan sur 90 jours (AARRR)
 

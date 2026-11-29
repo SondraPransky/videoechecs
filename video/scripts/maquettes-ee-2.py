@@ -92,6 +92,6 @@ for i in FEUILLE:
                              "ENTETE": LOGO_BANDE + f'<tr><td height="4" style="height:4px;background:{JAUNE};font-size:0;line-height:0">&nbsp;</td></tr>'}, retouche_feuille)
 for i in AFFICHE:
     rendre(E[i], "affiche", {"TITRE_SUR_NUIT": False, "DAMIER": False, "ENTETE": LOGO_BANDE + "<!--BANDEAU-->"},
-           lambda h, p=g["PIECE_RUBRIQUE"].get(E[i]["cat"]): retouche_affiche(h, p))
+           retouche_affiche)
 for i in CARTES: rendre(E[i], "carte", None, retouche_carte(i))
 print(sorted(f.name for f in OUTM.glob("*.html")))

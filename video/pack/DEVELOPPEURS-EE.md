@@ -151,6 +151,8 @@ correspondance modèle par modèle dans `EMAILS-EE.md`. Les doublons du site son
 
 - **Trois gabarits**, déjà appliqués dans les fichiers HTML : *standard* (grand bandeau marine, damier, pièce) pour la plupart des e-mails ;
   *compact* pour les notifications fréquentes (79 à 114) ; *revue* pour l'éditorial (28, 33, 42, 43, police Merriweather en plus de Signika).
+  *Affiche jaune* pour les e-mails qui vendent (06, 23, 24, 34, 39, 40, 41) ; *Carte de membre* en tête des e-mails d'abonnement (07, 08, 10, 20, 29, 32, 48),
+  avec `[PSEUDO]` et les variables déjà présentes dans chaque e-mail. Plus de pièce en filigrane dans les bandeaux (29 novembre 2026).
   Rien à faire de plus : chaque fichier contient déjà son gabarit.
 - **Diagrammes (79, 81)** : `[URL_IMAGE_POSITION]` est une image de la position générée par le site, 640 px de côté environ, en JPEG ou PNG :
   cases claires `#EAF0FA`, cases foncées `#8FB3E0`, cases de départ et d'arrivée du dernier coup teintées de jaune `#FAE361`, coordonnées (1 à 8, a à h) en gris-bleu `#5A6480`,
