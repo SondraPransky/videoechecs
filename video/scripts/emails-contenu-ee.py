@@ -721,6 +721,7 @@ for e in E:
     n = int(e["id"].split("-")[0])
     if 79 <= n <= 114: e["gabarit"] = "compact"
     elif n in (28, 33, 42, 43): e["gabarit"] = "revue"
-PIECE_RUBRIQUE = {"Compte": "K", "Découverte": "N", "Abonnement": "Q", "Nouvelles formules": "Q", "Revue": "R", "Cadeaux": "B",
-                  P_PAIEMENT: "R", P_FIDELITE: "K", P_GRATUITS: "N", P_NEWS: "B", P_BOUTIQUE: "P", P_TEMPS: "N", P_RDV: "R", P_CHIFFRES: "K", P_FIDELE: "Q", P_COMMANDE: "P", P_DEMARRER: "N", P_PONTS: "B"}
+# Pièces les plus lisibles en silhouette : Roi, Dame, Tour, Cavalier (le pion et le Fou ne sont plus utilisés)
+PIECE_RUBRIQUE = {"Compte": "K", "Découverte": "N", "Abonnement": "Q", "Nouvelles formules": "Q", "Revue": "R", "Cadeaux": "Q",
+                  P_PAIEMENT: "R", P_FIDELITE: "K", P_GRATUITS: "N", P_NEWS: "N", P_BOUTIQUE: "R", P_TEMPS: "N", P_RDV: "R", P_CHIFFRES: "K", P_FIDELE: "Q", P_COMMANDE: "R", P_DEMARRER: "N", P_PONTS: "N"}
 PIECE_RUBRIQUE.update(PIECE_SITE)

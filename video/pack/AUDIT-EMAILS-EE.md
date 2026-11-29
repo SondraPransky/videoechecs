@@ -125,6 +125,13 @@ Recommandation : compact + diagramme pour le jeu en différé et les tournois, R
 
 **Validé et appliqué le 28 novembre 2026** : gabarit compact pour 79 à 114, gabarit Revue pour 28, 33, 42 et 43, diagramme de la vraie position dans 79 et 81, coups en notation figurine (♘f3, ♗b5, ♕xf7#). Détails techniques : `DEVELOPPEURS-EE.md`, section 4 sexies.
 
+**Nouvelles pistes (29 novembre 2026, à choisir, rien n'est changé)** : https://claude.ai/artifact/G39o8jEw7LeG9DAWRreaT7 — générées par `scripts/maquettes-ee-2.py`.
+1. **Feuille de partie** (jeu, tournois, bilans) : titre dans un cadre comme l'en-tête d'une feuille de notation, tableaux encadrés de marine, fond papier crème.
+2. **Affiche jaune** (offres : 06, 24, 34, 39 à 41, 23) : bandeau jaune pleine largeur, titre très gros, pièce marine.
+3. **Carte de membre** (abonnement : 07, 08, 10, 20, 29, 32, 48) : une carte au pseudo du joueur, avec sa formule et sa date.
+
+**Pièce en filigrane** : le pion (qui ressemblait à un bonhomme de neige) et le Fou ne sont plus utilisés ; seulement Roi, Dame, Tour et Cavalier (appliqué le 29 novembre 2026).
+
 ## 6. Plan sur 90 jours (AARRR)
 
 **Objectif principal :** le nombre d'abonnés payants actifs (Pack Jeu+ ou Pack Intégral, au moins une connexion dans le mois).

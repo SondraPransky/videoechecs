@@ -393,4 +393,4 @@ for _k in ("DATE_ANNULATION", "DATE_DEMANDE", "DUREE_LIMITE", "JOURS_VALIDITE", 
     EXEMPLES[_k] = "[" + _k + "]"
 EXEMPLES["JJ"] = "12"
 LOGO_SITE = {S_COMPTE: "logo-blanc", S_DIFFERE: "logo-jaune", S_TOURNOIS: "logo", S_EVENEMENTS: "logo-jaune", S_FAIRPLAY: "logo-blanc", S_COMMU: "logo", S_SUPPORT: "logo-blanc", S_PREDI: "logo-jaune", S_PARRAIN: "logo-jaune"}
-PIECE_SITE = {S_COMPTE: "K", S_DIFFERE: "N", S_TOURNOIS: "R", S_EVENEMENTS: "B", S_FAIRPLAY: "K", S_COMMU: "P", S_SUPPORT: "Q", S_PREDI: "B", S_PARRAIN: "P"}
+PIECE_SITE = {S_COMPTE: "K", S_DIFFERE: "N", S_TOURNOIS: "R", S_EVENEMENTS: "K", S_FAIRPLAY: "K", S_COMMU: "R", S_SUPPORT: "Q", S_PREDI: "Q", S_PARRAIN: "N"}
