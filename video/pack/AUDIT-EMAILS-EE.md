@@ -205,6 +205,23 @@ Je peux écrire ces deux séquences de prospection (3 e-mails chacune, courtes, 
 
 Pas retenu : la partie du jour et le Black Friday (écartés), et la prospection par e-mail auprès des particuliers (non sollicitée, et contraire au RGPD).
 
+## 7 bis. Conseil marketing, dernière passe (simulation) et priorisation finale
+
+Avis simulés d'après les méthodes publiées de chaque auteur (pas leur avis réel) : April Dunford, Ann Handley, Eugene Schwartz, et Claude Hopkins en contradicteur. Le détail est dans le doc « Bilan, audit et plan ».
+- **Dunford** : contre le gratuit (grandes plateformes, vidéos gratuites), la zone de jeu seule perd ; se positionner comme la référence francophone pour progresser (revue depuis 1959, vidéos de Maîtres et Grands Maîtres, livres).
+- **Handley** : 117 e-mails signés « L'équipe » sonnent comme une institution ; varier les signataires, une lettre mensuelle écrite à un lecteur.
+- **Schwartz** : adapter la première ligne au niveau de connaissance du public (ancien abonné, compte gratuit, lecteur papier) ; dire la méthode plutôt que « progressez » ; reprendre les mots des joueurs (questionnaire 47).
+- **Hopkins** : rien n'est encore mesuré ; geler les nouvelles idées 3 mois, un test par mois, chiffres précis plutôt que « des milliers ».
+
+**Priorisation finale :**
+1. Mettre en service et mesurer (UTM, tableau de bord ventes, réabonnements, désinscriptions).
+2. Règle de pression et page « Mes e-mails ».
+3. Positionnement « référence francophone pour progresser » dans les e-mails qui vendent.
+4. Lettre mensuelle signée, avec « Il y a 50 ans dans Europe Échecs » si les archives le permettent.
+5. Deux tests à petite échelle : défi « 30 jours de tactique » et 5 clubs partenaires.
+6. Puis un test d'offre sur le 06.
+Tout le reste attend les résultats des trois premiers mois.
+
 ## 8. Corrections faites pendant l'audit
 
 - 04 : heure de la suppression en heure de Paris (au lieu de GMT).
