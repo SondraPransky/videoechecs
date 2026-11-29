@@ -27,7 +27,7 @@ Ce qui se recoupe (à trancher) :
 - **Newsletter** : le modèle du site annonçait un envoi « du 1er au 5 du mois », alors que le 33 part chaque lundi. Le 77 dit « chaque semaine », comme le 33.
 - **Parrainage (117)** : la « période d'essai doublée » vient du modèle actuel du site. Aucune période d'essai n'apparaît dans les formules ni dans les 59 autres e-mails :
   il faut confirmer qu'elle existe encore.
-- **Pas repris** : `questionnaire_satisfaction_fr` (déjà couvert par le 47), `cmdsent` (couvert par le 52), `ccas_tournament_soon` (c'est la série CCAS).
+- **Pas repris** : `questionnaire_satisfaction_fr` (déjà couvert par le 47), `cmdsent` (couvert par le 52), `ccas_tournament_soon` (remplacé par l'e-mail 10 « annonce du tournoi » de la série CCAS).
 
 Ce qui ne se recoupe pas : jeu en différé, tournois, événements, fair-play, support, PrediChess et parrainage sont tous des sujets nouveaux.
 

@@ -76,7 +76,7 @@ aucun prix, délai, service ou chiffre qui ne figure pas dans les sources. Les f
 | 13, 14 Pack Progresser · 15 Pack Jeu | `relancepackprogresser`, `relanceoldpackjeu` (même texte) | — |
 | 51 Commande confirmée · 52 commande expédiée | `cmdconfirm`, `cmdsentcode` (et `cmdsent`) | — |
 
-Non repris : `ccas_tournament_soon` (série CCAS), `questionnaire_satisfaction_fr` (remplacé par le 47), `cmdsent` (couvert par le 52), `welcome_subscription` envoyait le mot de passe en clair (supprimé dans le 07).
+Non repris : `ccas_tournament_soon` (remplacé par l'e-mail 10 « annonce du tournoi » de la série CCAS), `questionnaire_satisfaction_fr` (remplacé par le 47), `cmdsent` (couvert par le 52), `welcome_subscription` envoyait le mot de passe en clair (supprimé dans le 07).
 
 ## Décisions et points à suivre
 
