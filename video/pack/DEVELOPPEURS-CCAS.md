@@ -36,7 +36,7 @@ Priorités : **(1) obligatoire avant l'ouverture**, (2) à l'ouverture, (3) dans
 | Chaque jeudi (vidéos des cours en ligne) | 08 les cours de la semaine | 2 |
 | Cours déplacé ou annulé | 09 | 1 |
 | Dernier jour de cours avant les vacances / vendredi avant la reprise | 26 pause des vacances / 27 reprise des cours | 1 |
-| Tournoi (5 jours avant et jour J), inscription, résultats le lendemain | 10, 11, 12 | 2 |
+| Tournoi (5 jours avant et jour J), inscription, résultats le lendemain | 10 (remplace le modèle du site `ccas_tournament_soon`), 11, 12 | 2 |
 | Semaine chargée : lettre à plusieurs nouvelles (remplace le 08) | 13 | 3 |
 | 1er du mois : bilan du mois selon les jours d'entraînement (≥ 8 / 1 à 7), avec les statistiques | 14 / 24 | 2 |
 | Série de jours (≥ 5) sur le point de s'arrêter (avec la série de jours) | 15 | 3 |
