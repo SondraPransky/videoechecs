@@ -120,12 +120,12 @@ modules de la boutique (54, 56, 57) et page de préférences à créer (63).
 3. **Diagrammes générés.** Pour 79 (coup joué), 81 (partie terminée), 43 (problème) et 45 (cap franchi), une image de l'échiquier générée par le site
    avec la vraie position, plutôt qu'une image générique. C'est le visuel le plus « échecs » possible, et il est différent à chaque envoi.
 
-**Maquettes** (actuel à gauche, puis la piste, sur 4 ou 5 e-mails chacune) : https://claude.ai/artifact/CRtoDDQT44ftdMP9tSZkeD — générées par `scripts/maquettes-ee.py`.
+**Maquettes** (actuel à gauche, puis la piste, sur 4 ou 5 e-mails chacune) : (page supprimée le 29 novembre 2026, tout est appliqué) — générées par `scripts/maquettes-ee.py`.
 Recommandation : compact + diagramme pour le jeu en différé et les tournois, Revue pour l'éditorial, gabarit actuel pour tout le reste.
 
 **Validé et appliqué le 28 novembre 2026** : gabarit compact pour 79 à 114, gabarit Revue pour 28, 33, 42 et 43, diagramme de la vraie position dans 79 et 81, coups en notation figurine (♘f3, ♗b5, ♕xf7#). Détails techniques : `DEVELOPPEURS-EE.md`, section 4 sexies.
 
-**Nouvelles pistes (29 novembre 2026, à choisir, rien n'est changé)** : https://claude.ai/artifact/G39o8jEw7LeG9DAWRreaT7 — générées par `scripts/maquettes-ee-2.py`.
+**Nouvelles pistes (29 novembre 2026, à choisir, rien n'est changé)** : (page supprimée le 29 novembre 2026) — générées par `scripts/maquettes-ee-2.py`.
 1. **Feuille de partie** (jeu, tournois, bilans) : titre dans un cadre comme l'en-tête d'une feuille de notation, tableaux encadrés de marine, fond papier crème.
 2. **Affiche jaune** (offres : 06, 24, 34, 39 à 41, 23) : bandeau jaune pleine largeur, titre très gros, pièce marine.
 3. **Carte de membre** (abonnement : 07, 08, 10, 20, 29, 32, 48) : une carte au pseudo du joueur, avec sa formule et sa date.
