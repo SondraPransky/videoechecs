@@ -248,7 +248,7 @@ mail(id="32-abonnement-expire", cat=P_FIDELITE, quand="J+1 après la fin d'un ab
             bouton("Renouveler mon abonnement", L("ABONNEMENTS"))])
 mail(id="21-reconquete-j30", cat=P_FIDELITE, quand="30 jours après une fin d'abonnement ou une annulation, une seule fois" + INFO_PROPOSITION,
      objet="Ce qui a changé depuis votre départ", pre="[NOUVEAUTE_1], et d'autres nouveautés. Votre compte vous attend, à l'année ou au mois.", sur="Quoi de neuf", titre="Ce que vous avez | manqué.",
-     corps=[para("Bonjour [PSEUDO], votre abonnement s'est arrêté il y a un mois. Voici ce qui a changé depuis :"),
+     corps=[para("Bonjour [PSEUDO], votre abonnement s'est arrêté il y a un mois. Vous pouvez le reprendre quand vous voulez, au mois dès 4,90 €, sans engagement. Voici ce qui a changé depuis :"),
             nouveautes("Ce mois-ci sur Europe Échecs", [("[NOUVEAUTE_1]", ""), ("[NOUVEAUTE_2]", ""), ("[NOUVEAUTE_3]", "")]),
             JEU_PLUS, INTEGRAL,
             bouton("Revenir sur Europe Échecs", L("ABONNEMENTS")),
@@ -283,7 +283,7 @@ mail(id="25-gratuit-inactif-7j", cat=P_GRATUITS, quand="Comptes gratuits, 7 jour
             bouton("Jouer une partie", L("ZONE_DE_JEU"))])
 mail(id="26-gratuit-inactif-21j", cat=P_GRATUITS, quand="Comptes gratuits, 21 jours sans connexion, une seule fois" + INFO_PROPOSITION,
      objet="Trois semaines de nouveautés", pre="[NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu.", sur="Quoi de neuf", titre="Trois semaines | de nouveautés.",
-     corps=[para("Bonjour [PSEUDO], depuis votre dernière visite :"),
+     corps=[para("Bonjour [PSEUDO], votre compte gratuit vous attend toujours. Depuis votre dernière visite :"),
             nouveautes("Sur Europe Échecs", [("[NOUVEAUTE_1]", ""), ("[NOUVEAUTE_2]", ""), ("[NOUVEAUTE_3]", "")]),
             para("Et pour aller plus loin, le <b>Pack Jeu+</b> ouvre la zone d'entraînement tactique en illimité : des milliers d'exercices et un mode challenge pour battre votre record."),
             bouton("Revenir sur Europe Échecs", L("ZONE_DE_JEU"))])
@@ -696,6 +696,13 @@ exec((ICI / "scripts/emails-contenu-ee-site.py").read_text())   # tous les autre
 # Logo décliné par rubrique (forme officielle, couleur seule changée) : on reconnaît le type d'e-mail d'un coup d'œil
 LOGO_RUBRIQUE = {"Compte": "logo-blanc", "Découverte": "logo-jaune", "Abonnement": "logo", "Nouvelles formules": "logo-jaune", "Revue": "logo-blanc", "Cadeaux": "logo-jaune", P_PAIEMENT: "logo", P_FIDELITE: "logo-jaune", P_GRATUITS: "logo-jaune", P_NEWS: "logo-blanc", P_BOUTIQUE: "logo-jaune", P_TEMPS: "logo-jaune", P_RDV: "logo-blanc", P_CHIFFRES: "logo", P_FIDELE: "logo", P_COMMANDE: "logo-jaune", P_DEMARRER: "logo-blanc", P_PONTS: "logo-jaune"}
 LOGO_RUBRIQUE.update(LOGO_SITE)
+# Signataires selon le service (3 décembre 2026) : abonnement, rédaction, boutique ; « L'équipe d'Europe Échecs » pour le compte, le jeu et le support
+_SIGNATAIRES = {"Le service abonnement": {8, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 31, 32, 46, 47, 48, 50},
+                "La rédaction d'Europe Échecs": {28, 43, 59, 60, 62}, "La boutique Europe Échecs": {17, 39, 40, 41}}
+for e in E:
+    n = int(e["id"].split("-")[0])
+    for _qui, _ids in _SIGNATAIRES.items():
+        if n in _ids: e["sign"] = e.get("sign", SIGNATURE).replace("<b>L'équipe d'Europe Échecs</b>", f"<b>{_qui}</b>")
 for e in E: e["logo"] = LOGO_RUBRIQUE[e["cat"]]
 # Identité visuelle : damier sous l'en-tête, pièce en filigrane par rubrique, pied marine
 DAMIER = PIED_NUIT = True
@@ -706,7 +713,8 @@ SERIF_REVUE = "'Merriweather', Georgia, 'Times New Roman', serif"
 def _retouche_revue(h):
     h = h.replace('<h1 style="margin:0 0 22px;', '<h1 style="margin:0 0 22px;text-align:center;font-size:30px;', 1).replace(">&mdash;&nbsp;", ">", 1)
     h = h.replace('margin:0 0 14px">', 'margin:0 0 14px;text-align:center">', 1)
-    h = re.sub(r"font:(bold|700|800|900) (1[89]|2\d|3\d)px/([\d.]+) 'Signika'[^;\"]*", lambda m: f"font:700 {m.group(2)}px/{m.group(3)} {SERIF_REVUE}", h)
+    h = re.sub(r"font:(bold|600|700|800|900) (1[89]|2\d|3\d)px/([\d.]+) 'Signika'[^;\"]*", lambda m: f"font:700 {m.group(2)}px/{m.group(3)} {SERIF_REVUE}", h)
+    h = re.sub(r"(margin-top:10px;font:15px/1\.45 )'Signika'[^;\"]*", lambda m: m.group(1) + SERIF_REVUE, h)   # sommaire de la revue
     return h.replace("{FONTS}", "{FONTS}" + '<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">', 1)
 _FIN_NUIT = f'<tr><td height="4" style="height:4px;background:{C["jaune"]};font-size:0;line-height:0">&nbsp;</td></tr>'
 GABARITS = {
