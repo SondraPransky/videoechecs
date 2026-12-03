@@ -125,7 +125,7 @@ Il faut aussi que le site gère un code ou un lien de parrainage par abonné (`[
 | `01-confirmation-adresse.html` | À la création du compte (transactionnel) | Confirme ton adresse e-mail | Un clic, et ton compte echecs.com est prêt. | Compte (toujours envoyé) |
 | `02-bienvenue-compte-gratuit.html` | Juste après la confirmation de l'adresse | Bienvenue sur echecs.com, [PRENOM] ♟️ | 6 leçons offertes, le forum et le puzzle du jour t’attendent. | Information (désinscription possible) |
 | `03-mot-de-passe.html` | Sur demande de réinitialisation (transactionnel) | Réinitialise ton mot de passe | Ce lien est valable 1 heure. | Compte (toujours envoyé) |
-| `40-suppression-compte.html` | À la suppression du compte (transactionnel, dernier e-mail envoyé) | Ton compte echecs.com est supprimé | Tes données personnelles ont été effacées. | Compte (toujours envoyé) |
+| `40-suppression-compte.html` | À la suppression du compte (transactionnel, dernier e-mail envoyé) | Ton compte est supprimé | Tes données personnelles ont été effacées. | Compte (toujours envoyé) |
 
 ### Compte gratuit → abonnement
 
@@ -135,7 +135,7 @@ Il faut aussi que le site gère un code ou un lien de parrainage par abonné (`[
 | `05-gratuit-j7-offre.html` | J+7 après la création du compte, si pas abonné | On continue ? Des centaines de leçons t’attendent ! | Prix de lancement, sans engagement en mensuel. | Information (désinscription possible) |
 | `06-gratuit-j21-relance.html` | J+21 après la création du compte, si pas abonné et actif dans les 14 derniers jours | Tu n’as encore rien vu, [PRENOM] : il reste beaucoup à découvrir ! | Ce que les abonnés ont en plus, en 30 secondes. | Information (désinscription possible) |
 | `33-paiement-abandonne.html` | 2 heures après une page de paiement ouverte sans paiement | Ton abonnement n’est pas finalisé | Il ne manque qu’une étape. | Information (désinscription possible) |
-| `46-gratuit-nouveautes-trimestre.html` | Tous les 3 mois, aux comptes gratuits qui acceptent les e-mails d'information (après le 06 ; pas dans les 30 jours qui suivent 05, 06, 31 ou 33) | Il y a du nouveau dans l’Académie, [PRENOM] ! | [NB_NOUVELLES_LECONS_TRIMESTRE] nouvelles leçons, des masterclasses, des tournois… et ton prix de lancement t’attend. | Information (désinscription possible) |
+| `46-gratuit-nouveautes-trimestre.html` | Tous les 3 mois, aux comptes gratuits qui acceptent les e-mails d'information (après le 06 ; pas dans les 30 jours qui suivent 05, 06, 31 ou 33) | Il y a du nouveau dans l’Académie, [PRENOM] ! | [NB_NOUVELLES_LECONS_TRIMESTRE] nouvelles leçons, des masterclasses et ton prix de lancement. | Information (désinscription possible) |
 | `47-gratuit-lecons-terminees.html` | Dès que la 6ᵉ leçon offerte est validée (une seule fois) | Bravo, tu as réussi les 6 leçons offertes de l’Académie 🎉 | La suite t’attend : [LECON_SUIVANTE] et +200 autres leçons. | Information (désinscription possible) |
 | `48-gratuit-serie-puzzles.html` | Le lendemain du 7ᵉ jour de suite sur le puzzle du jour (une seule fois) | 7 puzzles de suite : belle série, [PRENOM] 🔥 | Ta régularité paie. Et si tu passais à +2 000 exercices ? | Information (désinscription possible) |
 | `49-gratuit-extrait-masterclass.html` | Quand un extrait de masterclass est publié en libre accès sur YouTube (au plus 1 par trimestre, pas le même mois que le 46) | Cadeau : [DUREE_EXTRAIT] de masterclass avec [COACH] 🎁 | [THEME], en libre accès sur YouTube. | Information (désinscription possible) |
@@ -154,7 +154,7 @@ Il faut aussi que le site gère un code ou un lien de parrainage par abonné (`[
 |---|---|---|---|---|
 | `07-confirmation-abonnement.html` | Au paiement du premier abonnement (transactionnel) | Bienvenue dans l’Académie, [PRENOM] ! | Ton abonnement est actif : voici ton récapitulatif. | Compte (toujours envoyé) |
 | `08-paiement-refuse.html` | Échec d'un prélèvement (transactionnel), relance à J+3 si non réglé | Ton paiement n’est pas passé | Mets à jour ta carte pour garder l’accès à l’Académie. | Compte (toujours envoyé) |
-| `09-paiement-recu.html` | À chaque renouvellement réussi (transactionnel) | Ton reçu echecs.com · [MOIS] | Merci ! Ton abonnement continue. | Compte (toujours envoyé) |
+| `09-paiement-recu.html` | À chaque renouvellement réussi (transactionnel) | Ton reçu de [MOIS] | Merci ! Ton abonnement continue. | Compte (toujours envoyé) |
 | `34-changement-formule.html` | Au passage du mensuel à l'annuel (ou l'inverse), transactionnel | Ta nouvelle formule est enregistrée | Voici ce qui change pour toi. | Compte (toujours envoyé) |
 | `35-carte-expire.html` | 30 jours avant l'expiration de la carte enregistrée (transactionnel) | Ta carte bancaire expire bientôt | Mets-la à jour pour éviter une interruption. | Compte (toujours envoyé) |
 | `39-changement-tarif.html` | Au moins 30 jours avant toute hausse de prix ou changement des conditions (obligatoire) | Information importante sur ton abonnement | Ce qui change le [DATE_EFFET], et tes options. | Compte (toujours envoyé) |
@@ -165,14 +165,14 @@ Il faut aussi que le site gère un code ou un lien de parrainage par abonné (`[
 |---|---|---|---|---|
 | `10-demarrage-j1-parcours.html` | J+1 après l'abonnement | Par où commencer ? Ton parcours en 3 étapes | Initiation, 1400, 1600, 1800 : trouve ton niveau. | Information (désinscription possible) |
 | `11-demarrage-j3-exercices.html` | J+3 après l'abonnement | 10 minutes par jour suffisent | +2 000 exercices, rangés par thème et par niveau. | Information (désinscription possible) |
-| `12-demarrage-j6-masterclasses.html` | J+6 après l'abonnement | Les Grands Maîtres t’attendent | Masterclasses en direct et replays, inclus dans ton abonnement. | Information (désinscription possible) |
+| `12-demarrage-j6-masterclasses.html` | J+6 après l'abonnement | Les Maîtres et Grands Maîtres t’attendent | Masterclasses en direct et replays, inclus dans ton abonnement. | Information (désinscription possible) |
 | `13-demarrage-j10-communaute.html` | J+10 après l'abonnement | Joue, partage, mesure-toi | Tournois en ligne, forum, tes parties analysées. | Information (désinscription possible) |
 
 ### Bilan du mois
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `14-bilan-mois-actif.html` | Le 1er du mois, si au moins 8 jours d'entraînement dans le mois écoulé | [PRENOM], ton mois d’échecs en chiffres 🔥 | [NB_JOURS_ACTIFS] jours d’entraînement, [NB_LECONS] leçons, [NB_EXERCICES] exercices : bravo ! | Information (désinscription possible) |
+| `14-bilan-mois-actif.html` | Le 1er du mois, si au moins 8 jours d'entraînement dans le mois écoulé | [PRENOM], ton mois d’échecs en chiffres 🔥 | [NB_JOURS_ACTIFS] jours, [NB_LECONS] leçons, [NB_EXERCICES] exercices : bravo ! | Information (désinscription possible) |
 | `44-bilan-mois-peu-actif.html` | Le 1er du mois, si 1 à 7 jours d'entraînement dans le mois écoulé | [PRENOM], ton mois d’échecs : on continue ? | [NB_LECONS] leçons ce mois-ci. 10 minutes de plus par semaine, et ça change tout. | Information (désinscription possible) |
 
 ### Réactivation

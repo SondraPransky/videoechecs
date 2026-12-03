@@ -37,7 +37,7 @@ mail(id="46-gratuit-nouveautes-trimestre", cat="Compte gratuit → abonnement",
      quand="Tous les 3 mois, aux comptes gratuits qui acceptent les e-mails d'information (après le 06 ; pas dans les 30 jours qui suivent 05, 06, 31 ou 33)",
      alt="Quoi de neuf à l'Académie ?",
      exemples={"TITRE_UNE": "Les finales de Tours, par Marc Quenehen", "DESCRIPTION_UNE": "Lucena, Philidor, la Tour active : 18 leçons pour sauver ou gagner les finales les plus fréquentes."},
-     objet="Il y a du nouveau dans l'Académie, [PRENOM] !", pre="[NB_NOUVELLES_LECONS_TRIMESTRE] nouvelles leçons, des masterclasses, des tournois… et ton prix de lancement t'attend.",
+     objet="Il y a du nouveau dans l'Académie, [PRENOM] !", pre="[NB_NOUVELLES_LECONS_TRIMESTRE] nouvelles leçons, des masterclasses et ton prix de lancement.",
      sur="Ton compte gratuit", titre="Du nouveau | [PERIODE] !",
      corps=[para("[PRENOM], ces 3 derniers mois, l'Académie s'est encore enrichie :"),
             nouveautes("Ces 3 derniers mois", [("Nouvelles leçons", "[NB_NOUVELLES_LECONS_TRIMESTRE]"), ("Masterclasses en direct", "[NB_MASTERCLASSES_TRIMESTRE]"), ("Cours en vidéo", "[NB_VIDEOS_TRIMESTRE]"), ("Tournois organisés", "[NB_TOURNOIS_TRIMESTRE]")]),
@@ -100,14 +100,14 @@ mail(id="08-paiement-refuse", cat="Abonnement", marketing=False, quand="Échec d
             para("Mets à jour ton moyen de paiement pour garder l'accès à tes leçons, tes exercices et les masterclasses."), bouton("Mettre à jour ma carte", L("PAIEMENT")),
             para('<span style="color:#6b6b66;font-size:14px">Sans régularisation, ton accès sera suspendu le [DATE_SUSPENSION]. Ta progression reste enregistrée.</span>')])
 mail(id="09-paiement-recu", cat="Abonnement", marketing=False, quand="À chaque renouvellement réussi (transactionnel)",
-     objet="Ton reçu echecs.com · [MOIS]", pre="Merci ! Ton abonnement continue.", sur="Reçu", titre="Merci, [PRENOM] !",
+     objet="Ton reçu de [MOIS]", pre="Merci ! Ton abonnement continue.", sur="Reçu", titre="Merci, [PRENOM] !",
      corps=[para("Ton abonnement à l'Académie est renouvelé. Tu vas pouvoir continuer à progresser !"), recu([("Formule", "[FORMULE]"), ("Date", "[DATE]"), ("Prochain paiement", "[DATE_PROCHAIN_PAIEMENT]")], "Montant", "[PRIX]"),
             bouton("Voir ma facture", L("FACTURES"))])
 
 # ---------- 4. Démarrage de l'abonné ----------
 mail(id="10-demarrage-j1-parcours", cat="Démarrage de l'abonné", quand="J+1 après l'abonnement", img="etapes", alt="Valide chaque étape",
      objet="Par où commencer ? Ton parcours en 3 étapes", pre="Initiation, 1400, 1600, 1800 : trouve ton niveau.", sur="Ton parcours", titre="Trouve ton niveau.",
-     corps=[para("[PRENOM], l'Académie est organisée en parcours : <b>Initiation</b>, <b>Objectif 1400</b>, <b>1600</b>, <b>1800</b>, puis <b>2000 et +</b>."),
+     corps=[para("[PRENOM], l'Académie est organisée en parcours : <b>Initiation</b>, <b>Objectif 1400</b>, <b>1600</b>, <b>1800</b>, puis <b>2000 et plus</b>."),
             liste(['Choisis le parcours qui correspond à ton niveau, ou <a href="[LIEN_TEST_PLACEMENT]" style="color:#1f5fa8">passe le test de placement</a> (5 minutes)', "Fais une leçon : vidéo, cours, exercices, quiz", "Valide le quiz pour débloquer la suivante"]),
             bouton("Choisir mon parcours", L("PARCOURS"))])
 mail(id="11-demarrage-j3-exercices", cat="Démarrage de l'abonné", quand="J+3 après l'abonnement", img="exercices", alt="Les exercices de l'Académie",
@@ -115,7 +115,7 @@ mail(id="11-demarrage-j3-exercices", cat="Démarrage de l'abonné", quand="J+3 a
      corps=[para("La régularité fait plus que les longues séances. Chaque jour, quelques exercices à ton niveau : mat en 1, fourchette, clouage, finales…"),
             para("Ta <b>série de jours</b> s'affiche sur ton tableau de bord : essaie de ne pas la casser !"), bouton("Faire mes exercices du jour", L("EXERCICES"))])
 mail(id="12-demarrage-j6-masterclasses", cat="Démarrage de l'abonné", quand="J+6 après l'abonnement", img="masterclasses", alt="Les masterclasses en direct",
-     objet="Les Grands Maîtres t'attendent", pre="Masterclasses en direct et replays, inclus dans ton abonnement.", sur="Masterclasses", titre="Apprends des meilleurs.",
+     objet="Les Maîtres et Grands Maîtres t'attendent", pre="Masterclasses en direct et replays, inclus dans ton abonnement.", sur="Masterclasses", titre="Apprends des meilleurs.",
      corps=[para("Gata Kamsky, Fabien Libiszewski, Sylvain Ravot, Marc Quenehen… Les masterclasses sont <b>incluses</b> dans ton abonnement, en direct et en replay."),
             para("Tu peux poser tes questions pendant le direct. Une occasion à ne pas rater !"), bouton("Voir les masterclasses", L("MASTERCLASSES"))])
 mail(id="13-demarrage-j10-communaute", cat="Démarrage de l'abonné", quand="J+10 après l'abonnement", img="tournois", alt="Les tournois en ligne",
@@ -129,7 +129,7 @@ NOUV_MOIS = nouveautes("Ce mois-ci dans l'Académie", [("Nouvelles leçons", "[N
 NOUV_ACA = nouveautes("Cette semaine dans l'Académie", [("Nouvelles leçons", "[NB_NOUVELLES_LECONS]"), ("Cours et masterclasses en vidéo", "[NB_VIDEOS_SEMAINE]"), ("Tournois organisés", "[NB_TOURNOIS_SEMAINE]")])
 mail(id="14-bilan-mois-actif", cat="Bilan du mois", quand="Le 1er du mois, si au moins 8 jours d'entraînement dans le mois écoulé", alt="Ton mois d'échecs",
      exemples={"NB_JOURS_ACTIFS": "18", "NB_COURS_SUIVIS": "6", "NB_LECONS": "26", "NB_EXERCICES": "412", "NB_PARTIES": "47", "SERIE": "12", "PROGRESSION_PARCOURS": "62"},
-     objet="[PRENOM], ton mois d'échecs en chiffres 🔥", pre="[NB_JOURS_ACTIFS] jours d'entraînement, [NB_LECONS] leçons, [NB_EXERCICES] exercices : bravo !", sur="Ton bilan de [MOIS]", titre="[NB_JOURS_ACTIFS] jours d'entraînement, | bravo !",
+     objet="[PRENOM], ton mois d'échecs en chiffres 🔥", pre="[NB_JOURS_ACTIFS] jours, [NB_LECONS] leçons, [NB_EXERCICES] exercices : bravo !", sur="Ton bilan de [MOIS]", titre="[NB_JOURS_ACTIFS] jours d'entraînement, | bravo !",
      corps=[para("[PRENOM], voici ton bilan du mois :"),
             tuiles([("[NB_COURS_SUIVIS]", "Cours suivis"), ("[NB_LECONS]", "Leçons"), ("[NB_EXERCICES]", "Exercices réussis")]),
             tuiles([("[NB_PARTIES]", "Parties jouées"), ("[SERIE]", "Jours de série"), ("[TAUX_REUSSITE]&nbsp;%", "Réussite")]),
@@ -274,7 +274,7 @@ mail(id="39-changement-tarif", cat="Abonnement", marketing=False, quand="Au moin
      corps=[para("[PRENOM], à partir du <b>[DATE_EFFET]</b>, [CHANGEMENT]."), para("Si tu ne souhaites pas continuer, tu peux résilier à tout moment avant cette date, sans frais."),
             bouton("Gérer mon abonnement", L("ABONNEMENT_GERER")), para('<span style="color:#6b6b66;font-size:14px">Les conditions générales mises à jour sont <a href="[LIEN_CGV]" style="color:#1f5fa8">disponibles ici</a>.</span>')])
 mail(id="40-suppression-compte", cat="Compte", marketing=False, quand="À la suppression du compte (transactionnel, dernier e-mail envoyé)",
-     objet="Ton compte echecs.com est supprimé", pre="Tes données personnelles ont été effacées.", sur="Ton compte", titre="Au revoir, [PRENOM].",
+     objet="Ton compte est supprimé", pre="Tes données personnelles ont été effacées.", sur="Ton compte", titre="Au revoir, [PRENOM].",
      corps=[para("Ton compte echecs.com et tes données personnelles ont été supprimés, comme tu l'as demandé. Tu ne recevras plus d'e-mails de notre part."),
             para("Si tu changes d'avis, tu pourras toujours créer un nouveau compte : les 6 leçons, le forum et le puzzle du jour resteront gratuits."),
             para('<span style="color:#6b6b66;font-size:14px">Tu n\'es pas à l\'origine de cette demande ? Écris-nous vite à [EMAIL_CONTACT].</span>')],

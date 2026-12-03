@@ -117,7 +117,7 @@ NOUV_MOIS = nouveautes("Ce mois-ci sur la plateforme", [("Cours en direct", "[NB
 NOUV_CCAS = nouveautes("Cette semaine sur la plateforme", [("Cours en direct", "[NB_COURS_SEMAINE]"), ("Nouveaux exercices", "[NB_NOUVEAUX_EXERCICES]"), ("Tournois organisés", "[NB_TOURNOIS_SEMAINE]")])
 mail(id="14-bilan-mois-actif", cat="Bilan du mois", quand="Le 1er du mois, si au moins 8 jours d'entraînement dans le mois écoulé (à activer avec les statistiques)", alt="Ton mois d'échecs",
      exemples={"NB_JOURS_ACTIFS": "15", "NB_COURS_SUIVIS": "7", "NB_LECONS": "22", "NB_EXERCICES": "318", "NB_PARTIES": "35", "SERIE": "9", "PROGRESSION_PARCOURS": "62"},
-     objet="[PSEUDO], ton mois d'échecs en chiffres 🔥", pre="[NB_JOURS_ACTIFS] jours d'entraînement, [NB_LECONS] leçons, [NB_EXERCICES] exercices : bravo !", sur="Ton bilan de [MOIS]", titre="[NB_JOURS_ACTIFS] jours d'entraînement, | bravo !",
+     objet="[PSEUDO], ton mois d'échecs en chiffres 🔥", pre="[NB_JOURS_ACTIFS] jours, [NB_LECONS] leçons, [NB_EXERCICES] exercices : bravo !", sur="Ton bilan de [MOIS]", titre="[NB_JOURS_ACTIFS] jours d'entraînement, | bravo !",
      corps=[para("[PSEUDO], voici ton bilan du mois :"),
             tuiles([("[NB_COURS_SUIVIS]", "Cours en direct"), ("[NB_LECONS]", "Leçons"), ("[NB_EXERCICES]", "Exercices réussis")]),
             tuiles([("[NB_PARTIES]", "Parties jouées"), ("[SERIE]", "Jours de série"), ("[TAUX_REUSSITE]&nbsp;%", "Réussite")]),
