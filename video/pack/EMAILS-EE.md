@@ -165,86 +165,86 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `01-activation-compte.html` | À la création du compte, si une activation est nécessaire (modèle account_confirmation) | Bienvenue ! Activez votre compte Europe Échecs | Un clic pour activer votre compte : zone de jeu, vidéos, revue et livres vous attendent. | Compte (toujours envoyé) |
-| `02-compte-multicompte.html` | À la création d'un compte par le gestionnaire d'une offre multicompte (modèle account_confirmation, variante multicompte) | Votre compte Europe Échecs est prêt | Créé par [GESTIONNAIRE] dans une offre multicompte : votre pseudo et vos services. | Compte (toujours envoyé) |
-| `03-mot-de-passe.html` | Sur demande de réinitialisation (modèle resetpass) | Réinitialisez votre mot de passe Europe Échecs | Ce lien est valable 1 heure. Vous n’avez rien demandé ? Ignorez simplement cet e-mail. | Compte (toujours envoyé) |
-| `04-suppression-compte.html` | Après la suppression du compte (modèle deletion_request_perform) | Suppression de votre compte Europe Échecs | Votre compte [PSEUDO] et ses données ont été supprimés, comme vous l’avez demandé. | Compte (toujours envoyé) |
+| `01-activation-compte.html` | À la création du compte, si une activation est nécessaire (modèle account_confirmation) | Bienvenue ! Activez votre compte en un clic | Un clic pour activer votre compte : zone de jeu, vidéos, revue et livres vous attendent. | Compte (toujours envoyé) |
+| `02-compte-multicompte.html` | À la création d'un compte par le gestionnaire d'une offre multicompte (modèle account_confirmation, variante multicompte) | [PSEUDO], votre compte est prêt | Créé par [GESTIONNAIRE] dans une offre multicompte : votre pseudo et vos services. | Compte (toujours envoyé) |
+| `03-mot-de-passe.html` | Sur demande de réinitialisation (modèle resetpass) | Choisissez un nouveau mot de passe | Ce lien est valable 1 heure. Vous n’avez rien demandé ? Ignorez simplement cet e-mail. | Compte (toujours envoyé) |
+| `04-suppression-compte.html` | Après la suppression du compte (modèle deletion_request_perform) | Compte [PSEUDO] : suppression effectuée | Votre compte [PSEUDO] et ses données ont été supprimés, comme vous l’avez demandé. | Compte (toujours envoyé) |
 
 ### Découverte
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `05-decouverte-zone-de-jeu.html` | Après la première connexion à la zone de jeu SimpleChess (modèle welcome_directplay) | Zone de jeu : 7 fonctions à connaître dès maintenant | Cadences, tournois, analyse de vos parties, joueurs à suivre : le tour du propriétaire. | Information (désinscription possible) |
-| `06-offre-de-bienvenue.html` | Offre de bienvenue après l'inscription, valable 48 h (modèle welcome_subscription_48h) | Votre offre de bienvenue : −25 % pendant 48 h | Sur tous nos Packs Web 1 et 2 ans, avec votre code personnel. L’offre s’arrête dans 48 heures. | Information (désinscription possible) |
+| `06-offre-de-bienvenue.html` | Offre de bienvenue après l'inscription, valable 48 h (modèle welcome_subscription_48h) | −25 % pendant 48 h : votre offre de bienvenue | Sur nos Packs Web 1 et 2 ans, avec votre code personnel. | Information (désinscription possible) |
 
 ### Abonnement
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `07-bienvenue-abonnement.html` | À la création du compte lors d'un abonnement (modèle welcome_subscription) | Bienvenue ! Votre compte Europe Échecs est prêt | Merci pour votre abonnement. Connectez-vous avec le pseudo et le mot de passe que vous avez choisis. | Compte (toujours envoyé) |
-| `08-abonnement-mis-en-place.html` | À la mise en place d'un abonnement à paiement récurrent (modèle recurpmt_created) | Mise en place de votre abonnement [SERVICE] | Votre abonnement récurrent est en place. Vous le gérez à tout moment depuis « Mon compte ». | Compte (toujours envoyé) |
-| `09-paiement-recu.html` | À la réception d'un paiement de commande (modèle cmdpmtreceived) | Votre commande n° [NUMERO_COMMANDE] | Paiement reçu, commande traitée : le détail de votre commande. | Compte (toujours envoyé) |
-| `10-abonnement-echeance.html` | Avant l'échéance d'un abonnement web de 1 ou 2 ans (paiement unique, renouvellement manuel), 1re relance à J-15 (modèle relance1web ; la 2e, à J-3, est l'e-mail 29) | Votre abonnement Europe Échecs arrive à échéance | [PACK] jusqu’au [DATE_FIN] : renouvelez-le pour garder vos services sans interruption. | Information (désinscription possible) |
+| `07-bienvenue-abonnement.html` | À la création du compte lors d'un abonnement (modèle welcome_subscription) | Merci pour votre abonnement, [PSEUDO] ! | Connectez-vous avec le pseudo et le mot de passe que vous avez choisis. | Compte (toujours envoyé) |
+| `08-abonnement-mis-en-place.html` | À la mise en place d'un abonnement à paiement récurrent (modèle recurpmt_created) | Mise en place de votre abonnement [SERVICE] | Abonnement récurrent en place, à gérer depuis « Mon compte ». | Compte (toujours envoyé) |
+| `09-paiement-recu.html` | À la réception d'un paiement de commande (modèle cmdpmtreceived) | Paiement reçu : commande n° [NUMERO_COMMANDE] | Paiement reçu, commande traitée : le détail de votre commande. | Compte (toujours envoyé) |
+| `10-abonnement-echeance.html` | Avant l'échéance d'un abonnement web de 1 ou 2 ans (paiement unique, renouvellement manuel), 1re relance à J-15 (modèle relance1web ; la 2e, à J-3, est l'e-mail 29) | [PACK] : échéance le [DATE_FIN] | [PACK] jusqu’au [DATE_FIN] : renouvelez-le pour garder vos services sans interruption. | Information (désinscription possible) |
 | `11-abonnement-annule.html` | À l'annulation d'un abonnement récurrent (modèle recurpmt_cancelled) | Annulation de votre abonnement [SERVICE] | Plus aucune facturation à partir d’aujourd’hui. Vous pouvez revenir quand vous voulez. | Compte (toujours envoyé) |
-| `29-abonnement-echeance-relance-2.html` | 2e relance à J-3 avant l'échéance d'un abonnement de 1 ou 2 ans, si l'abonnement n'est pas renouvelé (modèle relance2web, réécrit) | Votre abonnement s’arrête le [DATE_FIN] | Prolongez pour 2 ans et économisez jusqu’à 49,90 €, ou passez au mois, sans engagement. | Information (désinscription possible) |
+| `29-abonnement-echeance-relance-2.html` | 2e relance à J-3 avant l'échéance d'un abonnement de 1 ou 2 ans, si l'abonnement n'est pas renouvelé (modèle relance2web, réécrit) | Plus que 3 jours : votre [PACK] s’arrête le [DATE_FIN] | Prolongez pour 2 ans et économisez jusqu’à 49,90 €, ou passez au mois, sans engagement. | Information (désinscription possible) |
 
 ### Nouvelles formules
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `12-pack-jeu-devient-jeu-plus.html` | Une fois, aux abonnés du Pack Jeu en cours (passage gratuit au Pack Jeu+) | Votre Pack Jeu devient gratuitement le Pack Jeu+ | Sans rien payer de plus : l’entraînement tactique en illimité, avec des milliers d’exercices. | Compte (toujours envoyé) |
-| `13-pack-progresser-en-cours.html` | Une fois, aux abonnés du Pack Progresser en cours | Votre Pack Progresser : ce qui change | Vous gardez les mêmes services jusqu’à la fin. Ensuite, deux nouvelles formules au choix. | Compte (toujours envoyé) |
-| `14-pack-progresser-expire.html` | À l'échéance d'un abonnement Pack Progresser | Votre Pack Progresser est arrivé à échéance | Pack Jeu+ ou Pack Intégral, à l’année ou au mois : à vous de choisir. | Information (désinscription possible) |
-| `15-pack-jeu-expire.html` | À l'échéance d'un abonnement Pack Jeu | Votre Pack Jeu est arrivé à échéance | Pack Jeu+ ou Pack Intégral, à l’année ou au mois : à vous de choisir. | Information (désinscription possible) |
+| `12-pack-jeu-devient-jeu-plus.html` | Une fois, aux abonnés du Pack Jeu en cours (passage gratuit au Pack Jeu+) | Sans payer plus, le Pack Jeu devient le Pack Jeu+ | L’entraînement tactique en illimité, avec des milliers d’exercices. | Compte (toujours envoyé) |
+| `13-pack-progresser-en-cours.html` | Une fois, aux abonnés du Pack Progresser en cours | Pack Progresser : ce qui change pour vous | Vous gardez les mêmes services jusqu’à la fin. Ensuite, deux nouvelles formules au choix. | Compte (toujours envoyé) |
+| `14-pack-progresser-expire.html` | À l'échéance d'un abonnement Pack Progresser | Fin du Pack Progresser : choisissez votre formule | Pack Jeu+ ou Pack Intégral, à l’année ou au mois : à vous de choisir. | Information (désinscription possible) |
+| `15-pack-jeu-expire.html` | À l'échéance d'un abonnement Pack Jeu | Fin du Pack Jeu : choisissez votre formule | Pack Jeu+ ou Pack Intégral, à l’année ou au mois : à vous de choisir. | Information (désinscription possible) |
 
 ### Revue
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `16-revue-echeance.html` | Avant la fin d'un abonnement à la revue papier, 1re relance le 25 du mois (modèle relance1ee ; la 2e, le 8 du mois suivant, est l'e-mail 30) | Votre abonnement à la revue Europe Échecs se termine | Votre dernier numéro arrive en [ECHEANCE]. Réabonnez-vous pour ne manquer aucun numéro. | Information (désinscription possible) |
-| `30-revue-echeance-relance-2.html` | 2e relance le 8 du mois qui suit la 1re (16, le 25), avant la fin d'un abonnement à la revue papier, si rien n'est renouvelé (modèle relance2ee, réécrit) | Votre revue Europe Échecs pour 50 € de plus | Ajoutée à un Pack Intégral, la revue papier coûte 50 € au lieu de 79,95 €, avec la revue en ligne en prime. | Information (désinscription possible) |
+| `16-revue-echeance.html` | Avant la fin d'un abonnement à la revue papier, 1re relance le 25 du mois (modèle relance1ee ; la 2e, le 8 du mois suivant, est l'e-mail 30) | Revue papier : votre dernier numéro arrive en [ECHEANCE] | Votre dernier numéro arrive en [ECHEANCE]. Réabonnez-vous pour ne manquer aucun numéro. | Information (désinscription possible) |
+| `30-revue-echeance-relance-2.html` | 2e relance le 8 du mois qui suit la 1re (16, le 25), avant la fin d'un abonnement à la revue papier, si rien n'est renouvelé (modèle relance2ee, réécrit) | La revue papier dès 50 € avec un Pack | Avec un Pack Intégral, la revue papier coûte 50 € au lieu de 79,95 €. | Information (désinscription possible) |
 
 ### Cadeaux
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `17-carte-cadeau.html` | Après l'achat d'un Pack cadeau (modèle gift_code) | Votre carte cadeau Europe Échecs est prête | Le code à offrir, et la carte au format PDF à imprimer ou à envoyer. | Compte (toujours envoyé) |
+| `17-carte-cadeau.html` | Après l'achat d'un Pack cadeau (modèle gift_code) | Carte cadeau prête à offrir | Le code à offrir, et la carte au format PDF à imprimer ou à envoyer. | Compte (toujours envoyé) |
 
 ### Propositions · paiement mensuel
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `18-paiement-refuse.html` | Échec d'un prélèvement mensuel : l'accès est suspendu tout de suite (1er avis ; si rien n'a changé à J+3 : e-mail 31) · proposition, à valider | Votre accès [SERVICE] est suspendu | Le prélèvement de [MONTANT] n’a pas abouti. Mettez à jour votre carte pour retrouver votre accès. | Compte (toujours envoyé) |
-| `19-carte-bientot-expiree.html` | 30 jours avant l'expiration de la carte enregistrée (abonnements au mois) · proposition, à valider | Votre carte expire bientôt : pensez à la mettre à jour | La carte •••• [CARTE_4_CHIFFRES] expire fin [MOIS_EXPIRATION]. Une minute suffit pour la remplacer. | Compte (toujours envoyé) |
-| `20-recu-renouvellement.html` | À chaque prélèvement d'une formule au mois (seule formule renouvelée automatiquement ; 1 an et 2 ans se renouvellent à la main) · proposition, à valider | Votre reçu Europe Échecs : [SERVICE], [MOIS] | Paiement de [MONTANT] reçu. Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT]. | Compte (toujours envoyé) |
-| `31-paiement-refuse-relance.html` | J+3 après l'e-mail 18, si la carte n'a toujours pas été mise à jour (2e et dernier avis) · proposition, à valider | Votre accès [SERVICE] est toujours suspendu | Une minute pour mettre votre carte à jour, ou une autre formule dès 4,90 € par mois, sans engagement. | Compte (toujours envoyé) |
+| `18-paiement-refuse.html` | Échec d'un prélèvement mensuel : l'accès est suspendu tout de suite (1er avis ; si rien n'a changé à J+3 : e-mail 31) · proposition, à valider | Paiement refusé : accès [SERVICE] suspendu | Le prélèvement de [MONTANT] n’a pas abouti : mettez votre carte à jour. | Compte (toujours envoyé) |
+| `19-carte-bientot-expiree.html` | 30 jours avant l'expiration de la carte enregistrée (abonnements au mois) · proposition, à valider | Carte bancaire bientôt expirée : une minute pour la changer | La carte •••• [CARTE_4_CHIFFRES] expire fin [MOIS_EXPIRATION]. | Compte (toujours envoyé) |
+| `20-recu-renouvellement.html` | À chaque prélèvement d'une formule au mois (seule formule renouvelée automatiquement ; 1 an et 2 ans se renouvellent à la main) · proposition, à valider | Reçu : [SERVICE], [MOIS] | Paiement de [MONTANT] reçu. Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT]. | Compte (toujours envoyé) |
+| `31-paiement-refuse-relance.html` | J+3 après l'e-mail 18, si la carte n'a toujours pas été mise à jour (2e et dernier avis) · proposition, à valider | Accès [SERVICE] toujours suspendu | Mettez votre carte à jour, ou choisissez une formule dès 4,90 € par mois. | Compte (toujours envoyé) |
 
 ### Propositions · reconquête et montée en gamme
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `21-reconquete-j30.html` | 30 jours après une fin d'abonnement ou une annulation, une seule fois · proposition, à valider | Depuis votre départ, sur Europe Échecs | [NOUVEAUTE_1], et d’autres nouveautés. Votre compte vous attend, à l’année ou au mois. | Information (désinscription possible) |
-| `22-jeu-plus-vers-integral.html` | Nouveau (pas en place aujourd'hui) : abonnés Pack Jeu+ actifs, après un délai à fixer, une seule fois · proposition, à valider | Le Pack Intégral : vidéos, leçons et revue en plus | Pour 7 € de plus par mois : vidéos à la demande, leçons, revue en ligne et plus de 4 nouvelles vidéos par semaine. | Information (désinscription possible) |
+| `21-reconquete-j30.html` | 30 jours après une fin d'abonnement ou une annulation, une seule fois · proposition, à valider | Ce qui a changé depuis votre départ | [NOUVEAUTE_1], et d’autres nouveautés. Votre compte vous attend, à l’année ou au mois. | Information (désinscription possible) |
+| `22-jeu-plus-vers-integral.html` | Nouveau (pas en place aujourd'hui) : abonnés Pack Jeu+ actifs, après un délai à fixer, une seule fois · proposition, à valider | Le Pack Intégral : vidéos, leçons et revue en plus | 7 € de plus par mois : vidéos à la demande, leçons et revue en ligne. | Information (désinscription possible) |
 | `23-mensuel-vers-annuel.html` | Au 3ᵉ prélèvement d'un abonnement au mois, une seule fois · proposition, à valider | Passez à l’année : [ECONOMIE] d’économie sur votre [SERVICE] | Un seul paiement par an au lieu de douze, et le même accès à tout votre abonnement. | Information (désinscription possible) |
-| `32-abonnement-expire.html` | J+1 après la fin d'un abonnement de 1 ou 2 ans non renouvelé (après les relances 10 et 29 ; puis 21 à J+30) · proposition, à valider | Votre [PACK] est arrivé à échéance | Votre abonnement s’est terminé le [DATE_FIN]. Reprenez en un clic, au mois dès 4,90 € ou pour 1 ou 2 ans. | Information (désinscription possible) |
+| `32-abonnement-expire.html` | J+1 après la fin d'un abonnement de 1 ou 2 ans non renouvelé (après les relances 10 et 29 ; puis 21 à J+30) · proposition, à valider | [PACK] terminé le [DATE_FIN] : on reprend la partie ? | Terminé le [DATE_FIN]. Reprenez au mois dès 4,90 €, ou pour 1 ou 2 ans. | Information (désinscription possible) |
 
 ### Propositions · comptes gratuits
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `24-offre-bienvenue-rappel.html` | 24 h après l'e-mail 06, si aucun achat avec le code (fin de l'offre dans 24 h) · proposition, à valider | Plus que 24 heures pour votre −25 % | Votre code de bienvenue s’arrête demain, sur tous nos Packs Web 1 et 2 ans. | Information (désinscription possible) |
-| `25-gratuit-inactif-7j.html` | Comptes gratuits, 7 jours sans connexion, une seule fois par période d'inactivité · proposition, à valider | [PSEUDO], une partie sur Europe Échecs ? | Choisissez votre cadence et la force de votre adversaire : la partie commence en un clic. | Information (désinscription possible) |
-| `26-gratuit-inactif-21j.html` | Comptes gratuits, 21 jours sans connexion, une seule fois · proposition, à valider | Ce qui s’est passé sur Europe Échecs ces 3 semaines | [NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu. | Information (désinscription possible) |
+| `25-gratuit-inactif-7j.html` | Comptes gratuits, 7 jours sans connexion, une seule fois par période d'inactivité · proposition, à valider | [PSEUDO], une partie ? | Choisissez votre cadence et la force de votre adversaire : la partie commence en un clic. | Information (désinscription possible) |
+| `26-gratuit-inactif-21j.html` | Comptes gratuits, 21 jours sans connexion, une seule fois · proposition, à valider | Trois semaines de nouveautés | [NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu. | Information (désinscription possible) |
 | `27-gratuit-inactif-45j.html` | Comptes gratuits, 45 jours sans connexion, dernière relance (ensuite, plus d'e-mails d'information) · proposition, à valider | On continue à vous écrire, [PSEUDO] ? | Dites-nous si nos e-mails vous intéressent encore. Sinon, nous arrêtons de vous écrire. | Information (désinscription possible) |
-| `28-videos-de-la-semaine.html` | Chaque dimanche après-midi (bilan de la semaine : lundi, mardi, mercredi, vendredi, et le dimanche quand il y a une vidéo), à tous les comptes qui l'acceptent · proposition, à valider | Les vidéos de la semaine sur Europe Échecs | Stratégie, légende, calcul et finale : vos quatre rendez-vous de la semaine, à voir quand vous voulez. | Information (désinscription possible) |
+| `28-videos-de-la-semaine.html` | Chaque dimanche après-midi (bilan de la semaine : lundi, mardi, mercredi, vendredi, et le dimanche quand il y a une vidéo), à tous les comptes qui l'acceptent · proposition, à valider | Les vidéos de la semaine | Stratégie, légende, calcul et finale : vos quatre rendez-vous de la semaine. | Information (désinscription possible) |
 
 ### Newsletter
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `33-newsletter.html` | Chaque semaine (aujourd'hui le lundi en fin d'après-midi), à tous les comptes qui acceptent les e-mails d'information. Un article à la une, puis autant d'articles que nécessaire, et au plus un encart boutique | [OBJET_NEWSLETTER] | [PRE_EN_TETE_NEWSLETTER] | Information (désinscription possible) |
-| `77-newsletter-inscription.html` | À l'inscription à la newsletter (newsletter_confirm) · modèle actuel du site | Inscription confirmée à la newsletter Europe Échecs | Les actualités des échecs à ne pas rater, chaque semaine. | Compte (toujours envoyé) |
-| `78-newsletter-confirmer.html` | Pour mettre la liste de diffusion à jour : abonnés à la newsletter à reconfirmer (newsletter_consent_update_required_fr) · modèle actuel du site | Newsletter Europe Échecs : confirmez votre inscription | Un clic pour continuer à la recevoir. Sans réponse de votre part, vous ne la recevrez plus. | Compte (toujours envoyé) |
+| `77-newsletter-inscription.html` | À l'inscription à la newsletter (newsletter_confirm) · modèle actuel du site | Inscription à la newsletter confirmée | Les actualités des échecs à ne pas rater, chaque semaine. | Compte (toujours envoyé) |
+| `78-newsletter-confirmer.html` | Pour mettre la liste de diffusion à jour : abonnés à la newsletter à reconfirmer (newsletter_consent_update_required_fr) · modèle actuel du site | Newsletter : confirmez votre inscription | Un clic pour continuer à la recevoir ; sans réponse, elle s’arrête. | Compte (toujours envoyé) |
 
 ### Boutique
 
@@ -256,9 +256,9 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `39-noel-idees-cadeaux.html` | Début décembre, à tous les comptes qui acceptent les e-mails d'information · proposition, à valider · Mailjet | Vos idées cadeaux échecs pour Noël | Pour un passionné d’histoire, un joueur de club ou un fan : livres, revue, abonnements, vêtements et cartes cadeaux. | Information (désinscription possible) |
-| `40-noel-derniere-livraison.html` | Le dernier jour de commande pour une livraison avant Noël (date à fixer avec la boutique), sauf à ceux qui ont commandé dans la semaine · proposition, à valider · Mailjet | Commandez aujourd’hui pour être livré avant Noël | Dernier jour pour recevoir livres et échiquiers avant le 25 décembre. Ensuite, il reste la carte cadeau. | Information (désinscription possible) |
-| `41-noel-carte-cadeau.html` | Du 22 au 24 décembre, une seule fois, sauf à ceux qui ont acheté une carte cadeau · proposition, à valider · Mailjet | Un cadeau d’échecs, même le 24 décembre | La carte cadeau Europe Échecs arrive en PDF : prête à imprimer ou à envoyer, sans attendre la livraison. | Information (désinscription possible) |
+| `39-noel-idees-cadeaux.html` | Début décembre, à tous les comptes qui acceptent les e-mails d'information · proposition, à valider · Mailjet | Idées cadeaux pour joueurs d’échecs | Livres, revue, abonnements, vêtements et cartes cadeaux, selon le joueur. | Information (désinscription possible) |
+| `40-noel-derniere-livraison.html` | Le dernier jour de commande pour une livraison avant Noël (date à fixer avec la boutique), sauf à ceux qui ont commandé dans la semaine · proposition, à valider · Mailjet | Commandez aujourd’hui pour être livré avant Noël | Dernier jour pour recevoir livres et échiquiers avant le 25 décembre. | Information (désinscription possible) |
+| `41-noel-carte-cadeau.html` | Du 22 au 24 décembre, une seule fois, sauf à ceux qui ont acheté une carte cadeau · proposition, à valider · Mailjet | Un cadeau d’échecs, même le 24 décembre | La carte cadeau arrive en PDF, prête à imprimer ou à envoyer. | Information (désinscription possible) |
 
 ### Propositions · rendez-vous réguliers
 
@@ -271,28 +271,28 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `44-votre-mois.html` | Le 1er de chaque mois, aux comptes qui ont joué au moins une partie dans le mois, s'ils acceptent les e-mails d'information · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Votre mois de [MOIS_BILAN] sur Europe Échecs | [NB_PARTIES] parties, [VARIATION_ELO] points Elo et [NB_EXERCICES] exercices réussis. | Information (désinscription possible) |
+| `44-votre-mois.html` | Le 1er de chaque mois, aux comptes qui ont joué au moins une partie dans le mois, s'ils acceptent les e-mails d'information · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | [MOIS_BILAN] : vos parties, votre Elo, vos exercices | [NB_PARTIES] parties, [VARIATION_ELO] points Elo et [NB_EXERCICES] exercices réussis. | Information (désinscription possible) |
 | `45-cap-franchi.html` | Quand un joueur franchit un cap : 100ᵉ partie, nouveau record Elo, record battu en mode challenge (un seul e-mail par semaine au plus) · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Bravo [PSEUDO] : [CAP_FRANCHI] | Félicitations, [DETAIL_CAP]. On continue sur cette lancée ? | Information (désinscription possible) |
-| `49-votre-annee.html` | Début janvier, aux comptes qui ont joué dans l'année, s'ils acceptent les e-mails d'information · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Votre année [ANNEE] sur Europe Échecs | [NB_PARTIES_AN] parties, votre meilleur Elo à [ELO_MAX] et votre plus belle victoire. | Information (désinscription possible) |
+| `49-votre-annee.html` | Début janvier, aux comptes qui ont joué dans l'année, s'ils acceptent les e-mails d'information · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | [ANNEE] : votre année aux échecs | [NB_PARTIES_AN] parties, votre meilleur Elo à [ELO_MAX] et votre plus belle victoire. | Information (désinscription possible) |
 
 ### Propositions · satisfaction et fidélité
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `46-panier-abandonne.html` | 1 heure après avoir quitté la page de paiement d'un abonnement sans payer, une seule fois par semaine · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Votre [SERVICE] vous attend | Il ne reste qu’une étape pour retrouver vos vidéos, leçons et entraînements. | Information (désinscription possible) |
-| `47-satisfaction-30j.html` | 30 jours après le début d'un abonnement payant, une seule fois · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Un mois sur Europe Échecs : votre avis ? | Une question, un clic : vous recommanderiez Europe Échecs à un ami ? | Information (désinscription possible) |
+| `46-panier-abandonne.html` | 1 heure après avoir quitté la page de paiement d'un abonnement sans payer, une seule fois par semaine · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | [SERVICE] : il ne reste qu’une étape | Il ne reste qu’une étape pour retrouver vos vidéos, leçons et entraînements. | Information (désinscription possible) |
+| `47-satisfaction-30j.html` | 30 jours après le début d'un abonnement payant, une seule fois · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Un mois avec nous : votre avis ? | Une question, un clic : vous recommanderiez Europe Échecs à un ami ? | Information (désinscription possible) |
 | `48-anniversaire-abonnement.html` | Au 1er anniversaire d'un abonnement (puis chaque année), 30 jours avant l'échéance pour les formules de 1 an · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Un an avec vous, [PSEUDO] : merci ! | [NB_PARTIES_AN] parties, [NB_VIDEOS_AN] vidéos et [NB_EXERCICES_AN] exercices en un an. | Information (désinscription possible) |
-| `50-revue-papier-vers-web.html` | Abonnés à la revue papier sans abonnement web, 2 mois après le début de l'abonnement, une seule fois · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | Votre revue, aussi en ligne et en vidéo | Les parties de la revue à rejouer coup par coup, plus de 4 vidéos par semaine et la zone de jeu premium. | Information (désinscription possible) |
+| `50-revue-papier-vers-web.html` | Abonnés à la revue papier sans abonnement web, 2 mois après le début de l'abonnement, une seule fois · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md) | La revue, aussi en ligne et en vidéo | Les parties à rejouer coup par coup et plus de 4 vidéos par semaine. | Information (désinscription possible) |
 
 ### Boutique · suivi de commande
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `51-commande-confirmee.html` | Dès la commande payée sur la boutique · proposition, à valider · envoyé par la boutique | Commande n° [NUMERO_COMMANDE] confirmée, merci ! | Nous préparons votre colis. Livraison prévue autour du [DATE_LIVRAISON_ESTIMEE]. | Compte (toujours envoyé) |
-| `52-commande-expediee.html` | Quand le colis est remis au transporteur, avec le numéro de suivi · proposition, à valider · envoyé par la boutique | Votre commande n° [NUMERO_COMMANDE] est en route | Colis remis à [TRANSPORTEUR] : suivez-le avec le numéro [NUMERO_SUIVI]. | Compte (toujours envoyé) |
-| `53-commande-livree.html` | Quand le transporteur signale la livraison (ou 3 jours après l'expédition si le transporteur ne le signale pas) · proposition, à valider · envoyé par la boutique | Votre commande n° [NUMERO_COMMANDE] est arrivée | Tout est en ordre ? Un souci avec votre colis : nous sommes là pour vous aider. | Compte (toujours envoyé) |
-| `54-avis-produit.html` | 10 jours après la livraison, une seule fois par commande, s'il accepte les e-mails d'information · proposition, à valider · envoyé par la boutique | [NOM_ARTICLE_1] : qu’en pensez-vous ? | Votre avis aide les autres joueurs à choisir. Une note suffit, un commentaire si vous voulez. | Information (désinscription possible) |
-| `55-remboursement.html` | Quand un remboursement (total ou partiel) ou une annulation est validé · proposition, à valider · envoyé par la boutique | Remboursement de votre commande n° [NUMERO_COMMANDE] | [MONTANT_REMBOURSE] remboursés sur votre [MODE_PAIEMENT]. Ils apparaîtront sous quelques jours. | Compte (toujours envoyé) |
+| `51-commande-confirmee.html` | Dès la commande payée sur la boutique · proposition, à valider · envoyé par la boutique | Commande n° [NUMERO_COMMANDE] confirmée | Nous préparons votre colis. Livraison prévue autour du [DATE_LIVRAISON_ESTIMEE]. | Compte (toujours envoyé) |
+| `52-commande-expediee.html` | Quand le colis est remis au transporteur, avec le numéro de suivi · proposition, à valider · envoyé par la boutique | Commande n° [NUMERO_COMMANDE] expédiée | Colis remis à [TRANSPORTEUR] : suivez-le avec le numéro [NUMERO_SUIVI]. | Compte (toujours envoyé) |
+| `53-commande-livree.html` | Quand le transporteur signale la livraison (ou 3 jours après l'expédition si le transporteur ne le signale pas) · proposition, à valider · envoyé par la boutique | Commande n° [NUMERO_COMMANDE] livrée | Tout est en ordre ? Un souci avec votre colis : nous sommes là pour vous aider. | Compte (toujours envoyé) |
+| `54-avis-produit.html` | 10 jours après la livraison, une seule fois par commande, s'il accepte les e-mails d'information · proposition, à valider · envoyé par la boutique | [NOM_ARTICLE_1] : qu’en pensez-vous ? | Une note suffit pour aider les autres joueurs à choisir. | Information (désinscription possible) |
+| `55-remboursement.html` | Quand un remboursement (total ou partiel) ou une annulation est validé · proposition, à valider · envoyé par la boutique | Remboursement de votre commande n° [NUMERO_COMMANDE] | [MONTANT_REMBOURSE] remboursés, visibles sous quelques jours. | Compte (toujours envoyé) |
 | `56-retour-en-stock.html` | Quand un produit épuisé revient en stock, à ceux qui ont demandé à être prévenus (une seule fois) · proposition, à valider · envoyé par la boutique | [NOM_ARTICLE_1] est de retour en stock | Comme vous nous l’aviez demandé, nous vous prévenons : il est de nouveau disponible. | Information (désinscription possible) |
 | `57-panier-boutique.html` | 2 heures après un panier laissé sur la boutique par un client connecté, une seule fois par panier · proposition, à valider · envoyé par la boutique | Vous avez oublié quelque chose | [NOM_ARTICLE_1] vous attend dans votre panier. | Information (désinscription possible) |
 
@@ -300,9 +300,9 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `58-premiers-pas-tactique.html` | J+1 après la souscription d'un Pack Jeu+ ou d'un Pack Intégral, sauf s'il a déjà résolu un exercice · proposition, à valider | Votre premier défi tactique vous attend | Des milliers d’exercices en illimité et un mode challenge : battez votre premier record aujourd’hui. | Information (désinscription possible) |
-| `59-premiers-pas-videos.html` | J+3 après la souscription d'un Pack Intégral, sauf s'il a déjà regardé une vidéo · proposition, à valider | Vos 4 rendez-vous vidéo de la semaine | Stratégie le lundi, légendes le mardi, calcul le mercredi, finales le vendredi : tout est dans votre Pack Intégral. | Information (désinscription possible) |
-| `60-premiers-pas-revue.html` | J+7 après la souscription d'un Pack Intégral, sauf s'il a déjà ouvert la revue en ligne · proposition, à valider | Votre revue Europe Échecs est aussi en ligne | Le dernier numéro est inclus dans votre Pack Intégral, avec ses parties à rejouer coup par coup. | Information (désinscription possible) |
+| `58-premiers-pas-tactique.html` | J+1 après la souscription d'un Pack Jeu+ ou d'un Pack Intégral, sauf s'il a déjà résolu un exercice · proposition, à valider | Premier défi tactique : à vous de jouer | Des milliers d’exercices en illimité : battez votre premier record. | Information (désinscription possible) |
+| `59-premiers-pas-videos.html` | J+3 après la souscription d'un Pack Intégral, sauf s'il a déjà regardé une vidéo · proposition, à valider | 4 rendez-vous vidéo chaque semaine | Stratégie, légendes, calcul et finales : tout est dans votre Pack Intégral. | Information (désinscription possible) |
+| `60-premiers-pas-revue.html` | J+7 après la souscription d'un Pack Intégral, sauf s'il a déjà ouvert la revue en ligne · proposition, à valider | La revue est aussi en ligne, dans votre Pack Intégral | Le dernier numéro est inclus, avec ses parties à rejouer coup par coup. | Information (désinscription possible) |
 | `61-abonne-inactif.html` | Abonnés payants sans aucune vidéo, exercice ni partie depuis 21 jours, une seule fois par période d'inactivité · proposition, à valider | Ce que vous avez manqué ces 3 semaines | De nouvelles vidéos et de nouveaux exercices vous attendent dans votre [SERVICE]. | Information (désinscription possible) |
 
 ### Propositions · d'un produit à l'autre
@@ -310,30 +310,30 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `62-livre-auteur-en-video.html` | 15 jours après la livraison d'un livre dont l'auteur a des vidéos sur Europe Échecs, à ceux qui n'ont pas le Pack Intégral · proposition, à valider | [AUTEUR_LIVRE] vous attend aussi en vidéo | L’auteur de votre livre présente [SERIE_AUTEUR] chaque semaine sur Europe Échecs. | Information (désinscription possible) |
-| `63-choisir-ses-emails.html` | J+2 après la création d'un compte, une seule fois (et lien permanent dans le pied des e-mails d'information) · proposition, à valider | Choisissez ce que vous voulez recevoir | Actualités, vidéos, problème de la semaine, boutique : cochez ce qui vous intéresse, rien de plus. | Information (désinscription possible) |
+| `63-choisir-ses-emails.html` | J+2 après la création d'un compte, une seule fois (et lien permanent dans le pied des e-mails d'information) · proposition, à valider | Choisissez ce que vous voulez recevoir | Actualités, vidéos, problème de la semaine, boutique : à vous de cocher. | Information (désinscription possible) |
 
 ### Compte · suite
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `65-bienvenue-compte.html` | Après l'activation d'un compte créé par le joueur (account_welcome). Si connexion par un fournisseur externe, ajouter la phrase [PHRASE_FOURNISSEUR] · modèle actuel du site | Bienvenue sur Europe Échecs ! | Votre compte est prêt : jouez, entraînez-vous, et découvrez nos vidéos, notre revue et nos livres. | Compte (toujours envoyé) |
+| `65-bienvenue-compte.html` | Après l'activation d'un compte créé par le joueur (account_welcome). Si connexion par un fournisseur externe, ajouter la phrase [PHRASE_FOURNISSEUR] · modèle actuel du site | Bienvenue sur Europe Échecs ! | Votre compte est prêt : jouez, entraînez-vous, découvrez nos vidéos. | Compte (toujours envoyé) |
 | `66-suppression-demandee.html` | À la demande de suppression d'un compte (deletion_request) · modèle actuel du site | Demande de suppression de votre compte | Vous avez jusqu’au [DATE_ANNULATION] pour l’annuler depuis « Mon compte ». | Compte (toujours envoyé) |
-| `67-suppression-annulee.html` | Quand le joueur annule sa demande de suppression (deletion_request_cancel) · modèle actuel du site | Votre compte est conservé | La demande de suppression du compte [PSEUDO] est annulée. | Compte (toujours envoyé) |
-| `68-compte-inactif-6-mois.html` | Compte inutilisé depuis 6 mois, avant sa suppression (suppr_compte_avert1) · modèle actuel du site | Votre compte [PSEUDO] va être supprimé le [DATE_SUPPRESSION] | Il n’a pas été utilisé depuis 6 mois. Pour le conserver, renouvelez votre abonnement. | Compte (toujours envoyé) |
-| `69-liste-des-comptes.html` | Quand un joueur demande la liste de ses comptes, depuis l'oubli de mot de passe (renvoicomptesreset) · modèle actuel du site | Vos comptes sur Europe Échecs | Voici les comptes liés à votre adresse. Choisissez celui dont vous voulez changer le mot de passe. | Compte (toujours envoyé) |
-| `70-connexion-externe-dissociee.html` | Quand le joueur dissocie son compte d'un fournisseur externe (account_provider_dissociated) · modèle actuel du site | Votre compte n’est plus lié à [FOURNISSEUR] | Désormais, connectez-vous avec votre pseudo et votre mot de passe. | Compte (toujours envoyé) |
-| `71-consentement-a-jour.html` | Quand les choix du joueur sur ses données personnelles doivent être mis à jour (consent_update_required) · modèle actuel du site | Une mise à jour de vos préférences est nécessaire | Une minute pour confirmer vos choix sur l’utilisation de vos données, et continuer à utiliser votre compte. | Compte (toujours envoyé) |
+| `67-suppression-annulee.html` | Quand le joueur annule sa demande de suppression (deletion_request_cancel) · modèle actuel du site | Suppression annulée : votre compte est conservé | La demande de suppression du compte [PSEUDO] est annulée. | Compte (toujours envoyé) |
+| `68-compte-inactif-6-mois.html` | Compte inutilisé depuis 6 mois, avant sa suppression (suppr_compte_avert1) · modèle actuel du site | Compte [PSEUDO] : suppression prévue le [DATE_SUPPRESSION] | Il n’a pas été utilisé depuis 6 mois. Pour le conserver, renouvelez votre abonnement. | Compte (toujours envoyé) |
+| `69-liste-des-comptes.html` | Quand un joueur demande la liste de ses comptes, depuis l'oubli de mot de passe (renvoicomptesreset) · modèle actuel du site | Les comptes liés à votre adresse | Choisissez le compte dont vous voulez changer le mot de passe. | Compte (toujours envoyé) |
+| `70-connexion-externe-dissociee.html` | Quand le joueur dissocie son compte d'un fournisseur externe (account_provider_dissociated) · modèle actuel du site | Compte dissocié de [FOURNISSEUR] | Désormais, connectez-vous avec votre pseudo et votre mot de passe. | Compte (toujours envoyé) |
+| `71-consentement-a-jour.html` | Quand les choix du joueur sur ses données personnelles doivent être mis à jour (consent_update_required) · modèle actuel du site | Une mise à jour de vos préférences est nécessaire | Une minute pour confirmer vos choix sur l’utilisation de vos données. | Compte (toujours envoyé) |
 | `72-compte-limite.html` | Quand une limite est appliquée à un compte sur la zone de jeu (account_limitation_applied) · modèle actuel du site | Une limite a été appliquée à votre compte | Limite : [LIMITE]. Durée : [DUREE_LIMITE]. | Compte (toujours envoyé) |
 | `73-limite-levee.html` | Quand la limite est levée (account_limitation_revoked) · modèle actuel du site | La limite sur votre compte est levée | Vous retrouvez l’accès complet à la zone de jeu. | Compte (toujours envoyé) |
-| `74-multicompte-invitation.html` | Quand un gestionnaire invite un compte existant dans son offre multicompte (multiaccount_join_invite) · modèle actuel du site | [GESTIONNAIRE] vous invite à rejoindre son offre multicompte | En acceptant, vous profitez de tous les services de son abonnement. Invitation valable [JOURS_VALIDITE] jours. | Compte (toujours envoyé) |
+| `74-multicompte-invitation.html` | Quand un gestionnaire invite un compte existant dans son offre multicompte (multiaccount_join_invite) · modèle actuel du site | [GESTIONNAIRE] vous invite à rejoindre son offre multicompte | Tous les services de son abonnement. Invitation valable [JOURS_VALIDITE] jours. | Compte (toujours envoyé) |
 | `75-multicompte-reponse.html` | Au gestionnaire, quand l'invité accepte ou décline (multiaccount_join_invite_answer). [REPONSE] : « a accepté » ou « a décliné » · modèle actuel du site | Offre multicompte : [INVITE] [REPONSE] votre invitation | Retrouvez la gestion de votre offre multicompte dans « Mon compte ». | Compte (toujours envoyé) |
-| `76-multicompte-detache.html` | Quand le gestionnaire détache un compte de son offre (multiaccount_detached) · modèle actuel du site | Votre compte ne fait plus partie de l’offre de [GESTIONNAIRE] | Les services de cette offre ne sont plus accessibles. Votre compte reste ouvert. | Compte (toujours envoyé) |
+| `76-multicompte-detache.html` | Quand le gestionnaire détache un compte de son offre (multiaccount_detached) · modèle actuel du site | Offre multicompte : compte détaché | Les services de cette offre ne sont plus accessibles. Votre compte reste ouvert. | Compte (toujours envoyé) |
 
 ### Jeu en différé
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `79-differe-coup-joue.html` | À chaque coup de l'adversaire dans une partie en différé (jeudiffcoupjoue) · modèle actuel du site | [ADVERSAIRE] a joué : à vous ! | Votre partie commencée le [DATE_DEBUT] continue. Voyez la nouvelle position et jouez votre coup. | Compte (toujours envoyé) |
+| `79-differe-coup-joue.html` | À chaque coup de l'adversaire dans une partie en différé (jeudiffcoupjoue) · modèle actuel du site | [ADVERSAIRE] a joué : à vous ! | Partie du [DATE_DEBUT] : voyez la nouvelle position et jouez votre coup. | Compte (toujours envoyé) |
 | `80-differe-partie-commencee.html` | Au début d'une partie en différé (jeudiffpartiedebut) · modèle actuel du site | Partie en différé commencée contre [ADVERSAIRE] | [BLANCS] contre [NOIRS], commencée le [DATE_DEBUT]. | Compte (toujours envoyé) |
 | `81-differe-partie-terminee.html` | À la fin d'une partie en différé (jeudiffpartietermine) · modèle actuel du site | Partie en différé terminée contre [ADVERSAIRE] : [RESULTAT] | [BLANCS] – [NOIRS], [RESULTAT] ([RAISON_FIN]). | Compte (toujours envoyé) |
 | `82-differe-invitation-tournoi.html` | Invitation à un tournoi privé en différé (jeudifftourninvit) · modèle actuel du site | [ORGANISATEUR] vous invite à un tournoi en différé | [CADENCE], [NB_JOUEURS_MAX] joueurs. Inscrivez-vous depuis la fiche du tournoi. | Compte (toujours envoyé) |
@@ -354,7 +354,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 | `92-tournoi-horaire-reponse.html` | Réponse de l'adversaire à une proposition d'horaire : acceptée, refusée ou retirée (tourn_proposaccepted, tourn_proposdenied, tourn_proposdeleted). [REPONSE_HORAIRE] selon le cas · modèle actuel du site | Ronde [RONDE] : horaire [REPONSE_HORAIRE_COURTE] | [REPONSE_HORAIRE] | Compte (toujours envoyé) |
 | `93-tournoi-partie-reprogrammee.html` | Quand une partie est reprogrammée pour raison technique (tourn_match_reprog) · modèle actuel du site | Ronde [RONDE] : votre partie est reprogrammée | Nouvel horaire : [NOUVEL_HORAIRE] au lieu de [ANCIEN_HORAIRE]. | Compte (toujours envoyé) |
 | `94-tournoi-ronde-retardee.html` | Quand une ronde démarre ou finit en retard (tourn_round_shifted, tourn_roundend_updat) · modèle actuel du site | Ronde [RONDE] : nouvel horaire de fin | La ronde se termine le [NOUVELLE_FIN] au lieu du [FIN_PREVUE]. | Compte (toujours envoyé) |
-| `95-tournoi-appariement-manuel.html` | À l'organisateur, quand l'appariement automatique est impossible (tourn_round_manualpairingrequired) · modèle actuel du site | Ronde [RONDE] : appariement manuel nécessaire | Les règles d’appariement ne peuvent pas être respectées automatiquement. Votre intervention est nécessaire. | Compte (toujours envoyé) |
+| `95-tournoi-appariement-manuel.html` | À l'organisateur, quand l'appariement automatique est impossible (tourn_round_manualpairingrequired) · modèle actuel du site | Ronde [RONDE] : appariement manuel nécessaire | Appariement automatique impossible : votre intervention est nécessaire. | Compte (toujours envoyé) |
 | `96-tournoi-termine.html` | À la fin d'un tournoi en direct (tourn_end) · modèle actuel du site | Tournoi [NOM_TOURNOI] : les résultats | Classement, parties et résultats : tout est sur la fiche du tournoi. | Compte (toujours envoyé) |
 | `97-tournoi-instructions.html` | Quelques heures avant un événement-tournoi d'Europe Échecs (tourn_instructions) · modèle actuel du site | [NOM_EVENEMENT] : les instructions | Le [DATE_EVENEMENT], heure de Paris. Tout ce qu’il faut savoir pour bien jouer. | Compte (toujours envoyé) |
 
@@ -363,9 +363,9 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `100-evenement-refuse.html` | Inscription à un événement refusée (event_reject) · modèle actuel du site | [NOM_EVENEMENT] : votre inscription n’a pas pu être validée | Contactez-nous pour en savoir plus. | Compte (toujours envoyé) |
-| `101-cours-inscription.html` | Inscription à un cours ou un stage (course_confirmation) · modèle actuel du site | Inscription confirmée : [NOM_COURS] | Votre réservation est confirmée. Nous revenons vers vous très vite avec les détails pratiques. | Compte (toujours envoyé) |
+| `101-cours-inscription.html` | Inscription à un cours ou un stage (course_confirmation) · modèle actuel du site | Inscription confirmée : [NOM_COURS] | Réservation confirmée : les détails pratiques suivent très vite. | Compte (toujours envoyé) |
 | `102-masterclass-inscription.html` | Inscription à une masterclass (masterclass_confirm) · modèle actuel du site | Masterclass « [TITRE_MASTERCLASS] » : inscription confirmée | Retrouvez la page de la masterclass pour la date et le lien. | Compte (toujours envoyé) |
-| `103-masterclass-invitation.html` | Invitation gratuite à une masterclass, avec un code (masterclass_invit) · modèle actuel du site | Votre invitation à la masterclass « [TITRE_MASTERCLASS] » | Votre place est offerte : 3 étapes pour l’activer avec votre code. | Compte (toujours envoyé) |
+| `103-masterclass-invitation.html` | Invitation gratuite à une masterclass, avec un code (masterclass_invit) · modèle actuel du site | Masterclass « [TITRE_MASTERCLASS] » : votre place est offerte | Votre place est offerte : 3 étapes pour l’activer avec votre code. | Compte (toujours envoyé) |
 | `98-evenement-en-attente.html` | Inscription à un événement en attente de validation (event_waiting) · modèle actuel du site | [NOM_EVENEMENT] : inscription reçue | Vous recevrez un e-mail dès sa validation par les organisateurs. | Compte (toujours envoyé) |
 | `99-evenement-valide.html` | Inscription à un événement validée (event_confirm) · modèle actuel du site | [NOM_EVENEMENT] : votre inscription est validée | Vous recevrez les instructions du tournoi quelques heures avant l’événement. | Compte (toujours envoyé) |
 
@@ -373,7 +373,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `104-fairplay-suite-signalement.html` | À l'auteur d'un signalement, une fois le dossier examiné. [CONCLUSION] selon le cas : infraction confirmée, non confirmée, doute, ou message de l'équipe (les 5 modèles fairplaycase_*_to_reporter) · modèle actuel du site | Votre signalement de [SUSPECT] a été examiné | Merci de votre vigilance. Voici notre conclusion. | Compte (toujours envoyé) |
+| `104-fairplay-suite-signalement.html` | À l'auteur d'un signalement, une fois le dossier examiné. [CONCLUSION] selon le cas : infraction confirmée, non confirmée, doute, ou message de l'équipe (les 5 modèles fairplaycase_*_to_reporter) · modèle actuel du site | Signalement de [SUSPECT] : notre conclusion | Merci de votre vigilance. Voici notre conclusion. | Compte (toujours envoyé) |
 | `105-fairplay-adversaire.html` | Aux adversaires d'un joueur sanctionné ou en doute (les 3 modèles fairplaycase_*_to_third_party_player) · modèle actuel du site | Fair-play : une décision concerne un de vos adversaires | [SUSPECT] : [CONSTAT]. Vos parties et votre Elo ont pu être corrigés. | Compte (toujours envoyé) |
 | `106-fairplay-avertissement.html` | Au joueur concerné par une infraction (fairplaycase_violation_to_suspect) · modèle actuel du site | Fair-play : à propos de votre compte | Une activité récente pose question. Consultez la page de votre dossier. | Compte (toujours envoyé) |
 | `107-probleme-traite.html` | Après le traitement d'un problème sur une ou plusieurs parties (problem_solved et problem_solved_user, identiques) · modèle actuel du site | Un problème sur vos parties a été traité | [PROBLEME] : voici la solution adoptée. | Compte (toujours envoyé) |
@@ -383,7 +383,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `108-message-d-un-joueur.html` | Quand un joueur écrit à un autre depuis le site (contactjoueursmsg) · modèle actuel du site | [EXPEDITEUR_PSEUDO] vous a envoyé un message | « [DEBUT_MESSAGE] » | Compte (toujours envoyé) |
-| `109-commentaire-non-valide.html` | Quand un commentaire d'article n'est pas validé (refuscommentaire) · modèle actuel du site | Votre commentaire n’a pas été publié | Sur l’article « [TITRE_ARTICLE] ». La charte de publication est en bas de chaque article. | Compte (toujours envoyé) |
+| `109-commentaire-non-valide.html` | Quand un commentaire d'article n'est pas validé (refuscommentaire) · modèle actuel du site | Commentaire non publié | Sur l’article « [TITRE_ARTICLE] ». La charte de publication est en bas de chaque article. | Compte (toujours envoyé) |
 | `110-battle-commence.html` | Au début d'une battle de puzzles (puzzlesbattledebut) · modèle actuel du site | Battle de puzzles n° [ID_BATTLE] : c’est parti ! | [JOUEUR_1] contre [JOUEUR_2]. À vous de jouer ! | Compte (toujours envoyé) |
 | `111-battle-terminee.html` | À la fin d'une battle de puzzles (puzzlesbattlefin) · modèle actuel du site | Battle de puzzles n° [ID_BATTLE] : le résultat | [JOUEUR_1] contre [JOUEUR_2] : découvrez qui l’emporte. | Compte (toujours envoyé) |
 
@@ -391,7 +391,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `112-support-demande-recue.html` | À l'enregistrement d'une demande de support (supportdemenreg) · modèle actuel du site | Votre demande est bien enregistrée | Nous vous écrivons à chaque étape. Suivez-la et répondez depuis le lien. | Compte (toujours envoyé) |
+| `112-support-demande-recue.html` | À l'enregistrement d'une demande de support (supportdemenreg) · modèle actuel du site | Demande bien reçue | Nous vous écrivons à chaque étape. Suivez-la et répondez depuis le lien. | Compte (toujours envoyé) |
 | `113-support-reponse.html` | Quand le support a répondu (supportdemchgetat) · modèle actuel du site | Réponse à votre demande : [OBJET_DEMANDE] | Notre équipe a examiné votre demande. Lisez la réponse et poursuivez l’échange. | Compte (toujours envoyé) |
 | `114-message-de-l-equipe.html` | Message libre d'un administrateur (support_mail_direct ; mail_direct a le même usage) · modèle actuel du site | [TITRE_MESSAGE] | Un message de l’équipe d’Europe Échecs. | Compte (toujours envoyé) |
 
@@ -399,19 +399,19 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `115-predichess-premier.html` | Au 1er du classement PrediChess d'un événement (predichess_prize_first) · modèle actuel du site | PrediChess [EVENEMENT] : vous avez gagné ! | Première place : un sweat Europe Échecs vous attend. Il nous faut votre adresse, votre taille et votre couleur. | Compte (toujours envoyé) |
+| `115-predichess-premier.html` | Au 1er du classement PrediChess d'un événement (predichess_prize_first) · modèle actuel du site | PrediChess [EVENEMENT] : vous avez gagné ! | Un sweat vous attend : envoyez-nous adresse, taille et couleur. | Compte (toujours envoyé) |
 | `116-predichess-classement.html` | Aux joueurs du top 4 (3 mois) et du top 20 (1 mois) PrediChess (predichess_prize_top4, predichess_prize_top20) · modèle actuel du site | PrediChess [EVENEMENT] : vous êtes dans le top [RANG] ! | Vous gagnez [DUREE_OFFERTE] de Pack Intégral. Activez-le avec votre code cadeau. | Compte (toujours envoyé) |
 
 ### Parrainage
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `117-parrainage-invitation.html` | Invitation envoyée par un parrain à un ami, puis rappel (sponsorship_invitation et sponsorship_remind_invitation, identiques) · modèle actuel du site | [PRENOM_OU_EMAIL_PARRAIN] vous invite à jouer aux échecs | Créez votre compte gratuit et défiez des joueurs du monde entier. Votre période d’essai est doublée. | Information (désinscription possible) |
-| `118-parrainage-ami-inscrit.html` | Au parrain, quand un ami invité crée son compte (sponsorship_create_account) · modèle actuel du site | Votre ami a créé son compte | Après [NB_PARTIES_PARRAINAGE] parties jouées, votre parrainage sera validé. | Compte (toujours envoyé) |
+| `117-parrainage-invitation.html` | Invitation envoyée par un parrain à un ami, puis rappel (sponsorship_invitation et sponsorship_remind_invitation, identiques) · modèle actuel du site | [PRENOM_OU_EMAIL_PARRAIN] vous invite à jouer aux échecs | Créez votre compte gratuit : votre période d’essai est doublée. | Information (désinscription possible) |
+| `118-parrainage-ami-inscrit.html` | Au parrain, quand un ami invité crée son compte (sponsorship_create_account) · modèle actuel du site | Parrainage : votre ami a créé son compte | Après [NB_PARTIES_PARRAINAGE] parties jouées, votre parrainage sera validé. | Compte (toujours envoyé) |
 | `119-parrainage-valide.html` | Au parrain, quand un parrainage est validé ; avec bonus débloqué si un palier est atteint (sponsorship_activate_account et _level_up) · modèle actuel du site | Parrainage validé : merci ! | Le parrainage de [EMAIL_FILLEUL] est validé. [ETAT_BONUS] | Compte (toujours envoyé) |
-| `120-parrainage-ami-abonne.html` | Au parrain, quand un filleul s'abonne ; avec bonus si un palier est atteint (sponsorship_activate_subscription et _level_up) · modèle actuel du site | Votre ami s’est abonné ! | [EMAIL_FILLEUL] vient de s’abonner. [ETAT_BONUS] | Compte (toujours envoyé) |
-| `121-parrainage-relancez.html` | Au parrain dont des invités n'ont pas activé leur compte (sponsorship_remind_sponsor_activation) · modèle actuel du site | Vos amis n’ont pas encore activé leur compte | Relancez-les : chaque parrainage validé prolonge votre abonnement. | Information (désinscription possible) |
-| `122-parrainage-adresse-erreur.html` | Quand l'invitation n'a pas pu être envoyée (sponsorship_email_error) · modèle actuel du site | Votre invitation n’a pas pu être envoyée à [EMAIL_FILLEUL] | Vérifiez l’adresse dans « Mes parrainages » et corrigez-la si besoin. | Compte (toujours envoyé) |
+| `120-parrainage-ami-abonne.html` | Au parrain, quand un filleul s'abonne ; avec bonus si un palier est atteint (sponsorship_activate_subscription et _level_up) · modèle actuel du site | Parrainage : votre ami s’est abonné ! | [EMAIL_FILLEUL] vient de s’abonner. [ETAT_BONUS] | Compte (toujours envoyé) |
+| `121-parrainage-relancez.html` | Au parrain dont des invités n'ont pas activé leur compte (sponsorship_remind_sponsor_activation) · modèle actuel du site | Parrainage : relancez vos amis | Relancez-les : chaque parrainage validé prolonge votre abonnement. | Information (désinscription possible) |
+| `122-parrainage-adresse-erreur.html` | Quand l'invitation n'a pas pu être envoyée (sponsorship_email_error) · modèle actuel du site | Invitation non envoyée à [EMAIL_FILLEUL] | Vérifiez l’adresse dans « Mes parrainages » et corrigez-la si besoin. | Compte (toujours envoyé) |
 
 ## Variables
 

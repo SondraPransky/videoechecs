@@ -222,6 +222,8 @@ Avis simulés d'après les méthodes publiées de chaque auteur (pas leur avis r
 6. Puis un test d'offre sur le 06.
 Tout le reste attend les résultats des trois premiers mois.
 
+**Fait le 3 décembre 2026** : objets réécrits (plus aucun ne commence par « Votre », « Europe Échecs » retiré sauf au 65), pré-en-têtes ramenés à 90 caractères au plus, points d'exclamation retirés des e-mails de service, de paiement et de commande.
+
 ## 8. Corrections faites pendant l'audit
 
 - 04 : heure de la suppression en heure de Paris (au lieu de GMT).

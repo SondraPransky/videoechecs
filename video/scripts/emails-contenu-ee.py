@@ -53,28 +53,28 @@ def formule(nom, accroche, texte, prix="", phare=False):   # une formule : accro
             + (f' <span style="font-weight:400;color:{C["em"]}">· {accroche}</span>' if accroche else "") + '</div>'
             f'<div style="margin-top:6px;font:16px/1.55 {SANS};color:{C["texte"]}">{texte}</div>'
             + (f'<div style="margin-top:10px;font-family:{SANS};font-weight:800;font-size:14px;line-height:1.5;color:{C["em"]}">{prix}</div>' if prix else "") + '</td></tr></table>')
-JEU_PLUS = formule("Pack Jeu+", "Le plaisir de jouer et progresser", "Accédez à toutes les fonctionnalités premium de la zone de jeu et à la zone d'entraînement tactique en illimité. Idéal pour jouer et progresser chaque jour !", prix="4,90 € par mois, sans engagement · 39,90 € pour 1 an · 59,90 € pour 2 ans")
+JEU_PLUS = formule("Pack Jeu+", "Le plaisir de jouer et progresser", "Accédez à toutes les fonctionnalités premium de la zone de jeu et à la zone d'entraînement tactique en illimité. Idéal pour jouer et progresser chaque jour.", prix="4,90 € par mois, sans engagement · 39,90 € pour 1 an · 59,90 € pour 2 ans")
 INTEGRAL = formule("Pack Intégral", "Le choix des passionnés", "Débloquez l'ensemble de nos contenus : vidéos à la demande, leçons, revue en ligne… et plus de 4 nouvelles vidéos chaque semaine pour continuer votre progression.", prix="11,90 € par mois, sans engagement · 99,90 € pour 1 an · 149,90 € pour 2 ans", phare=True)
 def identifiants(): return infos([("Votre pseudo", "[PSEUDO]")])   # le mot de passe est choisi par l'utilisateur : jamais dans un e-mail
 
 # ---------- 1. Compte ----------
 mail(id="01-activation-compte", cat="Compte", marketing=False, quand="À la création du compte, si une activation est nécessaire (modèle account_confirmation)",
-     objet="Bienvenue ! Activez votre compte Europe Échecs", pre="Un clic pour activer votre compte : zone de jeu, vidéos, revue et livres vous attendent.", sur="Votre compte", titre="Plus qu'un clic, | [PSEUDO] !",
+     objet="Bienvenue ! Activez votre compte en un clic", pre="Un clic pour activer votre compte : zone de jeu, vidéos, revue et livres vous attendent.", sur="Votre compte", titre="Plus qu'un clic, | [PSEUDO] !",
      corps=[para("Votre compte Europe Échecs est créé. Il ne reste qu'une étape : l'activer."), bouton("Activer mon compte", L("ACTIVATION")),
             para(petit("Code d'activation à fournir si demandé : <b style='white-space:nowrap'>[CODE_ACTIVATION]</b>")),
             para("Une fois votre compte activé, tout Europe Échecs vous attend :"),
             liste(["<b>La zone de jeu</b>, pour jouer et vous entraîner", "<b>Nos vidéos</b>", "<b>Notre revue</b>", "<b>Nos livres</b>, sur boutique.echecs.com"])])
 mail(id="02-compte-multicompte", cat="Compte", marketing=False, quand="À la création d'un compte par le gestionnaire d'une offre multicompte (modèle account_confirmation, variante multicompte)",
-     objet="Votre compte Europe Échecs est prêt", pre="Créé par [GESTIONNAIRE] dans une offre multicompte : votre pseudo et vos services.", sur="Votre compte", titre="Bienvenue, | [PSEUDO] !",
+     objet="[PSEUDO], votre compte est prêt", pre="Créé par [GESTIONNAIRE] dans une offre multicompte : votre pseudo et vos services.", sur="Votre compte", titre="Bienvenue, | [PSEUDO] !",
      corps=[para("Votre compte a été créé par le gestionnaire <b>[GESTIONNAIRE]</b>, dans le cadre d'une offre multicompte dont il assure la gestion. Elle vous donne accès à : <b>[SERVICES_MULTICOMPTE]</b>."),
             identifiants(),
             bouton("Activer mon compte", L("ACTIVATION"))])
 mail(id="03-mot-de-passe", cat="Compte", marketing=False, quand="Sur demande de réinitialisation (modèle resetpass)",
-     objet="Réinitialisez votre mot de passe Europe Échecs", pre="Ce lien est valable 1 heure. Vous n'avez rien demandé ? Ignorez simplement cet e-mail.", sur="Votre compte", titre="Un nouveau | mot de passe.",
+     objet="Choisissez un nouveau mot de passe", pre="Ce lien est valable 1 heure. Vous n'avez rien demandé ? Ignorez simplement cet e-mail.", sur="Votre compte", titre="Un nouveau | mot de passe.",
      corps=[para("À la suite de votre demande sur le site, voici un lien pour réinitialiser le mot de passe de votre pseudo <b>[PSEUDO]</b>."), bouton("Choisir mon mot de passe", L("MOT_DE_PASSE")),
             para(petit("Attention : ce lien n'est valable que pendant 1 heure. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe ne change pas."))])
 mail(id="04-suppression-compte", cat="Compte", marketing=False, quand="Après la suppression du compte (modèle deletion_request_perform)",
-     objet="Suppression de votre compte Europe Échecs", pre="Votre compte [PSEUDO] et ses données ont été supprimés, comme vous l'avez demandé.", sur="Votre compte", titre="Votre compte | est supprimé.",
+     objet="Compte [PSEUDO] : suppression effectuée", pre="Votre compte [PSEUDO] et ses données ont été supprimés, comme vous l'avez demandé.", sur="Votre compte", titre="Votre compte | est supprimé.",
      corps=[para("Votre compte <b>[PSEUDO]</b> a bien été supprimé, ainsi que les données qui lui sont associées."),
             infos([("Date", "[DATE_SUPPRESSION]"), ("Heure", "[HEURE_SUPPRESSION] (heure de Paris)")])],
      sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>")
@@ -92,7 +92,7 @@ mail(id="05-decouverte-zone-de-jeu", cat="Découverte", quand="Après la premiè
                    "<b>Votre connexion</b> : un rapport détaillé après chaque partie, si vous pensez avoir perdu à cause d'une coupure."]),
             bouton("Jouer une partie", L("ZONE_DE_JEU"))])
 mail(id="06-offre-de-bienvenue", cat="Découverte", quand="Offre de bienvenue après l'inscription, valable 48 h (modèle welcome_subscription_48h)",
-     objet="Votre offre de bienvenue : −25 % pendant 48 h", pre="Sur tous nos Packs Web 1 et 2 ans, avec votre code personnel. L'offre s'arrête dans 48 heures.", sur="Offre de bienvenue", titre="−25 % | pour bien commencer.",
+     objet="−25 % pendant 48 h : votre offre de bienvenue", pre="Sur nos Packs Web 1 et 2 ans, avec votre code personnel.", sur="Offre de bienvenue", titre="−25 % | pour bien commencer.",
      corps=[para("Bienvenue parmi nos joueurs, [PSEUDO] ! Pour découvrir nos services, voici un tarif de bienvenue :"),
             tuiles([("−25&nbsp;%", "sur tous nos Packs Web 1 et 2 ans"), ("48&nbsp;h", "pour en profiter")]),
             para("Saisissez ce code dans votre panier :"),
@@ -102,25 +102,25 @@ mail(id="06-offre-de-bienvenue", cat="Découverte", quand="Offre de bienvenue ap
 
 # ---------- 3. Abonnement ----------
 mail(id="07-bienvenue-abonnement", cat="Abonnement", marketing=False, quand="À la création du compte lors d'un abonnement (modèle welcome_subscription)",
-     objet="Bienvenue ! Votre compte Europe Échecs est prêt", pre="Merci pour votre abonnement. Connectez-vous avec le pseudo et le mot de passe que vous avez choisis.", sur="Bienvenue", titre="Bienvenue | parmi nous !",
+     objet="Merci pour votre abonnement, [PSEUDO] !", pre="Connectez-vous avec le pseudo et le mot de passe que vous avez choisis.", sur="Bienvenue", titre="Bienvenue | parmi nous !",
      corps=[para("Merci pour votre abonnement ! Votre compte est prêt :"), identifiants(),
             bouton("Me connecter", L("CONNEXION")),
             para(petit("Mot de passe oublié ? Vous pouvez le réinitialiser depuis la page de connexion."))])
 mail(id="08-abonnement-mis-en-place", cat="Abonnement", marketing=False, quand="À la mise en place d'un abonnement à paiement récurrent (modèle recurpmt_created)",
-     objet="Mise en place de votre abonnement [SERVICE]", pre="Votre abonnement récurrent est en place. Vous le gérez à tout moment depuis « Mon compte ».", sur="Votre abonnement", titre="Votre abonnement | est en place.",
+     objet="Mise en place de votre abonnement [SERVICE]", pre="Abonnement récurrent en place, à gérer depuis « Mon compte ».", sur="Votre abonnement", titre="Votre abonnement | est en place.",
      corps=[para("Votre abonnement récurrent <b>[SERVICE]</b> a été mis en place avec succès pour votre compte <b>[PSEUDO]</b>."),
             para("La prise en compte de votre première mensualité peut demander quelques heures."),
             bouton("Gérer mon abonnement", L("MES_SERVICES")),
             para(petit("Vous pouvez gérer votre abonnement à tout moment dans la rubrique « Mon compte »."))],
      sign="Merci de votre confiance,<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="09-paiement-recu", cat="Abonnement", marketing=False, quand="À la réception d'un paiement de commande (modèle cmdpmtreceived)",
-     objet="Votre commande n° [NUMERO_COMMANDE]", pre="Paiement reçu, commande traitée : le détail de votre commande.", sur="Commande n° [NUMERO_COMMANDE]", titre="Paiement reçu, | merci !",
+     objet="Paiement reçu : commande n° [NUMERO_COMMANDE]", pre="Paiement reçu, commande traitée : le détail de votre commande.", sur="Commande n° [NUMERO_COMMANDE]", titre="Paiement reçu, | merci.",
      corps=[para("Nous avons bien reçu votre paiement de <b>[MONTANT]</b> pour la commande n° [NUMERO_COMMANDE], et nous vous en remercions. Votre commande a été traitée : si vous avez souscrit des services, ils sont activés."),
             recu([("[PRODUIT] · Qté [QUANTITE]", "[PRIX_LIGNE]"), ("Participation aux frais de port et d'emballage", "[FRAIS_PORT]")], "Total TTC", "[TOTAL]"),
             ],
      sign="Merci de votre confiance,<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="10-abonnement-echeance", cat="Abonnement", quand="Avant l'échéance d'un abonnement web de 1 ou 2 ans (paiement unique, renouvellement manuel), 1re relance à J-15 (modèle relance1web ; la 2e, à J-3, est l'e-mail 29)",
-     objet="Votre abonnement Europe Échecs arrive à échéance", pre="[PACK] jusqu'au [DATE_FIN] : renouvelez-le pour garder vos services sans interruption.", sur="Votre abonnement", titre="Continuez | sans interruption.",
+     objet="[PACK] : échéance le [DATE_FIN]", pre="[PACK] jusqu'au [DATE_FIN] : renouvelez-le pour garder vos services sans interruption.", sur="Votre abonnement", titre="Continuez | sans interruption.",
      corps=[para("Votre abonnement arrive bientôt à échéance (compte <b>[PSEUDO]</b>). Renouvelez-le, et continuez de profiter de vos services sans interruption !"),
             infos([("Formule", "[PACK]"), ("Fin de l'abonnement", "[DATE_FIN]")]),
             bouton("Renouveler mon abonnement", L("ABONNEMENTS")),
@@ -135,21 +135,21 @@ mail(id="11-abonnement-annule", cat="Abonnement", marketing=False, quand="À l'a
 
 # ---------- 4. Nouvelles formules ----------
 mail(id="12-pack-jeu-devient-jeu-plus", cat="Nouvelles formules", marketing=False, quand="Une fois, aux abonnés du Pack Jeu en cours (passage gratuit au Pack Jeu+)",
-     objet="Votre Pack Jeu devient gratuitement le Pack Jeu+", pre="Sans rien payer de plus : l'entraînement tactique en illimité, avec des milliers d'exercices.", sur="Pack Jeu+", titre="Votre Pack Jeu | devient le Pack Jeu+.",
-     corps=[para("Bonjour [PSEUDO], votre abonnement Pack Jeu évolue <b>gratuitement</b> vers le Pack Jeu+ !"),
+     objet="Sans payer plus, le Pack Jeu devient le Pack Jeu+", pre="L'entraînement tactique en illimité, avec des milliers d'exercices.", sur="Pack Jeu+", titre="Votre Pack Jeu | devient le Pack Jeu+.",
+     corps=[para("Bonjour [PSEUDO], votre abonnement Pack Jeu évolue <b>gratuitement</b> vers le Pack Jeu+."),
             para("En plus de toutes les fonctionnalités premium de la zone de jeu, vous bénéficiez dès maintenant d'un accès illimité à notre module d'entraînement tactique :"),
             liste(["<b>Des milliers d'exercices</b>", "<b>Un mode challenge</b>, pour vous tester et tenter de battre votre record"]),
             bouton("Découvrir l'entraînement tactique", L("ENTRAINEMENT_TACTIQUE")),
             para("Le Pack Jeu+ remplace désormais le Pack Jeu. À la fin de votre abonnement, vous pourrez le prolonger pour 1 an (39,90 €), 2 ans (59,90 €) ou au mois, sans engagement (4,90 € par mois).")])
 mail(id="13-pack-progresser-en-cours", cat="Nouvelles formules", marketing=False, quand="Une fois, aux abonnés du Pack Progresser en cours",
-     objet="Votre Pack Progresser : ce qui change", pre="Vous gardez les mêmes services jusqu'à la fin. Ensuite, deux nouvelles formules au choix.", sur="Nouvelles formules", titre="Rien ne change | pour l'instant.",
-     corps=[para("Bonjour [PSEUDO], merci pour votre fidélité ! Le Pack Progresser laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
+     objet="Pack Progresser : ce qui change pour vous", pre="Vous gardez les mêmes services jusqu'à la fin. Ensuite, deux nouvelles formules au choix.", sur="Nouvelles formules", titre="Rien ne change | pour l'instant.",
+     corps=[para("Bonjour [PSEUDO], merci pour votre fidélité. Le Pack Progresser laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
             para("Jusqu'à la fin de votre abonnement, vous profitez des mêmes services. Ensuite, vous aurez le choix entre :"),
             JEU_PLUS, INTEGRAL,
             encadre("<b>Nouveauté :</b> vous pourrez opter pour le paiement au mois, sans engagement, dès 4,90 € par mois."),
             bouton("Découvrir les deux formules", L("ABONNEMENTS"))])
 mail(id="14-pack-progresser-expire", cat="Nouvelles formules", quand="À l'échéance d'un abonnement Pack Progresser",
-     objet="Votre Pack Progresser est arrivé à échéance", pre="Pack Jeu+ ou Pack Intégral, à l'année ou au mois : à vous de choisir.", sur="Nouvelles formules", titre="Choisissez | votre nouvelle formule.",
+     objet="Fin du Pack Progresser : choisissez votre formule", pre="Pack Jeu+ ou Pack Intégral, à l'année ou au mois : à vous de choisir.", sur="Nouvelles formules", titre="Choisissez | votre nouvelle formule.",
      corps=[para("Bonjour [PSEUDO], votre abonnement au Pack Progresser est arrivé à échéance. Cette formule laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
             para("Pour continuer à vivre votre passion sur Europe Échecs, choisissez :"),
             JEU_PLUS, INTEGRAL,
@@ -157,7 +157,7 @@ mail(id="14-pack-progresser-expire", cat="Nouvelles formules", quand="À l'éch�
             bouton("Choisir ma formule", L("ABONNEMENTS"))],
      sign="Merci de votre fidélité !<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="15-pack-jeu-expire", cat="Nouvelles formules", quand="À l'échéance d'un abonnement Pack Jeu",
-     objet="Votre Pack Jeu est arrivé à échéance", pre="Pack Jeu+ ou Pack Intégral, à l'année ou au mois : à vous de choisir.", sur="Nouvelles formules", titre="Choisissez | votre nouvelle formule.",
+     objet="Fin du Pack Jeu : choisissez votre formule", pre="Pack Jeu+ ou Pack Intégral, à l'année ou au mois : à vous de choisir.", sur="Nouvelles formules", titre="Choisissez | votre nouvelle formule.",
      corps=[para("Bonjour [PSEUDO], votre abonnement au Pack Jeu est arrivé à échéance. Cette formule laisse la place à deux nouvelles offres, conçues à partir des réponses des joueurs que nous avons interrogés."),
             para("Pour continuer à vivre votre passion sur Europe Échecs, choisissez :"),
             JEU_PLUS, INTEGRAL,
@@ -167,7 +167,7 @@ mail(id="15-pack-jeu-expire", cat="Nouvelles formules", quand="À l'échéance d
 
 # ---------- 5. Revue ----------
 mail(id="16-revue-echeance", cat="Revue", quand="Avant la fin d'un abonnement à la revue papier, 1re relance le 25 du mois (modèle relance1ee ; la 2e, le 8 du mois suivant, est l'e-mail 30)",
-     objet="Votre abonnement à la revue Europe Échecs se termine", pre="Votre dernier numéro arrive en [ECHEANCE]. Réabonnez-vous pour ne manquer aucun numéro.", sur="La revue", titre="Votre dernier numéro | arrive en [ECHEANCE].",
+     objet="Revue papier : votre dernier numéro arrive en [ECHEANCE]", pre="Votre dernier numéro arrive en [ECHEANCE]. Réabonnez-vous pour ne manquer aucun numéro.", sur="La revue", titre="Votre dernier numéro | arrive en [ECHEANCE].",
      corps=[para("Bonjour [PSEUDO], votre abonnement à la revue <i>Europe Échecs</i> arrive à échéance en <b>[ECHEANCE]</b> : c'est ce mois-là que vous recevrez le dernier numéro de votre abonnement en cours."),
             para("Pour ne pas en interrompre l'envoi, réabonnez-vous dès maintenant :"),
             bouton("Me réabonner", TARIFS_REVUE),
@@ -176,14 +176,14 @@ mail(id="16-revue-echeance", cat="Revue", quand="Avant la fin d'un abonnement à
 
 # 2es relances : un nouvel angle plutôt que le même texte renvoyé (les modèles relance2web et relance2ee répétaient la 1re)
 mail(id="29-abonnement-echeance-relance-2", cat="Abonnement", quand="2e relance à J-3 avant l'échéance d'un abonnement de 1 ou 2 ans, si l'abonnement n'est pas renouvelé (modèle relance2web, réécrit)",
-     objet="Votre abonnement s'arrête le [DATE_FIN]", pre="Prolongez pour 2 ans et économisez jusqu'à 49,90 €, ou passez au mois, sans engagement.", sur="Votre abonnement", titre="Plus que 3 jours | avant l'échéance.",
+     objet="Plus que 3 jours : votre [PACK] s'arrête le [DATE_FIN]", pre="Prolongez pour 2 ans et économisez jusqu'à 49,90 €, ou passez au mois, sans engagement.", sur="Votre abonnement", titre="Plus que 3 jours | avant l'échéance.",
      corps=[para("Bonjour [PSEUDO], votre <b>[PACK]</b> s'arrête le <b>[DATE_FIN]</b>. Si vous comptez continuer, la formule 2 ans revient moins cher que deux années séparées :"),
             infos([("Pack Jeu+, 2 ans", "59,90 € au lieu de 79,80 €"), ("Pack Intégral, 2 ans", "149,90 € au lieu de 199,80 €")]),
             bouton("Prolonger mon abonnement", L("ABONNEMENTS")),
             para(petit("Vous préférez ne pas vous engager ? La formule au mois est sans engagement : 4,90 € (Pack Jeu+) ou 11,90 € (Pack Intégral)."))],
      sign="Merci de votre fidélité,<br><b>Le service abonnement</b>")
 mail(id="30-revue-echeance-relance-2", cat="Revue", quand="2e relance le 8 du mois qui suit la 1re (16, le 25), avant la fin d'un abonnement à la revue papier, si rien n'est renouvelé (modèle relance2ee, réécrit)",
-     objet="Votre revue Europe Échecs pour 50 € de plus", pre="Ajoutée à un Pack Intégral, la revue papier coûte 50 € au lieu de 79,95 €, avec la revue en ligne en prime.", sur="La revue", titre="La revue, | et bien plus.",
+     objet="La revue papier dès 50 € avec un Pack", pre="Avec un Pack Intégral, la revue papier coûte 50 € au lieu de 79,95 €.", sur="La revue", titre="La revue, | et bien plus.",
      corps=[para("Bonjour [PSEUDO], votre dernier numéro de la revue <i>Europe Échecs</i> arrive en <b>[ECHEANCE]</b>. Avant de vous réabonner, comparez :"),
             infos([("La revue seule", "79,95 €"), ("Avec un Pack Jeu+ 1 an", "39,90 € + 60 €"), ("Avec un Pack Intégral 1 an", "99,90 € + 50 €")]),
             para(petit("Le tarif revue + Pack est réservé aux formules de 1 ou 2 ans : il n'existe pas avec le paiement au mois.")),
@@ -194,7 +194,7 @@ mail(id="30-revue-echeance-relance-2", cat="Revue", quand="2e relance le 8 du mo
 
 # ---------- 6. Cadeaux ----------
 mail(id="17-carte-cadeau", cat="Cadeaux", marketing=False, quand="Après l'achat d'un Pack cadeau (modèle gift_code)",
-     objet="Votre carte cadeau Europe Échecs est prête", pre="Le code à offrir, et la carte au format PDF à imprimer ou à envoyer.", sur="Votre cadeau", titre="Votre cadeau | est prêt à offrir !",
+     objet="Carte cadeau prête à offrir", pre="Le code à offrir, et la carte au format PDF à imprimer ou à envoyer.", sur="Votre cadeau", titre="Votre cadeau | est prêt à offrir.",
      corps=[para("Bonjour [PSEUDO], merci d'avoir acheté l'un de nos Packs cadeaux. Voici votre code :"),
             infos([("[PRODUIT_CADEAU]", "[CODE_CADEAU]")]),
             bouton("Télécharger la carte cadeau", L("CARTE_CADEAU_PDF")),
@@ -216,18 +216,18 @@ def video_semaine(n, serie="[SERIE_{n}]", jour="[JOUR_VIDEO_{n}]"):   # une vid�
 
 # Paiement mensuel
 mail(id="18-paiement-refuse", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=P_PAIEMENT, marketing=False, quand="Échec d'un prélèvement mensuel : l'accès est suspendu tout de suite (1er avis ; si rien n'a changé à J+3 : e-mail 31)" + INFO_PROPOSITION,
-     objet="Votre accès [SERVICE] est suspendu", pre="Le prélèvement de [MONTANT] n'a pas abouti. Mettez à jour votre carte pour retrouver votre accès.", sur="Votre abonnement", titre="Un souci | avec votre paiement.",
+     objet="Paiement refusé : accès [SERVICE] suspendu", pre="Le prélèvement de [MONTANT] n'a pas abouti : mettez votre carte à jour.", sur="Votre abonnement", titre="Un souci | avec votre paiement.",
      corps=[para("Bonjour [PSEUDO], le prélèvement de <b>[MONTANT]</b> pour votre abonnement <b>[SERVICE]</b> n'a pas pu être effectué. Cela arrive par exemple avec une carte expirée ou un plafond atteint. En attendant, votre accès est suspendu."),
             infos([("Formule", "[SERVICE]"), ("Montant", "[MONTANT]"), ("Accès", "suspendu")]),
             bouton("Mettre à jour ma carte", L("MOYEN_PAIEMENT")),
             para(petit("Si c'est déjà fait, ne tenez pas compte de cet e-mail."))])
 mail(id="19-carte-bientot-expiree", cat=P_PAIEMENT, marketing=False, quand="30 jours avant l'expiration de la carte enregistrée (abonnements au mois)" + INFO_PROPOSITION,
-     objet="Votre carte expire bientôt : pensez à la mettre à jour", pre="La carte •••• [CARTE_4_CHIFFRES] expire fin [MOIS_EXPIRATION]. Une minute suffit pour la remplacer.", sur="Votre abonnement", titre="Votre carte | expire bientôt.",
+     objet="Carte bancaire bientôt expirée : une minute pour la changer", pre="La carte •••• [CARTE_4_CHIFFRES] expire fin [MOIS_EXPIRATION].", sur="Votre abonnement", titre="Votre carte | expire bientôt.",
      corps=[para("Bonjour [PSEUDO], la carte qui règle votre abonnement <b>[SERVICE]</b> expire à la fin du mois de <b>[MOIS_EXPIRATION]</b>. Remplacez-la dès maintenant pour que votre prochain paiement passe sans encombre."),
             infos([("Carte", "•••• [CARTE_4_CHIFFRES]"), ("Expire", "fin [MOIS_EXPIRATION]"), ("Prochain paiement", "[DATE_PROCHAIN_PAIEMENT]")]),
             bouton("Mettre à jour ma carte", L("MOYEN_PAIEMENT"))])
 mail(id="20-recu-renouvellement", cat=P_PAIEMENT, marketing=False, quand="À chaque prélèvement d'une formule au mois (seule formule renouvelée automatiquement ; 1 an et 2 ans se renouvellent à la main)" + INFO_PROPOSITION,
-     objet="Votre reçu Europe Échecs : [SERVICE], [MOIS]", pre="Paiement de [MONTANT] reçu. Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT].", sur="Votre reçu", titre="Paiement reçu, | merci !",
+     objet="Reçu : [SERVICE], [MOIS]", pre="Paiement de [MONTANT] reçu. Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT].", sur="Votre reçu", titre="Paiement reçu, | merci.",
      corps=[para("Bonjour [PSEUDO], votre abonnement <b>[SERVICE]</b> est renouvelé. Voici votre reçu."),
             recu([("[SERVICE] · [MOIS]", "[MONTANT]"), ("Moyen de paiement", "[MOYEN_PAIEMENT]"), ("Prochain prélèvement", "[DATE_PROCHAIN_PAIEMENT]")], "Total TTC", "[MONTANT]"),
             bouton("Gérer mon abonnement", L("MES_SERVICES")),
@@ -235,26 +235,26 @@ mail(id="20-recu-renouvellement", cat=P_PAIEMENT, marketing=False, quand="À cha
      sign="Merci de votre confiance,<br><b>L'équipe d'Europe Échecs</b>")
 
 mail(id="31-paiement-refuse-relance", sign="Cordialement,<br><b>L'équipe d'Europe Échecs</b>", cat=P_PAIEMENT, marketing=False, quand="J+3 après l'e-mail 18, si la carte n'a toujours pas été mise à jour (2e et dernier avis)" + INFO_PROPOSITION,
-     objet="Votre accès [SERVICE] est toujours suspendu", pre="Une minute pour mettre votre carte à jour, ou une autre formule dès 4,90 € par mois, sans engagement.", sur="Votre abonnement", titre="Retrouvez | votre accès.",
+     objet="Accès [SERVICE] toujours suspendu", pre="Mettez votre carte à jour, ou choisissez une formule dès 4,90 € par mois.", sur="Votre abonnement", titre="Retrouvez | votre accès.",
      corps=[para("Bonjour [PSEUDO], le paiement de <b>[MONTANT]</b> pour votre <b>[SERVICE]</b> n'est toujours pas passé, et votre accès reste suspendu. Pour le retrouver, mettez simplement votre carte à jour."),
             bouton("Retrouver mon accès", L("MOYEN_PAIEMENT")),
             para(petit("Vous préférez changer de formule ? Toutes nos formules, au mois sans engagement dès 4,90 € ou pour 1 ou 2 ans, sont sur <a href=\"" + TARIFS + "\" style=\"color:#6b6b66\">la page des tarifs</a>. Si votre carte est déjà à jour, ne tenez pas compte de cet e-mail."))])
 
 # Reconquête et montée en gamme
 mail(id="32-abonnement-expire", cat=P_FIDELITE, quand="J+1 après la fin d'un abonnement de 1 ou 2 ans non renouvelé (après les relances 10 et 29 ; puis 21 à J+30)" + INFO_PROPOSITION,
-     objet="Votre [PACK] est arrivé à échéance", pre="Votre abonnement s'est terminé le [DATE_FIN]. Reprenez en un clic, au mois dès 4,90 € ou pour 1 ou 2 ans.", sur="Votre abonnement", titre="On reprend | la partie ?",
+     objet="[PACK] terminé le [DATE_FIN] : on reprend la partie ?", pre="Terminé le [DATE_FIN]. Reprenez au mois dès 4,90 €, ou pour 1 ou 2 ans.", sur="Votre abonnement", titre="On reprend | la partie ?",
      corps=[para("Bonjour [PSEUDO], votre <b>[PACK]</b> s'est terminé le <b>[DATE_FIN]</b>. Votre compte reste ouvert : renouvelez votre abonnement pour retrouver vos services."),
             JEU_PLUS, INTEGRAL,
             bouton("Renouveler mon abonnement", L("ABONNEMENTS"))])
 mail(id="21-reconquete-j30", cat=P_FIDELITE, quand="30 jours après une fin d'abonnement ou une annulation, une seule fois" + INFO_PROPOSITION,
-     objet="Depuis votre départ, sur Europe Échecs", pre="[NOUVEAUTE_1], et d'autres nouveautés. Votre compte vous attend, à l'année ou au mois.", sur="Quoi de neuf", titre="Ce que vous avez | manqué.",
+     objet="Ce qui a changé depuis votre départ", pre="[NOUVEAUTE_1], et d'autres nouveautés. Votre compte vous attend, à l'année ou au mois.", sur="Quoi de neuf", titre="Ce que vous avez | manqué.",
      corps=[para("Bonjour [PSEUDO], votre abonnement s'est arrêté il y a un mois. Voici ce qui a changé depuis :"),
             nouveautes("Ce mois-ci sur Europe Échecs", [("[NOUVEAUTE_1]", ""), ("[NOUVEAUTE_2]", ""), ("[NOUVEAUTE_3]", "")]),
             JEU_PLUS, INTEGRAL,
             bouton("Revenir sur Europe Échecs", L("ABONNEMENTS")),
             para(petit("Le paiement au mois est désormais possible, sans engagement, dès 4,90 € par mois."))])
 mail(id="22-jeu-plus-vers-integral", cat=P_FIDELITE, quand="Nouveau (pas en place aujourd'hui) : abonnés Pack Jeu+ actifs, après un délai à fixer, une seule fois" + INFO_PROPOSITION,
-     objet="Le Pack Intégral : vidéos, leçons et revue en plus", pre="Pour 7 € de plus par mois : vidéos à la demande, leçons, revue en ligne et plus de 4 nouvelles vidéos par semaine.", sur="Pack Intégral", titre="Et si vous passiez | à l'Intégral ?",
+     objet="Le Pack Intégral : vidéos, leçons et revue en plus", pre="7 € de plus par mois : vidéos à la demande, leçons et revue en ligne.", sur="Pack Intégral", titre="Et si vous passiez | à l'Intégral ?",
      corps=[para("Bonjour [PSEUDO], avec le Pack Jeu+, vous jouez et vous vous entraînez. Le Pack Intégral garde tout cela, et ajoute le reste :"),
             INTEGRAL,
             para("Du Pack Jeu+ au Pack Intégral :"),
@@ -277,12 +277,12 @@ mail(id="24-offre-bienvenue-rappel", cat=P_GRATUITS, quand="24 h après l'e-mail
 
 # Comptes gratuits inactifs
 mail(id="25-gratuit-inactif-7j", cat=P_GRATUITS, quand="Comptes gratuits, 7 jours sans connexion, une seule fois par période d'inactivité" + INFO_PROPOSITION,
-     objet="[PSEUDO], une partie sur Europe Échecs ?", pre="Choisissez votre cadence et la force de votre adversaire : la partie commence en un clic.", sur="Zone de jeu", titre="Une partie, | [PSEUDO] ?",
+     objet="[PSEUDO], une partie ?", pre="Choisissez votre cadence et la force de votre adversaire : la partie commence en un clic.", sur="Zone de jeu", titre="Une partie, | [PSEUDO] ?",
      corps=[para("Une semaine sans partie : la zone de jeu vous attend. Choisissez votre cadence et la force de votre adversaire. Gagner contre plus fort que vous rapporte plus de points."),
             liste(["<b>Jouez</b> une partie à la cadence de votre choix", "<b>Observez</b> les parties de joueurs plus forts", "<b>Analysez</b> vos parties pour progresser"]),
             bouton("Jouer une partie", L("ZONE_DE_JEU"))])
 mail(id="26-gratuit-inactif-21j", cat=P_GRATUITS, quand="Comptes gratuits, 21 jours sans connexion, une seule fois" + INFO_PROPOSITION,
-     objet="Ce qui s'est passé sur Europe Échecs ces 3 semaines", pre="[NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu.", sur="Quoi de neuf", titre="Trois semaines | de nouveautés.",
+     objet="Trois semaines de nouveautés", pre="[NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu.", sur="Quoi de neuf", titre="Trois semaines | de nouveautés.",
      corps=[para("Bonjour [PSEUDO], depuis votre dernière visite :"),
             nouveautes("Sur Europe Échecs", [("[NOUVEAUTE_1]", ""), ("[NOUVEAUTE_2]", ""), ("[NOUVEAUTE_3]", "")]),
             para("Et pour aller plus loin, le <b>Pack Jeu+</b> ouvre la zone d'entraînement tactique en illimité : des milliers d'exercices et un mode challenge pour battre votre record."),
@@ -294,7 +294,7 @@ mail(id="27-gratuit-inactif-45j", cat=P_GRATUITS, quand="Comptes gratuits, 45 jo
             para(f'<a href="{L("DESINSCRIPTION")}" style="color:#1f6fc0;font-weight:700">Non merci, ne plus recevoir ces e-mails</a>'),
             para(petit("Votre compte reste ouvert dans tous les cas : vous pouvez revenir jouer quand vous voulez."))])
 mail(id="28-videos-de-la-semaine", cat=P_GRATUITS, quand="Chaque dimanche après-midi (bilan de la semaine : lundi, mardi, mercredi, vendredi, et le dimanche quand il y a une vidéo), à tous les comptes qui l'acceptent" + INFO_PROPOSITION,
-     objet="Les vidéos de la semaine sur Europe Échecs", pre="Stratégie, légende, calcul et finale : vos quatre rendez-vous de la semaine, à voir quand vous voulez.", sur="Cette semaine · [DATE_ENVOI]", titre="Les vidéos | de la semaine.",
+     objet="Les vidéos de la semaine", pre="Stratégie, légende, calcul et finale : vos quatre rendez-vous de la semaine.", sur="Cette semaine · [DATE_ENVOI]", titre="Les vidéos | de la semaine.",
      corps=[para("Bonjour [PSEUDO], voici les nouvelles vidéos de la semaine."),
             video_semaine(1, "La Minute Stratégie", "Lundi"), video_semaine(2, "Coup de Légende", "Mardi"),
             video_semaine(3, "Calcul Gagnant", "Mercredi"), video_semaine(4, "La Minute Finale", "Vendredi"),
@@ -405,20 +405,20 @@ CARTE_CADEAU = encadre("<b>La carte cadeau Europe Échecs</b><br>Pack Jeu+ ou Pa
 
 # Noël
 mail(id="39-noel-idees-cadeaux", cat=P_TEMPS, mailjet=True, quand="Début décembre, à tous les comptes qui acceptent les e-mails d'information" + INFO_MJ,
-     objet="Vos idées cadeaux échecs pour Noël", pre="Pour un passionné d'histoire, un joueur de club ou un fan : livres, revue, abonnements, vêtements et cartes cadeaux.", sur="Noël · idées cadeaux", titre="Des cadeaux | pour joueurs d'échecs.",
+     objet="Idées cadeaux pour joueurs d'échecs", pre="Livres, revue, abonnements, vêtements et cartes cadeaux, selon le joueur.", sur="Noël · idées cadeaux", titre="Des cadeaux | pour joueurs d'échecs.",
      corps=[para("Bonjour, vous cherchez un cadeau pour un joueur d'échecs ? Voici quelques idées, selon ce qu'il aime."),
             idee(1), idee(2), idee(3),
             para("<b>Et pour ceux qui ont déjà tout</b>, la carte cadeau Pack Jeu+ ou Pack Intégral, en PDF, prête à imprimer ou à envoyer :"),
             visuel_carte_cadeau(),
             bouton("Voir toutes les idées cadeaux", "[LIEN_NOEL]")])
 mail(id="40-noel-derniere-livraison", cat=P_TEMPS, mailjet=True, quand="Le dernier jour de commande pour une livraison avant Noël (date à fixer avec la boutique), sauf à ceux qui ont commandé dans la semaine" + INFO_MJ,
-     objet="Commandez aujourd'hui pour être livré avant Noël", pre="Dernier jour pour recevoir livres et échiquiers avant le 25 décembre. Ensuite, il reste la carte cadeau.", sur="Noël · dernier jour de livraison", titre="Livré avant Noël : | commandez aujourd'hui.",
+     objet="Commandez aujourd'hui pour être livré avant Noël", pre="Dernier jour pour recevoir livres et échiquiers avant le 25 décembre.", sur="Noël · dernier jour de livraison", titre="Livré avant Noël : | commandez aujourd'hui.",
      corps=[para("Bonjour, pour recevoir votre commande avant le 25 décembre, passez-la avant ce soir, <b>[DATE_LIMITE_LIVRAISON]</b>."),
             billet("Dernier jour pour être livré avant Noël", [("Commande", "avant ce soir, [HEURE_LIMITE]"), ("Livraison", "[CONDITIONS_LIVRAISON]")], jour="[JJ]", mois="déc."),
             bouton("Voir les idées cadeaux", "[LIEN_NOEL]"),
             para(petit("Passé cette date, la carte cadeau Pack Jeu+ ou Pack Intégral reste possible jusqu'au dernier moment : elle arrive en PDF, sans livraison."))])
 mail(id="41-noel-carte-cadeau", cat=P_TEMPS, mailjet=True, quand="Du 22 au 24 décembre, une seule fois, sauf à ceux qui ont acheté une carte cadeau" + INFO_MJ,
-     objet="Un cadeau d'échecs, même le 24 décembre", pre="La carte cadeau Europe Échecs arrive en PDF : prête à imprimer ou à envoyer, sans attendre la livraison.", sur="Noël · cadeau de dernière minute", titre="Trop tard pour la livraison ? | La carte cadeau.",
+     objet="Un cadeau d'échecs, même le 24 décembre", pre="La carte cadeau arrive en PDF, prête à imprimer ou à envoyer.", sur="Noël · cadeau de dernière minute", titre="Trop tard pour la livraison ? | La carte cadeau.",
      corps=[para("Bonjour, il est trop tard pour une livraison avant Noël, mais pas pour faire plaisir à un joueur d'échecs."),
             visuel_carte_cadeau(),
             liste(["<b>Choisissez</b> le Pack Jeu+ ou le Pack Intégral", "<b>Téléchargez</b> la carte cadeau en PDF dans votre compte", "<b>Imprimez-la ou envoyez-la</b> : le code s'active sur europe-echecs.com/activer-mon-code-cadeau"]),
@@ -466,7 +466,7 @@ P_CHIFFRES, P_FIDELE = "Propositions · vos chiffres", "Propositions · satisfac
 INFO_DONNEES = " · proposition, à valider · données à créer côté site (voir DEVELOPPEURS-EE.md)"
 
 mail(id="44-votre-mois", cat=P_CHIFFRES, quand="Le 1er de chaque mois, aux comptes qui ont joué au moins une partie dans le mois, s'ils acceptent les e-mails d'information" + INFO_DONNEES,
-     objet="Votre mois de [MOIS_BILAN] sur Europe Échecs", pre="[NB_PARTIES] parties, [VARIATION_ELO] points Elo et [NB_EXERCICES] exercices réussis.", sur="Votre bilan · [MOIS_BILAN]", titre="Votre mois | en chiffres.",
+     objet="[MOIS_BILAN] : vos parties, votre Elo, vos exercices", pre="[NB_PARTIES] parties, [VARIATION_ELO] points Elo et [NB_EXERCICES] exercices réussis.", sur="Votre bilan · [MOIS_BILAN]", titre="Votre mois | en chiffres.",
      corps=[para("Bonjour [PSEUDO], voici votre mois de <b>[MOIS_BILAN]</b> sur Europe Échecs."),
             tuiles([("[NB_PARTIES]", "parties jouées"), ("[VARIATION_ELO]", "points Elo"), ("[NB_EXERCICES]", "exercices réussis")]),
             nouveautes("Votre meilleur moment", [("Plus belle victoire", "[MEILLEURE_VICTOIRE]"), ("Classement actuel", "[ELO_ACTUEL]")]),
@@ -480,13 +480,13 @@ mail(id="45-cap-franchi", cat=P_CHIFFRES, quand="Quand un joueur franchit un cap
             bouton("Viser le cap suivant", L("ZONE_DE_JEU"))])
 
 mail(id="46-panier-abandonne", cat=P_FIDELE, quand="1 heure après avoir quitté la page de paiement d'un abonnement sans payer, une seule fois par semaine" + INFO_DONNEES,
-     objet="Votre [SERVICE] vous attend", pre="Il ne reste qu'une étape pour retrouver vos vidéos, leçons et entraînements.", sur="Votre commande", titre="Il ne reste | qu'une étape.",
+     objet="[SERVICE] : il ne reste qu'une étape", pre="Il ne reste qu'une étape pour retrouver vos vidéos, leçons et entraînements.", sur="Votre commande", titre="Il ne reste | qu'une étape.",
      corps=[para("Bonjour [PSEUDO], vous avez commencé à souscrire au <b>[SERVICE]</b> sans aller jusqu'au paiement. Votre sélection est gardée :"),
             infos([("Formule", "[SERVICE]"), ("Prix", "[PRIX]")]),
             bouton("Terminer ma commande", "[LIEN_PANIER]"),
             para(petit("Une question avant de vous décider ? Notre page d'aide répond aux plus fréquentes, et le support est joignable depuis votre compte."))])
 mail(id="47-satisfaction-30j", cat=P_FIDELE, quand="30 jours après le début d'un abonnement payant, une seule fois" + INFO_DONNEES,
-     objet="Un mois sur Europe Échecs : votre avis ?", pre="Une question, un clic : vous recommanderiez Europe Échecs à un ami ?", sur="Votre avis", titre="Votre avis | nous aide.",
+     objet="Un mois avec nous : votre avis ?", pre="Une question, un clic : vous recommanderiez Europe Échecs à un ami ?", sur="Votre avis", titre="Votre avis | nous aide.",
      corps=[para("Bonjour [PSEUDO], votre abonnement au <b>[SERVICE]</b> a commencé il y a un mois. Une seule question :"),
             para("<b>Recommanderiez-vous Europe Échecs à un ami joueur d'échecs ?</b>"),
             '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 10px"><tr>' + "".join(
@@ -501,7 +501,7 @@ mail(id="48-anniversaire-abonnement", cat=P_FIDELE, quand="Au 1er anniversaire d
             para(petit("Votre abonnement arrive à échéance le [DATE_FIN] : vous recevrez un rappel avant cette date."))],
      sign="Merci de votre confiance,<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="49-votre-annee", cat=P_CHIFFRES, quand="Début janvier, aux comptes qui ont joué dans l'année, s'ils acceptent les e-mails d'information" + INFO_DONNEES,
-     objet="Votre année [ANNEE] sur Europe Échecs", pre="[NB_PARTIES_AN] parties, votre meilleur Elo à [ELO_MAX] et votre plus belle victoire.", sur="Votre année [ANNEE]", titre="Votre année | [ANNEE].",
+     objet="[ANNEE] : votre année aux échecs", pre="[NB_PARTIES_AN] parties, votre meilleur Elo à [ELO_MAX] et votre plus belle victoire.", sur="Votre année [ANNEE]", titre="Votre année | [ANNEE].",
      corps=[bandeau_annee(),
             para("Bonjour [PSEUDO], voici votre année <b>[ANNEE]</b> sur Europe Échecs."),
             tuiles([("[NB_PARTIES_AN]", "parties jouées"), ("[ELO_MAX]", "meilleur Elo"), ("[NB_EXERCICES_AN]", "exercices réussis")]),
@@ -509,7 +509,7 @@ mail(id="49-votre-annee", cat=P_CHIFFRES, quand="Début janvier, aux comptes qui
             bouton("Partager mon année", "[LIEN_PARTAGE_ANNEE]"),
             para('<a href="' + L("ZONE_DE_JEU") + '" style="color:#1f6fc0;font-weight:700">Commencer [ANNEE_SUIVANTE] par une partie</a>')])
 mail(id="50-revue-papier-vers-web", cat=P_FIDELE, quand="Abonnés à la revue papier sans abonnement web, 2 mois après le début de l'abonnement, une seule fois" + INFO_DONNEES,
-     objet="Votre revue, aussi en ligne et en vidéo", pre="Les parties de la revue à rejouer coup par coup, plus de 4 vidéos par semaine et la zone de jeu premium.", sur="Pack Intégral", titre="Votre revue, | en ligne aussi.",
+     objet="La revue, aussi en ligne et en vidéo", pre="Les parties à rejouer coup par coup et plus de 4 vidéos par semaine.", sur="Pack Intégral", titre="Votre revue, | en ligne aussi.",
      corps=[para("Bonjour [PSEUDO], vous recevez la revue Europe Échecs chez vous. Le Pack Intégral la prolonge sur le site :"),
             INTEGRAL,
             bouton("Découvrir le Pack Intégral", L("ABONNEMENTS")),
@@ -541,7 +541,7 @@ def article_commande(n=1):   # une ligne de produit : vignette, nom, quantité, 
             f'<td align="right" valign="middle" style="font:bold 15px {SANS};color:{C["texte"]};white-space:nowrap">[PRIX_ARTICLE_{n}]</td></tr></table>')
 
 mail(id="51-commande-confirmee", cat=P_COMMANDE, marketing=False, quand="Dès la commande payée sur la boutique" + INFO_BOUTIQUE,
-     objet="Commande n° [NUMERO_COMMANDE] confirmée, merci !", pre="Nous préparons votre colis. Livraison prévue autour du [DATE_LIVRAISON_ESTIMEE].", sur="Votre commande", titre="Merci pour | votre commande !",
+     objet="Commande n° [NUMERO_COMMANDE] confirmée", pre="Nous préparons votre colis. Livraison prévue autour du [DATE_LIVRAISON_ESTIMEE].", sur="Votre commande", titre="Merci pour | votre commande.",
      corps=[suivi(0),
             para("Bonjour [PRENOM_CLIENT], votre commande <b>n° [NUMERO_COMMANDE]</b> est bien enregistrée. Nous la préparons, et vous recevrez un e-mail dès son expédition."),
             article_commande(1), article_commande(2),
@@ -551,7 +551,7 @@ mail(id="51-commande-confirmee", cat=P_COMMANDE, marketing=False, quand="Dès la
             para(petit("Votre facture est disponible dans votre compte, rubrique « Mes commandes »."))],
      sign="Merci de votre confiance,<br><b>La boutique Europe Échecs</b>")
 mail(id="52-commande-expediee", cat=P_COMMANDE, marketing=False, quand="Quand le colis est remis au transporteur, avec le numéro de suivi" + INFO_BOUTIQUE,
-     objet="Votre commande n° [NUMERO_COMMANDE] est en route", pre="Colis remis à [TRANSPORTEUR] : suivez-le avec le numéro [NUMERO_SUIVI].", sur="Votre commande", titre="Votre colis | est en route !",
+     objet="Commande n° [NUMERO_COMMANDE] expédiée", pre="Colis remis à [TRANSPORTEUR] : suivez-le avec le numéro [NUMERO_SUIVI].", sur="Votre commande", titre="Votre colis | est en route.",
      corps=[suivi(1),
             para("Bonjour [PRENOM_CLIENT], bonne nouvelle : votre commande <b>n° [NUMERO_COMMANDE]</b> vient de partir."),
             infos([("Transporteur", "[TRANSPORTEUR]"), ("N° de suivi", "[NUMERO_SUIVI]"), ("Livraison prévue", "[DATE_LIVRAISON_ESTIMEE]")]),
@@ -559,15 +559,15 @@ mail(id="52-commande-expediee", cat=P_COMMANDE, marketing=False, quand="Quand le
             article_commande(1), article_commande(2)],
      sign="À très bientôt,<br><b>La boutique Europe Échecs</b>")
 mail(id="53-commande-livree", cat=P_COMMANDE, marketing=False, quand="Quand le transporteur signale la livraison (ou 3 jours après l'expédition si le transporteur ne le signale pas)" + INFO_BOUTIQUE,
-     objet="Votre commande n° [NUMERO_COMMANDE] est arrivée", pre="Tout est en ordre ? Un souci avec votre colis : nous sommes là pour vous aider.", sur="Votre commande", titre="Votre colis | est arrivé.",
+     objet="Commande n° [NUMERO_COMMANDE] livrée", pre="Tout est en ordre ? Un souci avec votre colis : nous sommes là pour vous aider.", sur="Votre commande", titre="Votre colis | est arrivé.",
      corps=[suivi(3),
-            para("Bonjour [PRENOM_CLIENT], votre commande <b>n° [NUMERO_COMMANDE]</b> a été livrée. Nous espérons qu'elle vous plaira !"),
+            para("Bonjour [PRENOM_CLIENT], votre commande <b>n° [NUMERO_COMMANDE]</b> a été livrée. Nous espérons qu'elle vous plaira."),
             encadre("<b>Vous avez choisi un livre ?</b> Beaucoup de nos auteurs sont aussi en vidéo sur Europe Échecs, chaque semaine. Toutes les vidéos sont incluses dans le Pack Intégral."),
             bouton("Voir les vidéos", L("VIDEOS")),
             para(petit('Un article manquant ou abîmé ? Écrivez-nous depuis <a href="[LIEN_AIDE]" style="color:#6b6b66">la page d\'aide</a> en indiquant votre numéro de commande.'))],
      sign="Bonne lecture et bonnes parties,<br><b>La boutique Europe Échecs</b>")
 mail(id="54-avis-produit", cat=P_COMMANDE, quand="10 jours après la livraison, une seule fois par commande, s'il accepte les e-mails d'information" + INFO_BOUTIQUE,
-     objet="[NOM_ARTICLE_1] : qu'en pensez-vous ?", pre="Votre avis aide les autres joueurs à choisir. Une note suffit, un commentaire si vous voulez.", sur="Votre avis", titre="Votre avis | compte !",
+     objet="[NOM_ARTICLE_1] : qu'en pensez-vous ?", pre="Une note suffit pour aider les autres joueurs à choisir.", sur="Votre avis", titre="Votre avis | compte !",
      corps=[para("Bonjour [PRENOM_CLIENT], vous avez reçu votre commande il y a une dizaine de jours. Que pensez-vous de cet article ?"),
             article_commande(1),
             '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px auto 22px"><tr>' + "".join(
@@ -575,7 +575,7 @@ mail(id="54-avis-produit", cat=P_COMMANDE, quand="10 jours après la livraison, 
             para(petit("Touchez une étoile pour donner votre note : une page s'ouvre pour ajouter un commentaire si vous le souhaitez."))],
      sign="Merci pour votre aide,<br><b>La boutique Europe Échecs</b>")
 mail(id="55-remboursement", cat=P_COMMANDE, marketing=False, quand="Quand un remboursement (total ou partiel) ou une annulation est validé" + INFO_BOUTIQUE,
-     objet="Remboursement de votre commande n° [NUMERO_COMMANDE]", pre="[MONTANT_REMBOURSE] remboursés sur votre [MODE_PAIEMENT]. Ils apparaîtront sous quelques jours.", sur="Votre commande", titre="Votre remboursement | est en cours.",
+     objet="Remboursement de votre commande n° [NUMERO_COMMANDE]", pre="[MONTANT_REMBOURSE] remboursés, visibles sous quelques jours.", sur="Votre commande", titre="Votre remboursement | est en cours.",
      corps=[para("Bonjour [PRENOM_CLIENT], nous avons procédé au remboursement de votre commande <b>n° [NUMERO_COMMANDE]</b>."),
             recu([("Article(s)", "[ARTICLES_REMBOURSES]"), ("Moyen de paiement", "[MODE_PAIEMENT]")], "Remboursé", "[MONTANT_REMBOURSE]"),
             para("Le délai d'apparition sur votre compte dépend de votre banque, en général quelques jours ouvrés."),
@@ -620,20 +620,20 @@ def sujet(icone, titre, texte, cle):   # une case à cocher du centre de préfé
 
 # Premiers pas des nouveaux abonnés : 3 e-mails, on sort de la série dès qu'on a utilisé le service présenté
 mail(id="58-premiers-pas-tactique", cat=P_DEMARRER, quand="J+1 après la souscription d'un Pack Jeu+ ou d'un Pack Intégral, sauf s'il a déjà résolu un exercice" + INFO_PROPOSITION,
-     objet="Votre premier défi tactique vous attend", pre="Des milliers d'exercices en illimité et un mode challenge : battez votre premier record aujourd'hui.", sur="Bien démarrer · 1/3", titre="Votre premier | défi tactique.",
+     objet="Premier défi tactique : à vous de jouer", pre="Des milliers d'exercices en illimité : battez votre premier record.", sur="Bien démarrer · 1/3", titre="Votre premier | défi tactique.",
      corps=[para("Bonjour [PSEUDO], votre <b>[SERVICE]</b> vous ouvre la zone d'entraînement tactique en illimité. Le meilleur moyen de commencer :"),
             etapes([("Ouvrez la zone d'entraînement", "Les exercices sont en illimité avec votre Pack : résolvez-en autant que vous voulez."),
                     ("Lancez le mode challenge", "Enchaînez les exercices et visez le meilleur score."),
                     ("Battez votre record", "Revenez demain pour faire mieux : quelques minutes par jour suffisent pour progresser.")]),
             bouton("Résoudre mon premier exercice", "https://www.europe-echecs.com/exercice-tactique")])
 mail(id="59-premiers-pas-videos", cat=P_DEMARRER, quand="J+3 après la souscription d'un Pack Intégral, sauf s'il a déjà regardé une vidéo" + INFO_PROPOSITION,
-     objet="Vos 4 rendez-vous vidéo de la semaine", pre="Stratégie le lundi, légendes le mardi, calcul le mercredi, finales le vendredi : tout est dans votre Pack Intégral.", sur="Bien démarrer · 2/3", titre="Vos rendez-vous | vidéo.",
+     objet="4 rendez-vous vidéo chaque semaine", pre="Stratégie, légendes, calcul et finales : tout est dans votre Pack Intégral.", sur="Bien démarrer · 2/3", titre="Vos rendez-vous | vidéo.",
      corps=[para("Bonjour [PSEUDO], chaque semaine, plus de 4 nouvelles vidéos vous attendent avec votre <b>Pack Intégral</b>. Voici les dernières :"),
             video_semaine(1, "La Minute Stratégie", "Lundi"), video_semaine(2, "Coup de Légende", "Mardi"),
             bouton("Voir toutes les vidéos", L("VIDEOS")),
             para(petit("Calcul Gagnant le mercredi et La Minute Finale le vendredi complètent la semaine. Toutes les anciennes vidéos restent disponibles à la demande."))])
 mail(id="60-premiers-pas-revue", cat=P_DEMARRER, quand="J+7 après la souscription d'un Pack Intégral, sauf s'il a déjà ouvert la revue en ligne" + INFO_PROPOSITION,
-     objet="Votre revue Europe Échecs est aussi en ligne", pre="Le dernier numéro est inclus dans votre Pack Intégral, avec ses parties à rejouer coup par coup.", sur="Bien démarrer · 3/3", titre="Votre revue, | en ligne.",
+     objet="La revue est aussi en ligne, dans votre Pack Intégral", pre="Le dernier numéro est inclus, avec ses parties à rejouer coup par coup.", sur="Bien démarrer · 3/3", titre="Votre revue, | en ligne.",
      corps=[para("Bonjour [PSEUDO], le saviez-vous ? La revue Europe Échecs est incluse dans votre <b>Pack Intégral</b>. Voici le numéro du mois :"),
             couverture(),
             bouton("Lire la revue", "[LIEN_REVUE_EN_LIGNE]"),
@@ -657,7 +657,7 @@ mail(id="62-livre-auteur-en-video", cat=P_PONTS, quand="15 jours après la livra
             bouton("Découvrir le Pack Intégral", L("ABONNEMENTS")),
             para(petit("Toutes ses vidéos, et celles de nos autres auteurs, sont incluses dans le Pack Intégral."))])
 mail(id="63-choisir-ses-emails", cat=P_PONTS, quand="J+2 après la création d'un compte, une seule fois (et lien permanent dans le pied des e-mails d'information)" + INFO_PROPOSITION,
-     objet="Choisissez ce que vous voulez recevoir", pre="Actualités, vidéos, problème de la semaine, boutique : cochez ce qui vous intéresse, rien de plus.", sur="Vos e-mails", titre="À vous | de choisir.",
+     objet="Choisissez ce que vous voulez recevoir", pre="Actualités, vidéos, problème de la semaine, boutique : à vous de cocher.", sur="Vos e-mails", titre="À vous | de choisir.",
      corps=[para("Bonjour [PSEUDO], pour ne recevoir que ce qui vous intéresse, choisissez vos sujets :"),
             sujet("📰", "L'actualité des échecs", "La newsletter : tournois, interviews, analyses", "actualites"),
             sujet("🎬", "Les vidéos de la semaine", "Le dimanche, le récapitulatif des nouvelles vidéos", "videos"),
