@@ -1,6 +1,6 @@
 # E-mails des bénéficiaires CCAS — plateforme d'échecs des Activités Sociales de l'Énergie
 
-27 e-mails pour les joueurs de https://ccas.echecs.com/academy/ : **un fichier HTML par e-mail** dans `emails-ccas/`,
+29 e-mails pour les joueurs de https://ccas.echecs.com/academy/ : **un fichier HTML par e-mail** dans `emails-ccas/`,
 les images à héberger dans `emails-ccas/img/`. Même moteur et même design que les e-mails de l'Académie echecs.com
 (`scripts/emails.py ccas`, contenu dans `scripts/emails-contenu-ccas.py`).
 
@@ -15,7 +15,7 @@ les images à héberger dans `emails-ccas/img/`. Même moteur et même design qu
 
 ```
 Création du compte ──► 01 Confirme ton adresse ──► 02 Bienvenue (tout est offert)
-        │
+        │   adresse non confirmée à J+2 ──► 28 Relance de confirmation (proposition, à valider)
         ▼
 Démarrage : J+1 04 Cours en direct ──► J+3 05 Exercices ──► J+6 06 Communauté
 Partenariat : J+14 19 Les échecs en famille ──► J+30 20 Questionnaire de satisfaction ──► 1 an 21 Bilan de l'année
@@ -25,6 +25,7 @@ Partenariat : J+14 19 Les échecs en famille ──► J+30 20 Questionnaire de 
         ├── lettre          : 13 Lettre de la semaine (2 ou 3 nouvelles mélangées : cours en vidéo, tournoi, résultats ; remplace alors le 08)
         ├── chaque mois     : 14 / 24 Bilan du mois (actif / peu actif, le 1er du mois)
         ├── en continu      : 15 Série en danger (1 fois par mois au plus) · 16 Réponse sur le forum
+        ├── parcours        : 29 Initiation terminée (une fois ; proposition, à valider)
         ├── réactivation    : 25 après 1 semaine · 17 après 3 semaines · 18 après 6 semaines (chacun une seule fois)
         └── compte          : 22 Changement de la plateforme ou de l'accès (30 jours avant) · 23 Suppression du compte (RGPD)
 ```
@@ -83,6 +84,7 @@ l'animateur, la durée, et deux liens : « Revoir le cours » (la leçon sur la 
 | `03-mot-de-passe.html` | Sur demande de réinitialisation (transactionnel) | Réinitialise ton mot de passe | Ce lien est valable 1 heure. | Compte (toujours envoyé) |
 | `22-changement-acces.html` | Au moins 30 jours avant tout changement de la plateforme ou des conditions d'accès | Information importante sur ton accès | Ce qui change le [DATE_EFFET]. | Compte (toujours envoyé) |
 | `23-suppression-compte.html` | À la suppression du compte (transactionnel, dernier e-mail envoyé) | Ton compte est supprimé | Tes données personnelles ont été effacées. | Compte (toujours envoyé) |
+| `28-confirmation-relance.html` | J+2 après l'e-mail 01, si l'adresse n'est pas confirmée (une seule fois, avec un nouveau lien) — proposition, à valider | Ton compte n’est pas encore activé | Un clic pour confirmer ton adresse et accéder à la plateforme. | Compte (toujours envoyé) |
 
 ### Démarrage
 
@@ -137,6 +139,7 @@ l'animateur, la durée, et deux liens : « Revoir le cours » (la leçon sur la 
 |---|---|---|---|---|
 | `15-serie-en-danger.html` | Le soir, si la série de jours (≥ 5 jours) va s'interrompre (au plus une fois toutes les 4 semaines par joueur ; à activer avec la série de jours) | Ta série de [SERIE] jours va s’arrêter ⏳ | Un exercice suffit pour la garder. | Information (désinscription possible) |
 | `16-reponse-forum.html` | Quand quelqu'un répond à un sujet du joueur (au plus 1 par jour, regroupé) | [AUTEUR_REPONSE] t’a répondu sur le forum | « [EXTRAIT_REPONSE] » | Information (désinscription possible) |
+| `29-initiation-terminee.html` | Quand le joueur valide la dernière leçon du parcours Initiation (une seule fois) — proposition, à valider | Parcours Initiation terminé : bravo, [PSEUDO] 🎉 | Tes chiffres, et tout ce qui reste ouvert pour continuer à progresser. | Information (désinscription possible) |
 
 ### Partenariat
 

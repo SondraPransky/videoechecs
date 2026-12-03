@@ -189,10 +189,26 @@ mail(id="23-suppression-compte", cat="Compte", marketing=False, quand="À la sup
             para('<span style="color:#6b6b66;font-size:14px">Tu n\'es pas à l\'origine de cette demande ? Écris-nous vite à [EMAIL_CONTACT].</span>')],
      sign="<b style=\"color:#0066cc\">Les Activités Sociales de l'Énergie</b><br><b>en partenariat avec Europe Échecs</b>")
 
+# ---------- 10. Propositions, à valider ----------
+mail(id="28-confirmation-relance", cat="Compte", marketing=False, quand="J+2 après l'e-mail 01, si l'adresse n'est pas confirmée (une seule fois, avec un nouveau lien) — proposition, à valider",
+     objet="Ton compte n'est pas encore activé", pre="Un clic pour confirmer ton adresse et accéder à la plateforme.", sur="Ton compte", titre="Confirme | ton adresse e-mail.",
+     corps=[para("[PSEUDO], ton compte sur la plateforme d'échecs des Activités Sociales de l'Énergie n'est pas encore activé. Confirme ton adresse e-mail pour accéder au parcours Initiation, aux cours en direct et aux tournois, offerts."),
+            bouton("Confirmer mon adresse", L("CONFIRMATION")),
+            para('<span style="color:#6b6b66;font-size:14px">Ce nouveau lien est valable 48 heures. Tu n\'as pas créé de compte ? Ignore cet e-mail : tu n\'en recevras pas d\'autre.</span>')])
+mail(id="29-initiation-terminee", cat="Engagement", quand="Quand le joueur valide la dernière leçon du parcours Initiation (une seule fois) — proposition, à valider", alt="Parcours Initiation terminé",
+     exemples={"NB_JOURS_ACTIFS": "41", "NB_EXERCICES": "240", "NB_COURS_SUIVIS": "9"},
+     objet="Parcours Initiation terminé : bravo, [PSEUDO] 🎉", pre="Tes chiffres, et tout ce qui reste ouvert pour continuer à progresser.", sur="Bravo", titre="Tu as terminé | l'Initiation !",
+     corps=[para("Bravo [PSEUDO] ! Tu as terminé toutes les leçons du parcours Initiation."),
+            tuiles([("[NB_JOURS_ACTIFS]", "Jours d'entraînement"), ("[NB_EXERCICES]", "Exercices réussis"), ("[NB_COURS_SUIVIS]", "Cours en direct suivis")]),
+            para("Pour continuer à progresser, tout reste ouvert :"),
+            liste([f"<b>Les cours en direct</b>, {DIRECT}", "<b>Les leçons et les exercices du parcours</b>, à revoir quand tu veux pour ancrer les bons réflexes",
+                   "<b>Les tournois en ligne</b>, pour mettre en pratique ce que tu as appris", "<b>Le forum</b>, pour poser tes questions à Éric, à Florian et aux autres joueurs"]),
+            bouton("Voir le prochain cours", L("COURS_DIRECT"))])
+
 # Titres en deux temps : déjà dans chaque mail (« | »)
 TITRES = {}
 MASCOTTES = {}
-ENTETES = {'01': 'confirme', '02': 'plateforme', '03': 'mot-de-passe', '04': 'direct', '05': 'exercices', '06': 'communaute', '07': 'direct', '08': 'semaine', '09': 'deplace', '10': 'tournoi', '11': 'inscription', '12': 'resultats', '13': 'nouvelles', '14': 'bilan', '15': 'serie', '16': 'forum', '17': 'reprendre', '18': 'manque', '19': 'famille', '20': 'avis', '21': 'un-an', '22': 'information', '23': 'aurevoir', '24': 'bilan-debut', '25': 'bilan-pause', '26': 'vacances', '27': 'reprise'}
+ENTETES = {'01': 'confirme', '02': 'plateforme', '03': 'mot-de-passe', '04': 'direct', '05': 'exercices', '06': 'communaute', '07': 'direct', '08': 'semaine', '09': 'deplace', '10': 'tournoi', '11': 'inscription', '12': 'resultats', '13': 'nouvelles', '14': 'bilan', '15': 'serie', '16': 'forum', '17': 'reprendre', '18': 'manque', '19': 'famille', '20': 'avis', '21': 'un-an', '22': 'information', '23': 'aurevoir', '24': 'bilan-debut', '25': 'bilan-pause', '26': 'vacances', '27': 'reprise', '28': 'confirme', '29': 'module'}
 EXEMPLES.update({"THEME_COURS": "Les principes des débuts", "ANIMATEUR": "Éric", "NIVEAU": "tous niveaux",
     "DESCRIPTION_COURS": "Développer ses pièces, contrôler le centre, roquer : les trois règles d'or des débuts, avec des parties d'exemple commentées en direct.",
     "THEME_LUNDI": "Les principes des débuts", "ANIMATEUR_LUNDI": "Éric", "DUREE_LUNDI": "1 h",

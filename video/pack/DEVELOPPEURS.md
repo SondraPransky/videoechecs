@@ -5,8 +5,8 @@ Ce document dit ce que l'équipe technique doit brancher pour le lancement. Il v
 ```
 kit-developpeurs-academie/
   DEVELOPPEURS.md        ce document
-  EMAILS.md              catalogue complet des 52 e-mails : quand les envoyer, objet, pré-en-tête, variables, règles
-  emails/                52 e-mails en HTML, prêts à intégrer (une variable = [NOM_EN_MAJUSCULES])
+  EMAILS.md              catalogue complet des 54 e-mails : quand les envoyer, objet, pré-en-tête, variables, règles
+  emails/                54 e-mails en HTML, prêts à intégrer (une variable = [NOM_EN_MAJUSCULES])
   emails/img/            images des e-mails, à héberger (≈ 2,5 Mo)
   emails/apercus/        aperçus remplis avec des exemples (téléphone, ordinateur, mode sombre) : le rendu attendu
   miniature-mail.py      prépare la miniature YouTube d'un cours pour les e-mails (bouton lecture incrusté, 1072 × 603)
@@ -37,7 +37,7 @@ Le détail de chaque e-mail (délai, condition) est dans `EMAILS.md`, section «
 
 | Événement du site | E-mails | Priorité |
 |---|---|---|
-| Création de compte | 01 confirmation d'adresse, puis 02 bienvenue | 1 |
+| Création de compte | 01 confirmation d'adresse, puis 02 bienvenue ; 54 à J+2 si l'adresse n'est pas confirmée (proposition) | 1 |
 | Demande de nouveau mot de passe | 03 | 1 |
 | Compte gratuit sans abonnement à J+3, J+7, J+21 | 04, 05, 06 | 2 |
 | Compte gratuit : tous les 3 mois après le 06 (pas dans les 30 jours après 05, 06, 31, 33) | 46 nouveautés du trimestre | 2 |
@@ -49,7 +49,7 @@ Le détail de chaque e-mail (délai, condition) est dans `EMAILS.md`, section «
 | Fin novembre et mi-décembre, à tous les comptes (si la carte cadeau existe) | 52 | 3 |
 | Page de paiement ouverte sans paiement (2 h après) | 33 | 2 |
 | Premier paiement d'abonnement | 07, puis la série de démarrage 10 (J+1), 11 (J+3), 12 (J+6), 13 (J+10) | 1 |
-| Échec de prélèvement (+ relance à J+3) | 08 | 1 |
+| Échec de prélèvement, puis relance à J+3 si non réglé | 08, puis 53 (proposition) | 1 |
 | Renouvellement réussi | 09 | 1 |
 | Changement de formule | 34 | 1 |
 | Carte bancaire qui expire dans 30 jours | 35 | 2 |
@@ -75,6 +75,21 @@ Le détail de chaque e-mail (délai, condition) est dans `EMAILS.md`, section «
 
 **Règles d'envoi à coder** : e-mails d'information seulement aux personnes qui ont accepté (case non pré-cochée) ; au plus **3 e-mails d'information par semaine** et par personne ;
 pas d'e-mail de conversion (04, 05, 06, 33) aux abonnés ; pas de relance d'inactivité les 5 premiers jours ; heure de Paris ; envois entre 8 h et 21 h sauf rappels de masterclass.
+
+**Ordre de priorité (proposition, à valider)** : quand plusieurs e-mails d'information tombent la même semaine et dépassent la limite de 3, garder dans cet ordre
+et reporter le reste à la semaine suivante (ou l'abandonner s'il est daté) :
+1. service et compte (transactionnels : jamais comptés ni bloqués) ;
+2. paiement (08, 53, 35) ;
+3. rendez-vous datés (rappel et annonce de masterclass, tournoi, cours de la semaine) ;
+4. premiers pas (série de démarrage, compte gratuit 04 à 06) ;
+5. bilans (14, 44, 32) ;
+6. lettre d'information (26) ;
+7. promotion (28, 46, 49 à 52).
+
+**Suivi des liens (proposition, à valider)** : ajouter à chaque lien des e-mails `utm_source=email&utm_medium=email&utm_campaign=academie-<numéro>`
+(ex. `academie-05`, `academie-26`), et `utm_content=<bouton|lien>` si l'outil d'envoi le permet. On lit ainsi, dans les statistiques du site,
+quel e-mail amène des abonnements.
+
 
 ## 3. Données nécessaires (variables)
 
@@ -127,7 +142,7 @@ pas d'e-mail de conversion (04, 05, 06, 33) aux abonnés ; pas de relance d'inac
 ## 6. Liste de contrôle avant le lancement
 
 - [ ] SPF, DKIM, DMARC et désinscription en un clic en place
-- [ ] Les 52 e-mails intégrés, variables reliées, testés sur Gmail, iPhone et Outlook
+- [ ] Les 54 e-mails intégrés, variables reliées, testés sur Gmail, iPhone et Outlook
 - [ ] Déclencheurs priorité 1 branchés (compte, paiement, résiliation, renouvellement annuel, suppression)
 - [ ] Pages préférences, gestion d'abonnement, factures, CGV en ligne
 - [ ] Page d'arrivée avec l'offre, UTM conservés jusqu'au paiement, pixels Meta et TikTok, événements de conversion vérifiés

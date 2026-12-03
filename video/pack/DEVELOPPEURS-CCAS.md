@@ -6,8 +6,8 @@ Plateforme : https://ccas.echecs.com/academy/ — accès offert aux bénéficiai
 ```
 kit-developpeurs-ccas/
   DEVELOPPEURS-CCAS.md   ce document
-  EMAILS-CCAS.md         catalogue des 27 e-mails : quand les envoyer, objet, pré-en-tête, règles, décisions
-  emails-ccas/           27 e-mails en HTML, prêts à intégrer (une variable = [NOM_EN_MAJUSCULES])
+  EMAILS-CCAS.md         catalogue des 29 e-mails : quand les envoyer, objet, pré-en-tête, règles, décisions
+  emails-ccas/           29 e-mails en HTML, prêts à intégrer (une variable = [NOM_EN_MAJUSCULES])
   emails-ccas/img/       images des e-mails, à héberger (≈ 1 Mo)
   emails-ccas/apercus/   aperçus remplis avec des exemples (téléphone, ordinateur, mode sombre) : le rendu attendu
   miniature-mail.py      prépare la miniature YouTube d'un cours pour les e-mails 08 et 13 (bouton lecture incrusté, 1072 × 603)
@@ -29,7 +29,7 @@ Priorités : **(1) obligatoire avant l'ouverture**, (2) à l'ouverture, (3) dans
 
 | Événement de la plateforme | E-mails | Priorité |
 |---|---|---|
-| Création de compte | 01 confirmation d'adresse, puis 02 bienvenue | 1 |
+| Création de compte | 01 confirmation d'adresse, puis 02 bienvenue ; 28 à J+2 si l'adresse n'est pas confirmée (proposition) | 1 |
 | Demande de nouveau mot de passe | 03 | 1 |
 | Après l'inscription : J+1, J+3, J+6 | 04 cours en direct, 05 exercices, 06 communauté | 2 |
 | Chaque lundi vers 10 h | 07 programme de la semaine (les deux cours, lien de la visio) | 1 |
@@ -41,6 +41,7 @@ Priorités : **(1) obligatoire avant l'ouverture**, (2) à l'ouverture, (3) dans
 | 1er du mois : bilan du mois selon les jours d'entraînement (≥ 8 / 1 à 7), avec les statistiques | 14 / 24 | 2 |
 | Série de jours (≥ 5) sur le point de s'arrêter (avec la série de jours) | 15 | 3 |
 | Réponse à un sujet du forum (au plus 1 par jour) | 16 | 3 |
+| Dernière leçon du parcours Initiation validée (une fois) | 29 (proposition) | 2 |
 | Sans activité depuis 1 / 3 / 6 semaines (chacun une seule fois) | 25 / 17 / 18 | 2 |
 | J+14 / J+30 / 1 an après l'inscription | 19 famille / 20 questionnaire / 21 bilan de l'année | 3 |
 | Changement de la plateforme ou de l'accès (30 jours avant) | 22 | 1 |
@@ -48,6 +49,21 @@ Priorités : **(1) obligatoire avant l'ouverture**, (2) à l'ouverture, (3) dans
 
 **Règles** : e-mails d'information seulement aux personnes qui ont accepté (case non pré-cochée) ; au plus 3 par semaine et par personne ;
 pas de relance d'inactivité les 5 premiers jours ; heure de Paris, envois entre 8 h et 21 h.
+
+**Ordre de priorité (proposition, à valider)** : quand plusieurs e-mails d'information tombent la même semaine et dépassent la limite de 3, garder dans cet ordre
+et reporter le reste à la semaine suivante (ou l'abandonner s'il est daté) :
+1. service et compte (transactionnels : jamais comptés ni bloqués) ;
+2. rendez-vous datés (07 programme de la semaine, 09 cours déplacé, 10 tournoi, 26 et 27 vacances et reprise) ;
+3. premiers pas (04 à 06) ;
+4. bilans et étapes (14, 24, 21, 29) ;
+5. lettre et cours en vidéo (13, 08) ;
+6. le reste (15, 16, 17, 18, 19, 20, 25).
+(Pas de paiement ni de promotion sur la plateforme CCAS.)
+
+**Suivi des liens (proposition, à valider)** : ajouter à chaque lien des e-mails `utm_source=email&utm_medium=email&utm_campaign=ccas-<numéro>`
+(ex. `ccas-07`, `ccas-13`), et `utm_content=<bouton|lien>` si l'outil d'envoi le permet. On lit ainsi, dans les statistiques du site,
+quel e-mail fait revenir les joueurs aux cours et aux leçons.
+
 
 ## 3. Données nécessaires (variables)
 

@@ -94,7 +94,7 @@ mail(id="07-confirmation-abonnement", cat="Abonnement", marketing=False, quand="
      corps=[para("Excellent choix pour progresser ! Merci pour ta confiance, ton abonnement est actif dès maintenant."),
             recu([("Formule", "[FORMULE]"), ("Prochain paiement", "[DATE_PROCHAIN_PAIEMENT]"), ("Moyen de paiement", "[MOYEN_PAIEMENT]")], "Payé aujourd'hui", "[PRIX]"),
             bouton("Choisir mon parcours", L("PARCOURS")), para('<span style="color:#6b6b66;font-size:14px">Ta facture est disponible dans <a href="[LIEN_FACTURES]" style="color:#1f5fa8">ton espace</a>.</span>')])
-mail(id="08-paiement-refuse", cat="Abonnement", marketing=False, quand="Échec d'un prélèvement (transactionnel), relance à J+3 si non réglé",
+mail(id="08-paiement-refuse", cat="Abonnement", marketing=False, quand="Échec d'un prélèvement (transactionnel) ; relance à J+3 si non réglé : e-mail 53",
      objet="Ton paiement n'est pas passé", pre="Mets à jour ta carte pour garder l'accès à l'Académie.", sur="Paiement", titre="Ton paiement n'est pas passé.",
      corps=[para("[PRENOM], le paiement de ton abonnement du [DATE] n'a pas pu être effectué. Ça arrive : carte expirée, plafond atteint…"),
             para("Mets à jour ton moyen de paiement pour garder l'accès à tes leçons, tes exercices et les masterclasses."), bouton("Mettre à jour ma carte", L("PAIEMENT")),
@@ -292,6 +292,17 @@ mail(id="42-filleul-abonne", cat="Engagement", quand="Quand un ami parrainé s'a
      corps=[para("<b>[PRENOM_FILLEUL]</b> vient de s'abonner à l'Académie avec ton code. Comme promis, tu reçois <b>[RECOMPENSE_PARRAIN]</b> : c'est déjà sur ton compte."),
             para("Défiez-vous sur l'échiquier : les tournois en ligne sont ouverts à tous les niveaux."), bouton("Voir le prochain tournoi", L("TOURNOIS"))])
 
+# ---------- 9 bis. Relances de service (propositions, à valider) ----------
+mail(id="53-paiement-refuse-relance", cat="Abonnement", marketing=False, quand="J+3 après l'e-mail 08, si le paiement n'est toujours pas réglé (une seule fois) — proposition, à valider",
+     objet="Ton accès sera suspendu le [DATE_SUSPENSION]", pre="Ton paiement n'est toujours pas passé : une minute suffit pour régulariser.", sur="Paiement", titre="Suspension | le [DATE_SUSPENSION].",
+     corps=[para("[PRENOM], le paiement de ton abonnement du [DATE] n'a toujours pas pu être effectué. Sans régularisation, ton accès à l'Académie sera suspendu le <b>[DATE_SUSPENSION]</b>."),
+            para("Mettre à jour ta carte prend une minute, et tout reste en place : tes leçons, tes exercices et ta progression."), bouton("Mettre à jour ma carte", L("PAIEMENT")),
+            para('<span style="color:#6b6b66;font-size:14px">Tu as déjà réglé ? Ignore cet e-mail. Une question ? Écris-nous à [EMAIL_CONTACT].</span>')])
+mail(id="54-confirmation-relance", cat="Compte", marketing=False, quand="J+2 après l'e-mail 01, si l'adresse n'est pas confirmée (une seule fois, avec un nouveau lien) — proposition, à valider",
+     objet="Ton compte n'est pas encore activé", pre="Un clic pour confirmer ton adresse et accéder à tes leçons offertes.", sur="Ton compte", titre="Confirme | ton adresse e-mail.",
+     corps=[para("[PRENOM], ton compte à l'Académie echecs.com n'est pas encore activé. Confirme ton adresse e-mail pour accéder à tes 6 leçons offertes."), bouton("Confirmer mon adresse", L("CONFIRMATION")),
+            para('<span style="color:#6b6b66;font-size:14px">Ce nouveau lien est valable 48 heures. Tu n\'as pas créé de compte ? Ignore cet e-mail : tu n\'en recevras pas d\'autre.</span>')])
+
 # ---------- 10. Cours de la semaine ----------
 mail(id="43-cours-de-la-semaine", cat="Événements", quand="Chaque semaine, le lendemain du dernier cours (jours des cours à fixer)", alt="Les cours de la semaine",
      objet="Les cours de la semaine sont en vidéo 🎥", pre="[JOUR_COURS_1] : [THEME_COURS_1]. [JOUR_COURS_2] : [THEME_COURS_2].", sur="Cette semaine · [DATE_ENVOI]", titre="Les cours | de la semaine.",
@@ -325,7 +336,7 @@ TITRES = {
     "40-suppression-compte": "Au revoir, | [PRENOM].", "20-rappel-masterclass": "Rendez-vous | à [HEURE] !", "19-annonce-masterclass": "Nouvelle | masterclass.", "23-annonce-tournoi": "À toi | de jouer !", "22-nouveau-cours": "Nouveau cours : | [TITRE_COURS]",
 }
 MASCOTTES = {}
-ENTETES = {"01": "confirme", "03": "mot-de-passe", "08": "paiement", "09": "merci", "27": "renouvellement", "30": "resiliation", "33": "etape", "34": "enregistre", "35": "carte", "37": "deplace", "39": "information", "40": "aurevoir", "02": "bienvenue", "04": "lecons", "05": "offre", "06": "hesites", "07": "abonne", "10": "parcours", "11": "exercices", "12": "masterclasses",
+ENTETES = {"01": "confirme", "03": "mot-de-passe", "08": "paiement", "53": "paiement", "54": "confirme", "09": "merci", "27": "renouvellement", "30": "resiliation", "33": "etape", "34": "enregistre", "35": "carte", "37": "deplace", "39": "information", "40": "aurevoir", "02": "bienvenue", "04": "lecons", "05": "offre", "06": "hesites", "07": "abonne", "10": "parcours", "11": "exercices", "12": "masterclasses",
            "13": "communaute", "14": "bilan", "44": "bilan-debut", "45": "bilan-pause", "15": "module", "16": "serie", "17": "reprendre", "18": "manque", "19": "masterclass", "20": "masterclass",
            "21": "replay", "22": "cours", "23": "tournoi", "24": "resultats", "25": "revue", "26": "nouvelles", "28": "annuel", "29": "fin", "31": "retour",
            "32": "anniversaire", "36": "inscription", "38": "forum", "43": "semaine", "46": "trimestre", "47": "lecons-finies", "48": "puzzles", "49": "extrait-offert", "50": "tournoi", "51": "un-an", "52": "cadeau"}

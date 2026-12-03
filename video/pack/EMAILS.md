@@ -1,6 +1,6 @@
 # E-mails de suivi des abonnés — Académie echecs.com
 
-52 e-mails prêts à intégrer dans l'outil d'envoi du site : **un fichier HTML par e-mail** dans `emails/`, les images à héberger
+54 e-mails prêts à intégrer dans l'outil d'envoi du site : **un fichier HTML par e-mail** dans `emails/`, les images à héberger
 dans `emails/img/`, et un aperçu de chaque e-mail (largeur téléphone) dans `emails/apercus/`.
 Tous en « tu », dans le style du pack (fond crème, en-tête nuit, bouton jaune), lisibles sur téléphone et dans les messageries
 qui bloquent les images (les textes ne sont jamais dans les images).
@@ -9,6 +9,7 @@ qui bloquent les images (les textes ne sont jamais dans les images).
 
 ```
 Création du compte ──► 01 Confirme ton adresse ──► 02 Bienvenue (compte gratuit : 6 leçons, forum, puzzle du jour)
+        │   adresse non confirmée à J+2 ──► 54 Relance de confirmation (proposition, à valider)
         │                                              │
         │                     pas abonné après…  J+3 ──► 04 Tes leçons offertes
         │                                        J+7 ──► 05 L'Académie complète à 14,90 €
@@ -28,7 +29,7 @@ Abonnement payé ──► 07 Confirmation + reçu ──► J+1 10 Ton parcours
         ├── en continu  : 15 Module validé · 16 Série en danger (1 fois par mois au plus)
         ├── inactivité  : 45 après 1 semaine · 17 après 3 semaines · 18 après 6 semaines (chacun une seule fois)
         ├── à 3 mois    : 28 Passage à l'annuel (mensuels)
-        ├── paiement    : 08 Paiement refusé (relance J+3) · 35 Carte bientôt expirée · 34 Changement de formule
+        ├── paiement    : 08 Paiement refusé · 53 Relance J+3 (proposition) · 35 Carte bientôt expirée · 34 Changement de formule
         ├── obligatoire : 39 Changement de tarif ou de conditions (30 jours avant)
         └── fin         : 27 Renouvellement annuel J-30 · 30 Résiliation confirmée · 29 Fin d'accès J-7 · 31 Reconquête J+30
                           40 Suppression du compte (RGPD)
@@ -126,6 +127,7 @@ Il faut aussi que le site gère un code ou un lien de parrainage par abonné (`[
 | `02-bienvenue-compte-gratuit.html` | Juste après la confirmation de l'adresse | Bienvenue sur echecs.com, [PRENOM] ♟️ | 6 leçons offertes, le forum et le puzzle du jour t’attendent. | Information (désinscription possible) |
 | `03-mot-de-passe.html` | Sur demande de réinitialisation (transactionnel) | Réinitialise ton mot de passe | Ce lien est valable 1 heure. | Compte (toujours envoyé) |
 | `40-suppression-compte.html` | À la suppression du compte (transactionnel, dernier e-mail envoyé) | Ton compte est supprimé | Tes données personnelles ont été effacées. | Compte (toujours envoyé) |
+| `54-confirmation-relance.html` | J+2 après l'e-mail 01, si l'adresse n'est pas confirmée (une seule fois, avec un nouveau lien) — proposition, à valider | Ton compte n’est pas encore activé | Un clic pour confirmer ton adresse et accéder à tes leçons offertes. | Compte (toujours envoyé) |
 
 ### Compte gratuit → abonnement
 
@@ -153,11 +155,12 @@ Il faut aussi que le site gère un code ou un lien de parrainage par abonné (`[
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `07-confirmation-abonnement.html` | Au paiement du premier abonnement (transactionnel) | Bienvenue dans l’Académie, [PRENOM] ! | Ton abonnement est actif : voici ton récapitulatif. | Compte (toujours envoyé) |
-| `08-paiement-refuse.html` | Échec d'un prélèvement (transactionnel), relance à J+3 si non réglé | Ton paiement n’est pas passé | Mets à jour ta carte pour garder l’accès à l’Académie. | Compte (toujours envoyé) |
+| `08-paiement-refuse.html` | Échec d'un prélèvement (transactionnel) ; relance à J+3 si non réglé : e-mail 53 | Ton paiement n’est pas passé | Mets à jour ta carte pour garder l’accès à l’Académie. | Compte (toujours envoyé) |
 | `09-paiement-recu.html` | À chaque renouvellement réussi (transactionnel) | Ton reçu de [MOIS] | Merci ! Ton abonnement continue. | Compte (toujours envoyé) |
 | `34-changement-formule.html` | Au passage du mensuel à l'annuel (ou l'inverse), transactionnel | Ta nouvelle formule est enregistrée | Voici ce qui change pour toi. | Compte (toujours envoyé) |
 | `35-carte-expire.html` | 30 jours avant l'expiration de la carte enregistrée (transactionnel) | Ta carte bancaire expire bientôt | Mets-la à jour pour éviter une interruption. | Compte (toujours envoyé) |
 | `39-changement-tarif.html` | Au moins 30 jours avant toute hausse de prix ou changement des conditions (obligatoire) | Information importante sur ton abonnement | Ce qui change le [DATE_EFFET], et tes options. | Compte (toujours envoyé) |
+| `53-paiement-refuse-relance.html` | J+3 après l'e-mail 08, si le paiement n'est toujours pas réglé (une seule fois) — proposition, à valider | Ton accès sera suspendu le [DATE_SUSPENSION] | Ton paiement n’est toujours pas passé : une minute suffit pour régulariser. | Compte (toujours envoyé) |
 
 ### Démarrage de l'abonné
 
