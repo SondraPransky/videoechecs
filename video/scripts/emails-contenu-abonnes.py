@@ -25,7 +25,7 @@ mail(id="04-gratuit-j3-lecons", cat="Compte gratuit → abonnement", quand="J+3 
 mail(id="05-gratuit-j7-offre", cat="Compte gratuit → abonnement", quand="J+7 après la création du compte, si pas abonné", img="progression", alt="Le parcours de progression de l'Académie",
      objet="On continue ? Des centaines de leçons t'attendent !", pre="Prix de lancement, sans engagement en mensuel.", sur="Offre de lancement", titre="Passe à l'Académie complète.",
      corps=[para("Tu as découvert la méthode de l'Académie, mais ce n'est que le début ! Envie d'aller plus loin, [PRENOM] ? Avec l'abonnement, tu débloques tout :"),
-            liste(["+200 leçons interactives, de l'initiation à 2000+", "+2 000 exercices à ton niveau", "Les masterclasses en direct et leurs replays", "Tout le catalogue vidéos et la revue Europe Échecs", "Tes parties analysées, les tournois en ligne"]),
+            liste(["+200 leçons interactives, de l'Initiation à 2000 et plus", "+2 000 exercices à ton niveau", "Les masterclasses en direct et leurs replays", "La revue Europe Échecs en PGN", "Tes parties analysées, les tournois en ligne"]),
             offre(), bouton("Je m'abonne", L("ABONNEMENT"))])
 mail(id="06-gratuit-j21-relance", cat="Compte gratuit → abonnement", quand="J+21 après la création du compte, si pas abonné et actif dans les 14 derniers jours", img="exercices", alt="Les exercices de l'Académie",
      objet="Tu n'as encore rien vu, [PRENOM] : il reste beaucoup à découvrir !", pre="Ce que les abonnés ont en plus, en 30 secondes.", sur="Ta découverte", titre="Tu hésites encore ?",
@@ -43,7 +43,7 @@ mail(id="46-gratuit-nouveautes-trimestre", cat="Compte gratuit → abonnement",
             nouveautes("Ces 3 derniers mois", [("Nouvelles leçons", "[NB_NOUVELLES_LECONS_TRIMESTRE]"), ("Masterclasses en direct", "[NB_MASTERCLASSES_TRIMESTRE]"), ("Cours en vidéo", "[NB_VIDEOS_TRIMESTRE]"), ("Tournois organisés", "[NB_TOURNOIS_TRIMESTRE]")]),
             carte("b-cours", "À la une : [TITRE_UNE]", "[DESCRIPTION_UNE]", L("UNE"), "Découvrir"),
             para("Avec ton compte gratuit, tu profites déjà de 6 leçons, du forum et du puzzle du jour. Avec l'abonnement, tu débloques tout :"),
-            liste(["<b>+200 leçons</b> et <b>+2 000 exercices</b>, de l'initiation à 2000+", "<b>Les masterclasses</b> en direct et leurs replays", "<b>La revue Europe Échecs</b> en PGN et tes parties analysées"]),
+            liste(["<b>+200 leçons</b> et <b>+2 000 exercices</b>, de l'Initiation à 2000 et plus", "<b>Les masterclasses</b> en direct et leurs replays", "<b>La revue Europe Échecs</b> en PGN et tes parties analysées"]),
             offre("Toujours au prix de lancement :"), bouton("Je m'abonne", L("ABONNEMENT")),
             para('<span style="color:#6b6b66;font-size:14px">Pas pour l\'instant ? Tes 6 leçons, le forum et le puzzle du jour restent gratuits, sans limite de temps.</span>')])
 
@@ -79,7 +79,7 @@ mail(id="51-gratuit-anniversaire-compte", cat="Compte gratuit → abonnement", q
      objet="1 an avec echecs.com, [PRENOM] 🎉", pre="Ton année en chiffres : merci d'être là !", sur="Anniversaire", titre="Merci d'être là | depuis 1 an.",
      corps=[para("[PRENOM], ça fait 1 an que tu as créé ton compte echecs.com. Voici le bilan de ton année :"),
             tuiles([("[NB_PUZZLES_ANNEE]", "Puzzles résolus"), ("[NB_LECONS_GRATUITES_FAITES]", "Leçons offertes"), ("[NB_MESSAGES_FORUM]", "Messages au forum")]),
-            para("Et si cette deuxième année était celle où tu passes un cap ? L'Académie complète t'accompagne de l'initiation à 2000+."),
+            para("Et si cette deuxième année était celle où tu passes un cap ? L'Académie complète t'accompagne de l'Initiation à 2000 et plus."),
             offre("Toujours au prix de lancement :"), bouton("Passer à l'Académie complète", L("ABONNEMENT"))])
 mail(id="52-offrir-academie", cat="Saisonnier", quand="Fin novembre et mi-décembre, à tous les comptes qui acceptent les e-mails d'information (si la carte cadeau existe sur le site)", alt="Offre l'Académie",
      objet="Et si tu offrais l'Académie à Noël ? 🎁", pre="Un abonnement en cadeau, à imprimer ou à envoyer par e-mail.", sur="Idée cadeau", titre="Le cadeau | des joueurs d'échecs.",
