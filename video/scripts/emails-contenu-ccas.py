@@ -54,8 +54,8 @@ mail(id="07-programme-de-la-semaine", cat="Cours en direct", quand="Chaque lundi
             billet("[THEME_LUNDI]", [("Lundi", "18 h 30 · Paris"), ("Avec", "[ANIMATEUR_LUNDI]")], "[JOUR_LUNDI]", "[MOIS_COURT]"),
             billet("[THEME_MERCREDI]", [("Mercredi", "18 h 30 · Paris"), ("Avec", "[ANIMATEUR_MERCREDI]")], "[JOUR_MERCREDI]", "[MOIS_COURT]"),
             bouton("Rejoindre le cours", L("DIRECT")),
-            para('<span style="color:#6b6b66;font-size:14px">Le même lien sert pour les deux cours : garde cet e-mail et connecte-toi quelques minutes avant 18 h 30 pour vérifier ton son. Tu ne peux pas être là ? Le cours sera disponible en vidéo jeudi.</span>')])
-mail(id="08-cours-de-la-semaine", cat="Cours en direct", quand="Chaque semaine, le jeudi (cours du lundi et du mercredi)", alt="Les cours de la semaine",
+            para('<span style="color:#6b6b66;font-size:14px">Le même lien sert pour les deux cours : garde cet e-mail et connecte-toi quelques minutes avant 18 h 30 pour vérifier ton son. Tu ne peux pas être là ? Le cours sera disponible en vidéo vendredi.</span>')])
+mail(id="08-cours-de-la-semaine", cat="Cours en direct", quand="Chaque semaine, le vendredi (cours du lundi et du mercredi)", alt="Les cours de la semaine",
      objet="Les cours de la semaine sont en vidéo 🎥", pre="Lundi : [THEME_LUNDI]. Mercredi : [THEME_MERCREDI].", sur="Cette semaine · [DATE_ENVOI]", titre="Les cours | de la semaine.",
      corps=[para("Bonjour [PSEUDO], voici les deux cours en direct de cette semaine, à revoir quand tu veux."),
             video("[URL_MINIATURE_LUNDI]", "[THEME_LUNDI]", "Lundi · avec [ANIMATEUR_LUNDI] · [DUREE_LUNDI]", L("COURS_LUNDI"), L("YOUTUBE_LUNDI")),
@@ -228,7 +228,7 @@ EXEMPLES.update({"THEME_COURS": "Les principes des débuts", "ANIMATEUR": "Éric
     "CHANGEMENT": "les cours en direct du mercredi passeront à 19 h", "MOIS": "novembre", "PSEUDO": "LéaDame", "EMAIL_CONTACT": "europe@echecs.com",
     "THEME_FORT": "les mats élémentaires", "THEME_FAIBLE": "le clouage", "AUTEUR_REPONSE": "Florian", "TITRE_SUJET": "Comment mater avec Roi et Tour ?",
     "EXTRAIT_REPONSE": "Repousse le Roi adverse vers le bord avec ta Tour, puis rapproche ton Roi…", "DERNIERE_LECON": "Le mat du couloir", "LECON_SUIVANTE": "La fourchette",
-    "VAINQUEUR": "Hugo M.", "NB_JOUEURS": "38", "SEMAINE": "du 9 au 15 nov.", "DATE_ENVOI": "19 novembre", "NB_COURS_MOIS": "8", "NB_NOUVEAUX_EXERCICES_MOIS": "45", "NB_TOURNOIS_MOIS": "4", "NB_JOURS_ACTIFS": "5", "NB_COURS_SUIVIS": "2", "NB_PARTIES": "14", "PROGRESSION_PARCOURS": "62", "NB_LECONS": "8", "NB_EXERCICES": "96", "NB_COURS_SEMAINE": "2", "NB_NOUVEAUX_EXERCICES": "12", "NB_TOURNOIS_SEMAINE": "1", "SERIE": "5", "JOUR_LUNDI": "16", "JOUR_MERCREDI": "18"})
+    "VAINQUEUR": "Hugo M.", "NB_JOUEURS": "38", "SEMAINE": "du 9 au 15 nov.", "DATE_ENVOI": "20 novembre", "NB_COURS_MOIS": "8", "NB_NOUVEAUX_EXERCICES_MOIS": "45", "NB_TOURNOIS_MOIS": "4", "NB_JOURS_ACTIFS": "5", "NB_COURS_SUIVIS": "2", "NB_PARTIES": "14", "PROGRESSION_PARCOURS": "62", "NB_LECONS": "8", "NB_EXERCICES": "96", "NB_COURS_SEMAINE": "2", "NB_NOUVEAUX_EXERCICES": "12", "NB_TOURNOIS_SEMAINE": "1", "SERIE": "5", "JOUR_LUNDI": "16", "JOUR_MERCREDI": "18"})
 
 # Titres : le bandeau donne l'accroche, le titre l'information concrète (jamais la même phrase deux fois)
 TITRES.update({

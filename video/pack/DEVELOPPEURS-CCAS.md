@@ -33,7 +33,7 @@ Priorités : **(1) obligatoire avant l'ouverture**, (2) à l'ouverture, (3) dans
 | Demande de nouveau mot de passe | 03 | 1 |
 | Après l'inscription : J+1, J+3, J+6 | 04 cours en direct, 05 exercices, 06 communauté | 2 |
 | Chaque lundi vers 10 h | 07 programme de la semaine (les deux cours, lien de la visio) | 1 |
-| Chaque jeudi (vidéos des cours en ligne) | 08 les cours de la semaine | 2 |
+| Chaque vendredi (vidéos des cours en ligne) | 08 les cours de la semaine | 2 |
 | Cours déplacé à une autre date / annulé sans report | 09 / 30 | 1 |
 | Dernier jour de cours avant les vacances / vendredi avant la reprise | 26 pause des vacances / 27 reprise des cours | 1 |
 | Tournoi (5 jours avant et jour J), inscription, résultats le lendemain | 10 (remplace le modèle du site `ccas_tournament_soon`), 11, 12 | 2 |
@@ -101,5 +101,5 @@ Chaque semaine, passer les deux miniatures YouTube (1280 × 720) dans le script,
 
 - [ ] SPF, DKIM, DMARC et désinscription en un clic en place
 - [ ] Les e-mails de priorité 1 intégrés, variables reliées, testés sur Gmail, iPhone (clair et sombre) et Outlook
-- [ ] Envoi du lundi (07) avec le lien de la visio, et du jeudi (08) avec les miniatures préparées
+- [ ] Envoi du lundi (07) avec le lien de la visio, et du vendredi (08) avec les miniatures préparées
 - [ ] Adresse postale de l'éditeur renseignée dans le pied de page

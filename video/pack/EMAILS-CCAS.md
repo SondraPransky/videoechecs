@@ -20,7 +20,7 @@ Création du compte ──► 01 Confirme ton adresse ──► 02 Bienvenue (to
 Démarrage : J+1 04 Cours en direct ──► J+3 05 Exercices ──► J+6 06 Communauté
 Partenariat : J+14 19 Les échecs en famille ──► J+30 20 Questionnaire de satisfaction ──► 1 an 21 Bilan de l'année
         │
-        ├── cours en direct : 07 Programme de la semaine (lundi, les deux cours) · 08 Les cours de la semaine (jeudi, vidéos YouTube) · 09 Cours déplacé · 30 Cours annulé sans report · 26 Pause des vacances · 27 Reprise des cours
+        ├── cours en direct : 07 Programme de la semaine (lundi, les deux cours) · 08 Les cours de la semaine (vendredi, vidéos YouTube) · 09 Cours déplacé · 30 Cours annulé sans report · 26 Pause des vacances · 27 Reprise des cours
         ├── tournois        : 10 Annonce (J-5 et jour J) · 11 Inscription confirmée · 12 Résultats
         ├── lettre          : 13 Lettre de la semaine (2 ou 3 nouvelles mélangées : cours en vidéo, tournoi, résultats ; remplace alors le 08)
         ├── chaque mois     : 14 / 24 Bilan du mois (actif / peu actif, le 1er du mois)
@@ -47,7 +47,7 @@ l'animateur, la durée, et deux liens : « Revoir le cours » (la leçon sur la 
 
 - **E-mails « Compte »** (01, 03, 09, 11, 22, 23) : envoyés à tous, même désinscrits des e-mails d'information.
 - **E-mails d'information** (tout le reste) : seulement aux personnes qui ont accepté de les recevoir, avec `[LIEN_PREFERENCES]` et `[LIEN_DESINSCRIPTION]`.
-- **Pression** : au maximum 3 e-mails d'information par semaine. Une semaine type : programme lundi (07), cours en vidéo jeudi (08).
+- **Pression** : au maximum 3 e-mails d'information par semaine. Une semaine type : programme lundi (07), cours en vidéo vendredi (08).
   Les semaines chargées, la lettre 13 remplace le 08 et regroupe le tournoi et les résultats.
 - **Pas de relance d'inactivité** pendant les 5 premiers jours.
 
@@ -99,7 +99,7 @@ l'animateur, la durée, et deux liens : « Revoir le cours » (la leçon sur la 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
 | `07-programme-de-la-semaine.html` | Chaque lundi vers 10 h, à tous (les deux cours de la semaine) | Cette semaine : 2 cours en direct à 18 h 30 | Lundi : [THEME_LUNDI]. Mercredi : [THEME_MERCREDI]. | Information (désinscription possible) |
-| `08-cours-de-la-semaine.html` | Chaque semaine, le jeudi (cours du lundi et du mercredi) | Les cours de la semaine sont en vidéo 🎥 | Lundi : [THEME_LUNDI]. Mercredi : [THEME_MERCREDI]. | Information (désinscription possible) |
+| `08-cours-de-la-semaine.html` | Chaque semaine, le vendredi (cours du lundi et du mercredi) | Les cours de la semaine sont en vidéo 🎥 | Lundi : [THEME_LUNDI]. Mercredi : [THEME_MERCREDI]. | Information (désinscription possible) |
 | `09-cours-deplace.html` | Si un cours est déplacé à une autre date (à tous les joueurs qui ont activé les rappels ; annulé sans report : e-mail 30) | Cours du [DATE] déplacé au [NOUVELLE_DATE] | [THEME_COURS], avec [ANIMATEUR] : la nouvelle date. | Compte (toujours envoyé) |
 | `26-pause-vacances.html` | Le dernier jour de cours avant une pause (vacances scolaires, été, fin d'année) | Pas de cours en direct jusqu’au [DATE_REPRISE] ☀️ | La plateforme reste ouverte : cours en vidéo, leçons, exercices. | Information (désinscription possible) |
 | `27-reprise-cours.html` | Le vendredi avant la reprise des cours en direct | Les cours en direct reprennent lundi à 18 h 30 ! | Au programme : [THEME_LUNDI] avec [ANIMATEUR_LUNDI]. | Information (désinscription possible) |
