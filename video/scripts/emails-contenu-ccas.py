@@ -62,12 +62,19 @@ mail(id="08-cours-de-la-semaine", cat="Cours en direct", quand="Chaque semaine, 
             video("[URL_MINIATURE_MERCREDI]", "[THEME_MERCREDI]", "Mercredi · avec [ANIMATEUR_MERCREDI] · [DUREE_MERCREDI]", L("COURS_MERCREDI"), L("YOUTUBE_MERCREDI")),
             encadre("<b>La semaine prochaine :</b> lundi, [THEME_PROCHAIN_LUNDI] ; mercredi, [THEME_PROCHAIN_MERCREDI]. Rendez-vous à 18 h 30 !"),
             bouton("Tous les cours en vidéo", L("COURS_VIDEOS"))])
-mail(id="09-cours-deplace", cat="Cours en direct", marketing=False, quand="Si un cours est déplacé ou annulé (à tous les joueurs qui ont activé les rappels)",
+mail(id="09-cours-deplace", cat="Cours en direct", marketing=False, quand="Si un cours est déplacé à une autre date (à tous les joueurs qui ont activé les rappels ; annulé sans report : e-mail 30)",
      objet="Cours du [DATE] déplacé au [NOUVELLE_DATE]", pre="[THEME_COURS], avec [ANIMATEUR] : la nouvelle date.", sur="Information", titre="Le cours | est déplacé.",
      corps=[para("[PSEUDO], le cours <b>[THEME_COURS]</b> avec <b>[ANIMATEUR]</b>, prévu le [DATE], est déplacé."),
             billet("[THEME_COURS]", [("Heure", "[HEURE] · Paris"), ("Avec", "[ANIMATEUR]"), ("Où", "en visioconférence, même lien")], "[NOUVEAU_JOUR]", "[NOUVEAU_MOIS_COURT]"),
             para("Désolés pour ce changement. Le cours sera, comme toujours, disponible en vidéo."), bouton("Voir les prochains cours", L("COURS_DIRECT"))])
 
+mail(id="30-cours-annule", cat="Cours en direct", marketing=False, quand="Si un cours est annulé sans être reporté (à tous les joueurs qui ont activé les rappels, dès que l'annulation est connue)",
+     exemples={"PROCHAIN_COURS": "lundi 23 novembre"},
+     objet="Pas de cours en direct le [DATE]", pre="Le cours « [THEME_COURS] » est annulé. Prochain cours : [PROCHAIN_COURS], 18 h 30.", sur="Information", titre="Le cours du [DATE] | est annulé.",
+     corps=[para("[PSEUDO], le cours <b>[THEME_COURS]</b> avec <b>[ANIMATEUR]</b>, prévu le [DATE] à 18 h 30, est annulé et ne sera pas reporté. Désolés pour ce contretemps."),
+            encadre("<b>Prochain cours en direct :</b> [PROCHAIN_COURS] à 18 h 30, avec le même lien de visioconférence."),
+            para("D'ici là, tu peux revoir les cours précédents en vidéo ou avancer dans le parcours Initiation."),
+            bouton("Revoir les cours en vidéo", L("COURS_VIDEOS"))])
 mail(id="26-pause-vacances", cat="Cours en direct", quand="Le dernier jour de cours avant une pause (vacances scolaires, été, fin d'année)", alt="Pause pendant les vacances",
      exemples={"DATE_DEBUT_PAUSE": "21 décembre", "DATE_FIN_PAUSE": "4 janvier", "DATE_REPRISE": "lundi 5 janvier"},
      objet="Pas de cours en direct jusqu'au [DATE_REPRISE] ☀️", pre="La plateforme reste ouverte : cours en vidéo, leçons, exercices.", sur="Vacances", titre="Reprise le | [DATE_REPRISE].",
@@ -208,7 +215,7 @@ mail(id="29-initiation-terminee", cat="Engagement", quand="Quand le joueur valid
 # Titres en deux temps : déjà dans chaque mail (« | »)
 TITRES = {}
 MASCOTTES = {}
-ENTETES = {'01': 'confirme', '02': 'plateforme', '03': 'mot-de-passe', '04': 'direct', '05': 'exercices', '06': 'communaute', '07': 'direct', '08': 'semaine', '09': 'deplace', '10': 'tournoi', '11': 'inscription', '12': 'resultats', '13': 'nouvelles', '14': 'bilan', '15': 'serie', '16': 'forum', '17': 'reprendre', '18': 'manque', '19': 'famille', '20': 'avis', '21': 'un-an', '22': 'information', '23': 'aurevoir', '24': 'bilan-debut', '25': 'bilan-pause', '26': 'vacances', '27': 'reprise', '28': 'confirme', '29': 'module'}
+ENTETES = {'01': 'confirme', '02': 'plateforme', '03': 'mot-de-passe', '04': 'direct', '05': 'exercices', '06': 'communaute', '07': 'direct', '08': 'semaine', '09': 'deplace', '10': 'tournoi', '11': 'inscription', '12': 'resultats', '13': 'nouvelles', '14': 'bilan', '15': 'serie', '16': 'forum', '17': 'reprendre', '18': 'manque', '19': 'famille', '20': 'avis', '21': 'un-an', '22': 'information', '23': 'aurevoir', '24': 'bilan-debut', '25': 'bilan-pause', '26': 'vacances', '27': 'reprise', '28': 'confirme', '29': 'module', '30': 'information'}
 EXEMPLES.update({"THEME_COURS": "Les principes des débuts", "ANIMATEUR": "Éric", "NIVEAU": "tous niveaux",
     "DESCRIPTION_COURS": "Développer ses pièces, contrôler le centre, roquer : les trois règles d'or des débuts, avec des parties d'exemple commentées en direct.",
     "THEME_LUNDI": "Les principes des débuts", "ANIMATEUR_LUNDI": "Éric", "DUREE_LUNDI": "1 h",

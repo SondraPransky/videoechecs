@@ -6,8 +6,8 @@ Plateforme : https://ccas.echecs.com/academy/ — accès offert aux bénéficiai
 ```
 kit-developpeurs-ccas/
   DEVELOPPEURS-CCAS.md   ce document
-  EMAILS-CCAS.md         catalogue des 29 e-mails : quand les envoyer, objet, pré-en-tête, règles, décisions
-  emails-ccas/           29 e-mails en HTML, prêts à intégrer (une variable = [NOM_EN_MAJUSCULES])
+  EMAILS-CCAS.md         catalogue des 30 e-mails : quand les envoyer, objet, pré-en-tête, règles, décisions
+  emails-ccas/           30 e-mails en HTML, prêts à intégrer (une variable = [NOM_EN_MAJUSCULES])
   emails-ccas/img/       images des e-mails, à héberger (≈ 1 Mo)
   emails-ccas/apercus/   aperçus remplis avec des exemples (téléphone, ordinateur, mode sombre) : le rendu attendu
   miniature-mail.py      prépare la miniature YouTube d'un cours pour les e-mails 08 et 13 (bouton lecture incrusté, 1072 × 603)
@@ -34,7 +34,7 @@ Priorités : **(1) obligatoire avant l'ouverture**, (2) à l'ouverture, (3) dans
 | Après l'inscription : J+1, J+3, J+6 | 04 cours en direct, 05 exercices, 06 communauté | 2 |
 | Chaque lundi vers 10 h | 07 programme de la semaine (les deux cours, lien de la visio) | 1 |
 | Chaque jeudi (vidéos des cours en ligne) | 08 les cours de la semaine | 2 |
-| Cours déplacé ou annulé | 09 | 1 |
+| Cours déplacé à une autre date / annulé sans report | 09 / 30 | 1 |
 | Dernier jour de cours avant les vacances / vendredi avant la reprise | 26 pause des vacances / 27 reprise des cours | 1 |
 | Tournoi (5 jours avant et jour J), inscription, résultats le lendemain | 10 (remplace le modèle du site `ccas_tournament_soon`), 11, 12 | 2 |
 | Semaine chargée : lettre à plusieurs nouvelles (remplace le 08) | 13 | 3 |
@@ -53,7 +53,7 @@ pas de relance d'inactivité les 5 premiers jours ; heure de Paris, envois entre
 **Ordre de priorité (proposition, à valider)** : quand plusieurs e-mails d'information tombent la même semaine et dépassent la limite de 3, garder dans cet ordre
 et reporter le reste à la semaine suivante (ou l'abandonner s'il est daté) :
 1. service et compte (transactionnels : jamais comptés ni bloqués) ;
-2. rendez-vous datés (07 programme de la semaine, 09 cours déplacé, 10 tournoi, 26 et 27 vacances et reprise) ;
+2. rendez-vous datés (07 programme de la semaine, 09 cours déplacé, 30 cours annulé, 10 tournoi, 26 et 27 vacances et reprise) ;
 3. premiers pas (04 à 06) ;
 4. bilans et étapes (14, 24, 21, 29) ;
 5. lettre et cours en vidéo (13, 08) ;
@@ -70,7 +70,7 @@ quel e-mail fait revenir les joueurs aux cours et aux leçons.
 | Source | Variables |
 |---|---|
 | Compte | `[PSEUDO]` (pas de prénom à l'inscription), `[EMAIL_CONTACT]` = europe@echecs.com, `[ADRESSE_POSTALE]` (fixe, à fournir) |
-| Cours en direct | `[THEME_LUNDI]`, `[THEME_MERCREDI]`, `[ANIMATEUR_LUNDI]`, `[ANIMATEUR_MERCREDI]`, `[JOUR_LUNDI]`, `[JOUR_MERCREDI]`, `[MOIS_COURT]`, `[DUREE_LUNDI]`, `[DUREE_MERCREDI]`, `[URL_MINIATURE_LUNDI]`, `[URL_MINIATURE_MERCREDI]`, `[THEME_PROCHAIN_LUNDI]`, `[THEME_PROCHAIN_MERCREDI]`, `[THEME_COURS]`, `[ANIMATEUR]`, `[DATE]`, `[NOUVELLE_DATE]`, `[NOUVEAU_JOUR]`, `[NOUVEAU_MOIS_COURT]`, `[HEURE]` |
+| Cours en direct | `[THEME_LUNDI]`, `[THEME_MERCREDI]`, `[ANIMATEUR_LUNDI]`, `[ANIMATEUR_MERCREDI]`, `[JOUR_LUNDI]`, `[JOUR_MERCREDI]`, `[MOIS_COURT]`, `[DUREE_LUNDI]`, `[DUREE_MERCREDI]`, `[URL_MINIATURE_LUNDI]`, `[URL_MINIATURE_MERCREDI]`, `[THEME_PROCHAIN_LUNDI]`, `[THEME_PROCHAIN_MERCREDI]`, `[THEME_COURS]`, `[ANIMATEUR]`, `[DATE]`, `[NOUVELLE_DATE]`, `[NOUVEAU_JOUR]`, `[NOUVEAU_MOIS_COURT]`, `[PROCHAIN_COURS]` (e-mail 30, ex. « lundi 23 novembre »), `[HEURE]` |
 | Tournoi | `[NOM_TOURNOI]`, `[NOM_TOURNOI_PRECEDENT]`, `[DATE]`, `[JOUR]`, `[MOIS_COURT]`, `[HEURE]`, `[CADENCE]`, `[NB_RONDES]`, `[PLACE]`, `[POINTS]`, `[NB_JOUEURS]`, `[VAINQUEUR]`, `[DEUXIEME]`, `[TROISIEME]` |
 | Statistiques (à venir) | `[SEMAINE]`, `[NB_JOURS_ACTIFS]`, `[NB_PARTIES]`, `[SERIE]`, `[PROGRESSION_PARCOURS]` (0 à 100), `[NB_COURS_SEMAINE]`, `[NB_NOUVEAUX_EXERCICES]`, `[NB_TOURNOIS_SEMAINE]`, `[NB_LECONS]`, `[NB_EXERCICES]`, `[TAUX_REUSSITE]`, `[NB_COURS_SUIVIS]`, `[THEME_FORT]`, `[THEME_FAIBLE]`, `[SERIE]`, `[DERNIERE_LECON]`, `[LECON_SUIVANTE]`, `[DUREE_LECON]`, `[NB_LECONS_ANNEE]`, `[NB_EXERCICES_ANNEE]`, `[NB_COURS_ANNEE]`, `[NB_TOURNOIS_ANNEE]`, `[MOIS]` |
 | Forum | `[AUTEUR_REPONSE]`, `[TITRE_SUJET]`, `[EXTRAIT_REPONSE]` |
