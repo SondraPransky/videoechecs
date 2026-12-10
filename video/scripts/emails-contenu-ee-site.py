@@ -109,7 +109,7 @@ mail(id="76-multicompte-detache", cat=S_COMPTE, marketing=False, quand="Quand le
             JEU_PLUS, INTEGRAL,
             bouton("Voir les formules", L("ABONNEMENTS"))])
 mail(id="77-newsletter-inscription", cat=P_NEWS, marketing=False, quand="À l'inscription à la newsletter (newsletter_confirm)" + INFO_SITE,
-     objet="Inscription à la newsletter confirmée", pre="Les actualités des échecs à ne pas rater, chaque semaine.", sur="La newsletter", titre="Bienvenue | dans la newsletter !",
+     objet="Inscription à la newsletter confirmée", pre="Les actualités des échecs à ne pas rater, chaque semaine.", sur="La newsletter", titre="Toute l'actualité | des échecs, chaque semaine.",
      corps=[para("Merci de votre inscription ! Vous recevrez la newsletter Europe Échecs <b>chaque semaine</b> : tournois, interviews, analyses et nouveautés du site."),
             bouton("Lire l'actualité", "https://www.europe-echecs.com")],
      sign="Bonne lecture,<br><b>La rédaction d'Europe Échecs</b>")
@@ -153,7 +153,7 @@ mail(id="83-differe-tournoi-commence", cat=S_DIFFERE, marketing=False, quand="Au
             bouton("Voir le tournoi", "[LIEN_TOURNOI]")])
 mail(id="84-differe-tournoi-termine", cat=S_DIFFERE, marketing=False, quand="À la fin d'un tournoi en différé (jeudifftournfin)" + INFO_SITE,
      objet="Le tournoi en différé n° [ID_TOURNOI] est terminé", pre="Appariements, scores et parties : tout est sur la fiche du tournoi.", sur="Jeu en différé", titre="Tournoi | terminé.",
-     corps=[para("Bonjour [PSEUDO], le tournoi n° <b>[ID_TOURNOI]</b> vient de se terminer. Appariements, scores et parties sont sur sa fiche."),
+     corps=[para("Bonjour [PSEUDO], le tournoi n° <b>[ID_TOURNOI]</b> vient de se terminer. Retrouvez les appariements, les scores et toutes vos parties sur la fiche du tournoi."),
             fiche_tournoi(),
             bouton("Voir les résultats", "[LIEN_TOURNOI]")])
 mail(id="85-differe-tournoi-annule", cat=S_DIFFERE, marketing=False, quand="Quand un tournoi en différé est annulé faute de participants (jeudifftournannul)" + INFO_SITE,
@@ -215,7 +215,7 @@ mail(id="96-tournoi-termine", cat=S_TOURNOIS, marketing=False, quand="À la fin 
      corps=[para("Bonjour [PSEUDO], le tournoi <b>[NOM_TOURNOI]</b>, organisé par [ORGANISATEUR], est terminé. Merci d'y avoir participé !"),
             bouton("Voir les résultats", "[LIEN_TOURNOI]")])
 mail(id="97-tournoi-instructions", cat=S_TOURNOIS, marketing=False, quand="Quelques heures avant un événement-tournoi d'Europe Échecs (tourn_instructions)" + INFO_SITE,
-     objet="[NOM_EVENEMENT] : les instructions", pre="Le [DATE_EVENEMENT], heure de Paris. Tout ce qu'il faut savoir pour bien jouer.", sur="Tournoi · instructions", titre="Tout pour | bien jouer.",
+     objet="[NOM_EVENEMENT] : les instructions", pre="Le [DATE_EVENEMENT], heure de Paris : toutes les informations avant le tournoi.", sur="Tournoi · instructions", titre="Toutes les informations | avant le tournoi.",
      corps=[billet("[NOM_EVENEMENT]", [("Heure", "[HEURE_EVENEMENT], heure de Paris"), ("Où", "la zone de jeu Europe Échecs")], jour="[JJ]", mois="[MOIS_COURT]"),
             para("Connectez-vous un peu avant pour vous familiariser avec la zone de jeu."),
             etapes([("Suivre le tournoi", "L'heure, la cadence et les rondes s'affichent sur la zone de jeu. À gauche, un compte à rebours annonce chaque ronde ; « l'œil » du tournoi donne les résultats, le classement et les parties en cours."),
@@ -230,7 +230,7 @@ mail(id="97-tournoi-instructions", cat=S_TOURNOIS, marketing=False, quand="Quelq
 # ---------- Événements, cours et masterclasses ----------
 mail(id="98-evenement-en-attente", cat=S_EVENEMENTS, marketing=False, quand="Inscription à un événement en attente de validation (event_waiting)" + INFO_SITE,
      objet="[NOM_EVENEMENT] : inscription reçue", pre="Vous recevrez un e-mail dès sa validation par les organisateurs.", sur="Votre inscription", titre="Inscription | reçue.",
-     corps=[para("Bonjour [PSEUDO], merci pour votre inscription à <b>[NOM_EVENEMENT]</b>. Vous recevrez un e-mail dès qu'elle sera validée par les organisateurs ; s'il nous manque une information, nous vous contacterons."),
+     corps=[para("Bonjour [PSEUDO], merci pour votre inscription à <b>[NOM_EVENEMENT]</b>. Vous recevrez un e-mail dès qu'elle sera validée par les organisateurs."),
             para("En attendant, découvrez la zone de jeu, si vous ne la connaissez pas encore :"),
             bouton("Découvrir la zone de jeu", L("ZONE_DE_JEU"))])
 mail(id="99-evenement-valide", cat=S_EVENEMENTS, marketing=False, quand="Inscription à un événement validée (event_confirm)" + INFO_SITE,
@@ -250,9 +250,10 @@ mail(id="101-cours-inscription", cat=S_EVENEMENTS, marketing=False, quand="Inscr
             para(petit('Une question ? <a href="[LIEN_AIDE]" style="color:#6b6b66">Contactez-nous</a>.'))],
      sign="Merci de votre confiance, et à bientôt !<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="102-masterclass-inscription", cat=S_EVENEMENTS, marketing=False, quand="Inscription à une masterclass (masterclass_confirm)" + INFO_SITE,
-     objet="Masterclass « [TITRE_MASTERCLASS] » : inscription confirmée", pre="Retrouvez la page de la masterclass pour la date et le lien.", sur="Masterclass", titre="Inscription | confirmée.",
+     objet="Masterclass « [TITRE_MASTERCLASS] » : inscription confirmée", pre="Votre place est réservée : le lien pour participer est sur la page de la masterclass.", sur="Masterclass", titre="Inscription | confirmée.",
      corps=[para("Bonjour [PSEUDO], votre inscription à la masterclass <b>« [TITRE_MASTERCLASS] »</b> est confirmée."),
-            bouton("Voir la masterclass", "[LIEN_MASTERCLASS]")])
+            para("Le jour venu, c'est sur la page de la masterclass que vous trouverez le lien pour participer, avec la date et l'heure. Gardez cet e-mail pour la retrouver facilement."),
+            bouton("Lien vers la masterclass", "[LIEN_MASTERCLASS]")])
 mail(id="103-masterclass-invitation", cat=S_EVENEMENTS, marketing=False, quand="Invitation gratuite à une masterclass, avec un code (masterclass_invit)" + INFO_SITE,
      objet="Masterclass « [TITRE_MASTERCLASS] » : votre place est offerte", pre="Votre place est offerte : 3 étapes pour l'activer avec votre code.", sur="Masterclass", titre="Votre place | est offerte.",
      corps=[para("Bonjour [PSEUDO], une place vous est offerte pour la masterclass <b>« [TITRE_MASTERCLASS] »</b>. Pour l'activer :"),

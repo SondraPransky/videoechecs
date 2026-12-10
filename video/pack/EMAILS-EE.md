@@ -232,7 +232,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 
 | Fichier | Quand l'envoyer | Objet | Pré-en-tête | Type |
 |---|---|---|---|---|
-| `24-offre-bienvenue-rappel.html` | 24 h après l'e-mail 06, si aucun achat avec le code (fin de l'offre dans 24 h) · proposition, à valider | Plus que 24 heures pour votre −25 % | Votre code de bienvenue s’arrête demain, sur tous nos Packs Web 1 et 2 ans. | Information (désinscription possible) |
+| `24-offre-bienvenue-rappel.html` | 24 h après l'e-mail 06, si aucun achat avec le code (fin de l'offre dans 24 h) · proposition, à valider | Plus que 24 heures pour votre −25 % | Votre offre spéciale de bienvenue s’arrête demain : −25 % sur les Packs Web 1 et 2 ans. | Information (désinscription possible) |
 | `25-gratuit-inactif-7j.html` | Comptes gratuits, 7 jours sans connexion, une seule fois par période d'inactivité · proposition, à valider | [PSEUDO], une partie ? | Choisissez votre cadence et la force de votre adversaire : la partie commence en un clic. | Information (désinscription possible) |
 | `26-gratuit-inactif-21j.html` | Comptes gratuits, 21 jours sans connexion, une seule fois · proposition, à valider | Trois semaines de nouveautés | [NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu. | Information (désinscription possible) |
 | `27-gratuit-inactif-45j.html` | Comptes gratuits, 45 jours sans connexion, dernière relance (ensuite, plus d'e-mails d'information) · proposition, à valider | On continue à vous écrire, [PSEUDO] ? | Dites-nous si nos e-mails vous intéressent encore. Sinon, nous arrêtons de vous écrire. | Information (désinscription possible) |
@@ -356,7 +356,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 | `94-tournoi-ronde-retardee.html` | Quand une ronde démarre ou finit en retard (tourn_round_shifted, tourn_roundend_updat) · modèle actuel du site | Ronde [RONDE] : nouvel horaire de fin | La ronde se termine le [NOUVELLE_FIN] au lieu du [FIN_PREVUE]. | Compte (toujours envoyé) |
 | `95-tournoi-appariement-manuel.html` | À l'organisateur, quand l'appariement automatique est impossible (tourn_round_manualpairingrequired) · modèle actuel du site | Ronde [RONDE] : appariement manuel nécessaire | Appariement automatique impossible : votre intervention est nécessaire. | Compte (toujours envoyé) |
 | `96-tournoi-termine.html` | À la fin d'un tournoi en direct (tourn_end) · modèle actuel du site | Tournoi [NOM_TOURNOI] : les résultats | Classement, parties et résultats : tout est sur la fiche du tournoi. | Compte (toujours envoyé) |
-| `97-tournoi-instructions.html` | Quelques heures avant un événement-tournoi d'Europe Échecs (tourn_instructions) · modèle actuel du site | [NOM_EVENEMENT] : les instructions | Le [DATE_EVENEMENT], heure de Paris. Tout ce qu’il faut savoir pour bien jouer. | Compte (toujours envoyé) |
+| `97-tournoi-instructions.html` | Quelques heures avant un événement-tournoi d'Europe Échecs (tourn_instructions) · modèle actuel du site | [NOM_EVENEMENT] : les instructions | Le [DATE_EVENEMENT], heure de Paris : toutes les informations avant le tournoi. | Compte (toujours envoyé) |
 
 ### Événements et masterclasses
 
@@ -364,7 +364,7 @@ pas de 24 si le code a servi ; 28 remplace les relances 25 et 26 pour un compte 
 |---|---|---|---|---|
 | `100-evenement-refuse.html` | Inscription à un événement refusée (event_reject) · modèle actuel du site | [NOM_EVENEMENT] : votre inscription n’a pas pu être validée | Contactez-nous pour en savoir plus. | Compte (toujours envoyé) |
 | `101-cours-inscription.html` | Inscription à un cours ou un stage (course_confirmation) · modèle actuel du site | Inscription confirmée : [NOM_COURS] | Réservation confirmée : les détails pratiques suivent très vite. | Compte (toujours envoyé) |
-| `102-masterclass-inscription.html` | Inscription à une masterclass (masterclass_confirm) · modèle actuel du site | Masterclass « [TITRE_MASTERCLASS] » : inscription confirmée | Retrouvez la page de la masterclass pour la date et le lien. | Compte (toujours envoyé) |
+| `102-masterclass-inscription.html` | Inscription à une masterclass (masterclass_confirm) · modèle actuel du site | Masterclass « [TITRE_MASTERCLASS] » : inscription confirmée | Votre place est réservée : le lien pour participer est sur la page de la masterclass. | Compte (toujours envoyé) |
 | `103-masterclass-invitation.html` | Invitation gratuite à une masterclass, avec un code (masterclass_invit) · modèle actuel du site | Masterclass « [TITRE_MASTERCLASS] » : votre place est offerte | Votre place est offerte : 3 étapes pour l’activer avec votre code. | Compte (toujours envoyé) |
 | `98-evenement-en-attente.html` | Inscription à un événement en attente de validation (event_waiting) · modèle actuel du site | [NOM_EVENEMENT] : inscription reçue | Vous recevrez un e-mail dès sa validation par les organisateurs. | Compte (toujours envoyé) |
 | `99-evenement-valide.html` | Inscription à un événement validée (event_confirm) · modèle actuel du site | [NOM_EVENEMENT] : votre inscription est validée | Vous recevrez les instructions du tournoi quelques heures avant l’événement. | Compte (toujours envoyé) |

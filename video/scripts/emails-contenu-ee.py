@@ -108,13 +108,13 @@ mail(id="07-bienvenue-abonnement", cat="Abonnement", marketing=False, quand="À 
             para(petit("Mot de passe oublié ? Vous pouvez le réinitialiser depuis la page de connexion."))])
 mail(id="08-abonnement-mis-en-place", cat="Abonnement", marketing=False, quand="À la mise en place d'un abonnement à paiement récurrent (modèle recurpmt_created)",
      objet="Mise en place de votre abonnement [SERVICE]", pre="Abonnement récurrent en place, à gérer depuis « Mon compte ».", sur="Votre abonnement", titre="Votre abonnement | est en place.",
-     corps=[para("Votre abonnement récurrent <b>[SERVICE]</b> a été mis en place avec succès pour votre compte <b>[PSEUDO]</b>."),
+     corps=[para("Bonjour [PSEUDO], c'est fait : votre abonnement <b>[SERVICE]</b> est en place. Tous les services qu'il comprend vous attendent dans « Mes services »."),
             para("La prise en compte de votre première mensualité peut demander quelques heures."),
-            bouton("Gérer mon abonnement", L("MES_SERVICES")),
+            bouton("Découvrir mes services", L("MES_SERVICES")),
             para(petit("Vous pouvez gérer votre abonnement à tout moment dans la rubrique « Mon compte »."))],
      sign="Merci de votre confiance,<br><b>L'équipe d'Europe Échecs</b>")
 mail(id="09-paiement-recu", cat="Abonnement", marketing=False, quand="À la réception d'un paiement de commande (modèle cmdpmtreceived)",
-     objet="Paiement reçu : commande n° [NUMERO_COMMANDE]", pre="Paiement reçu, commande traitée : le détail de votre commande.", sur="Commande n° [NUMERO_COMMANDE]", titre="Paiement reçu, | merci.",
+     objet="Paiement reçu : commande n° [NUMERO_COMMANDE]", pre="Paiement reçu, commande traitée : le détail de votre commande.", sur="Commande n° [NUMERO_COMMANDE]", titre="Paiement reçu, | merci [PSEUDO].",
      corps=[para("Nous avons bien reçu votre paiement de <b>[MONTANT]</b> pour la commande n° [NUMERO_COMMANDE], et nous vous en remercions. Votre commande a été traitée : si vous avez souscrit des services, ils sont activés."),
             recu([("[PRODUIT] · Qté [QUANTITE]", "[PRIX_LIGNE]"), ("Participation aux frais de port et d'emballage", "[FRAIS_PORT]")], "Total TTC", "[TOTAL]"),
             ],
@@ -199,7 +199,7 @@ mail(id="17-carte-cadeau", cat="Cadeaux", marketing=False, quand="Après l'achat
             infos([("[PRODUIT_CADEAU]", "[CODE_CADEAU]")]),
             bouton("Télécharger la carte cadeau", L("CARTE_CADEAU_PDF")),
             para("La carte cadeau au format PDF est prête à imprimer ou à envoyer. Pour la télécharger, connectez-vous avec le compte qui a servi à passer la commande."),
-            para('Pour activer le code, rendez-vous sur <a href="https://www.europe-echecs.com/activer-mon-code-cadeau.html" style="color:#1f6fc0;font-weight:700">europe-echecs.com/activer-mon-code-cadeau</a>.'),
+            para('Pour offrir votre cadeau, transmettez la carte PDF ou le code à la personne de votre choix : c\'est elle qui l\'activera sur <a href="https://www.europe-echecs.com/activer-mon-code-cadeau.html" style="color:#1f6fc0;font-weight:700">europe-echecs.com/activer-mon-code-cadeau</a>.'),
             para(petit(f'Le contenu de chaque Pack est détaillé sur notre <a href="{TARIFS}" style="color:#6b6b66">page des tarifs</a>.'))])
 
 # ---------- 7. Propositions : e-mails qui manquent (à valider) ----------
@@ -227,7 +227,7 @@ mail(id="19-carte-bientot-expiree", cat=P_PAIEMENT, marketing=False, quand="30 j
             infos([("Carte", "•••• [CARTE_4_CHIFFRES]"), ("Expire", "fin [MOIS_EXPIRATION]"), ("Prochain paiement", "[DATE_PROCHAIN_PAIEMENT]")]),
             bouton("Mettre à jour ma carte", L("MOYEN_PAIEMENT"))])
 mail(id="20-recu-renouvellement", cat=P_PAIEMENT, marketing=False, quand="À chaque prélèvement d'une formule au mois (seule formule renouvelée automatiquement ; 1 an et 2 ans se renouvellent à la main)" + INFO_PROPOSITION,
-     objet="Reçu : [SERVICE], [MOIS]", pre="Paiement de [MONTANT] reçu. Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT].", sur="Votre reçu", titre="Paiement reçu, | merci.",
+     objet="Reçu : [SERVICE], [MOIS]", pre="Paiement de [MONTANT] reçu. Prochain prélèvement le [DATE_PROCHAIN_PAIEMENT].", sur="Votre reçu", titre="Paiement reçu, | merci [PSEUDO].",
      corps=[para("Bonjour [PSEUDO], votre abonnement <b>[SERVICE]</b> est renouvelé. Voici votre reçu."),
             recu([("[SERVICE] · [MOIS]", "[MONTANT]"), ("Moyen de paiement", "[MOYEN_PAIEMENT]"), ("Prochain prélèvement", "[DATE_PROCHAIN_PAIEMENT]")], "Total TTC", "[MONTANT]"),
             bouton("Gérer mon abonnement", L("MES_SERVICES")),
@@ -262,15 +262,15 @@ mail(id="22-jeu-plus-vers-integral", cat=P_FIDELITE, quand="Nouveau (pas en plac
             bouton("Passer au Pack Intégral", L("ABONNEMENTS"))])
 mail(id="23-mensuel-vers-annuel", cat=P_FIDELITE, quand="Au 3ᵉ prélèvement d'un abonnement au mois, une seule fois" + INFO_PROPOSITION,
      objet="Passez à l'année : [ECONOMIE] d'économie sur votre [SERVICE]", pre="Un seul paiement par an au lieu de douze, et le même accès à tout votre abonnement.", sur="Votre abonnement", titre="Passez | à l'année.",
-     corps=[para("Bonjour [PSEUDO], cela fait trois mois que vous réglez votre abonnement <b>[SERVICE]</b> au mois. En passant à l'année, vous gardez exactement les mêmes services :"),
+     corps=[para("Bonjour [PSEUDO], cela fait trois mois que vous réglez votre abonnement <b>[SERVICE]</b> au mois. En passant à l'année, vous gardez exactement les mêmes services, et vous réalisez une belle économie :"),
             infos([("Aujourd'hui, au mois", "[PRIX_MENSUEL]"), ("À l'année", "[PRIX_ANNUEL]")]),
             liste(["<b>[ECONOMIE] d'économie</b> sur un an", "<b>Un seul paiement</b>, sans renouvellement automatique : vous décidez à l'échéance", "Ou <b>2 ans</b> pour [PRIX_2ANS]"]),
             bouton("Passer à l'année", L("ABONNEMENTS"))])
 
 # Offre de bienvenue
 mail(id="24-offre-bienvenue-rappel", cat=P_GRATUITS, quand="24 h après l'e-mail 06, si aucun achat avec le code (fin de l'offre dans 24 h)" + INFO_PROPOSITION,
-     objet="Plus que 24 heures pour votre −25 %", pre="Votre code de bienvenue s'arrête demain, sur tous nos Packs Web 1 et 2 ans.", sur="Offre de bienvenue", titre="Plus que | 24 heures.",
-     corps=[para("Bonjour [PSEUDO], votre offre de bienvenue s'arrête demain. Il vous reste 24 heures pour profiter de <b>−25 %</b> sur tous nos Packs Web 1 et 2 ans."),
+     objet="Plus que 24 heures pour votre −25 %", pre="Votre offre spéciale de bienvenue s'arrête demain : −25 % sur les Packs Web 1 et 2 ans.", sur="Offre de bienvenue", titre="Plus que | 24 heures.",
+     corps=[para("Bonjour [PSEUDO], votre offre spéciale de bienvenue s'arrête demain. Il vous reste 24 heures pour profiter de <b>−25 %</b> sur tous nos Packs Web 1 et 2 ans."),
             infos([("Votre code", "[CODE_PROMO]")]),
             bouton("Profiter de −25 %", TARIFS),
             para(petit("Code à saisir dans votre panier. Offre valable jusqu'à 48 heures après la réception du premier e-mail."))])
@@ -278,12 +278,12 @@ mail(id="24-offre-bienvenue-rappel", cat=P_GRATUITS, quand="24 h après l'e-mail
 # Comptes gratuits inactifs
 mail(id="25-gratuit-inactif-7j", cat=P_GRATUITS, quand="Comptes gratuits, 7 jours sans connexion, une seule fois par période d'inactivité" + INFO_PROPOSITION,
      objet="[PSEUDO], une partie ?", pre="Choisissez votre cadence et la force de votre adversaire : la partie commence en un clic.", sur="Zone de jeu", titre="Une partie, | [PSEUDO] ?",
-     corps=[para("Une semaine sans partie : la zone de jeu vous attend. Choisissez votre cadence et la force de votre adversaire. Gagner contre plus fort que vous rapporte plus de points."),
+     corps=[para("Une semaine sans jouer : et si vous faisiez une partie ? Choisissez votre cadence et la force de votre adversaire. Gagner contre plus fort que vous rapporte plus de points."),
             liste(["<b>Jouez</b> une partie à la cadence de votre choix", "<b>Observez</b> les parties de joueurs plus forts", "<b>Analysez</b> vos parties pour progresser"]),
             bouton("Jouer une partie", L("ZONE_DE_JEU"))])
 mail(id="26-gratuit-inactif-21j", cat=P_GRATUITS, quand="Comptes gratuits, 21 jours sans connexion, une seule fois" + INFO_PROPOSITION,
      objet="Trois semaines de nouveautés", pre="[NOUVEAUTE_1], et ce qui vous attend sur la zone de jeu.", sur="Quoi de neuf", titre="Trois semaines | de nouveautés.",
-     corps=[para("Bonjour [PSEUDO], votre compte gratuit vous attend toujours. Depuis votre dernière visite :"),
+     corps=[para("Bonjour [PSEUDO], votre compte gratuit vous attend toujours, et nous avons des nouveautés à vous montrer depuis votre dernière visite :"),
             nouveautes("Sur Europe Échecs", [("[NOUVEAUTE_1]", ""), ("[NOUVEAUTE_2]", ""), ("[NOUVEAUTE_3]", "")]),
             para("Et pour aller plus loin, le <b>Pack Jeu+</b> ouvre la zone d'entraînement tactique en illimité : des milliers d'exercices et un mode challenge pour battre votre record."),
             bouton("Revenir sur Europe Échecs", L("ZONE_DE_JEU"))])
@@ -327,13 +327,12 @@ mail(id="33-newsletter", cat=P_NEWS, mailjet=True, quand="Chaque semaine (aujour
      sign="Bonne lecture,<br><b>La rédaction d'Europe Échecs</b>")
 
 mail(id="34-promo-boutique", cat=P_BOUTIQUE, mailjet=True, quand="Opération commerciale de la boutique (un produit ou une gamme), à tous les comptes qui acceptent les e-mails d'information",
-     objet="[OBJET_PROMO]", pre="[PRE_EN_TETE_PROMO]", sur="La boutique Europe Échecs", titre="[TITRE_PROMO_1] | [TITRE_PROMO_2]",
+     objet="[OBJET_PROMO]", pre="[PRE_EN_TETE_PROMO]", sur="Le bon plan du moment", titre="[TITRE_PROMO_1] | [TITRE_PROMO_2]",
      corps=['<a href="[LIEN_PRODUIT]"><img src="[URL_IMAGE_PRODUIT]" width="536" alt="[ALT_IMAGE_PRODUIT]" style="display:block;width:100%;height:auto;border:0;border-radius:12px;margin:0 0 22px"></a>',
             para("[TEXTE_PROMO]"),
             liste(["[ARGUMENT_1]", "[ARGUMENT_2]", "[ARGUMENT_3]", "[ARGUMENT_4]"]),
             bouton("[BOUTON_PROMO]", "[LIEN_PRODUIT]"),
-            para(petit("[CONDITIONS_PROMO]"))],
-     sign="À bientôt sur la boutique,<br><b>L'équipe d'Europe Échecs</b>")
+            para(petit("[CONDITIONS_PROMO]"))])
 
 from PIL import Image as _I
 # Exemples : la newsletter du 23 novembre 2026 et l'e-mail sweat-shirts du 4 novembre 2026 (textes et images d'origine)
@@ -428,8 +427,8 @@ mail(id="41-noel-carte-cadeau", cat=P_TEMPS, mailjet=True, quand="Du 22 au 24 d�
 # Rendez-vous réguliers
 def couverture():   # couverture de la revue et sommaire, côte à côte
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 22px"><tr>'
-            f'<td width="150" valign="top" style="padding-right:18px"><a href="[LIEN_REVUE_EN_LIGNE]"><img src="[URL_COUVERTURE]" width="150" alt="Couverture du numéro [NUMERO_REVUE]" style="display:block;width:150px;height:auto;border:0;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)"></a></td>'
-            f'<td valign="top"><div style="font-family:{SANS};font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{C["em"]}">Au sommaire</div>'
+            f'<td class="m-pile" width="150" valign="top" style="padding-right:18px"><a href="[LIEN_REVUE_EN_LIGNE]"><img src="[URL_COUVERTURE]" width="150" alt="Couverture du numéro [NUMERO_REVUE]" style="display:block;width:150px;height:auto;border:0;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)"></a></td>'
+            f'<td class="m-pile" valign="top"><div style="font-family:{SANS};font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{C["em"]}">Au sommaire</div>'
             + "".join(f'<div style="margin-top:10px;font:15px/1.45 {SANS};color:{C["texte"]}">[SOMMAIRE_{i}]</div>' for i in (1, 2, 3, 4)) + '</td></tr></table>')
 mail(id="42-revue-nouveau-numero", cat=P_RDV, mailjet=True, quand="À la sortie de chaque numéro de la revue, aux abonnés qui ont la revue en ligne (Pack Intégral) ou papier" + INFO_MJ,
      objet="Le numéro [NUMERO_REVUE] de la revue est en ligne", pre="[ACCROCHE_NUMERO]", sur="La revue · numéro [NUMERO_REVUE]", titre="Le nouveau numéro | est en ligne.",

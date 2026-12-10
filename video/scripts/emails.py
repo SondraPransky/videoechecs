@@ -166,7 +166,7 @@ def nouveautes(titre, items):   # ce qui s'est passé sur la plateforme : intitu
             f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">{rows}</table></td></tr></table>')
 
 DARK = """<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>
-@media (max-width: 480px) { .m-pad { padding-left:20px !important; padding-right:20px !important; } .m-out { padding-left:0 !important; padding-right:0 !important; padding-top:0 !important; } h1 { font-size:24px !important; } }
+@media (max-width: 480px) { .m-pad { padding-left:20px !important; padding-right:20px !important; } .m-out { padding-left:0 !important; padding-right:0 !important; padding-top:0 !important; } h1 { font-size:24px !important; } .m-pile { display:block !important; width:100% !important; padding:0 !important; } .m-pile + .m-pile { padding-top:18px !important; } }
 @media (max-width: 360px) { .m-prix { font-size:25px !important; } }
 @media (prefers-color-scheme: dark) {
   body, [style*="background:#f1f0ea"] { background:#06080c !important; }
