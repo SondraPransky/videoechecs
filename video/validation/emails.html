@@ -145,8 +145,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const quand = iso => iso ? new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "";
 // Données : decisions/<fiche> = décision finale (propriétaire seulement) ; personnes/<id> = { avis: { <fiche>: {statut, note, v, maj} } }
-let SECTIONS = [], ITEMS = new Map(), DECISIONS = {}, PERSONNES = {}, NOMS = {};
-let filtre = "tout", db = null, user = null, moi = null, proprio = false, peutEcrire = true, monDocExiste = false;
+let SECTIONS = [], ITEMS = new Map(), DECISIONS = {}, PERSONNES = {}, INVITES = {}, NOMS = {};
+let filtre = "tout", db = null, user = null, moi = null, proprio = false, peutEcrire = true, monDocExiste = false, invite = false;
+// invites/<invite-prenom> = { nom, avis } : avis des personnes invitées hors de l'organisation (claude.ai ne leur donne pas d'identifiant)
+const MES = () => invite ? INVITES : PERSONNES;
 
 function etat(it) {                       // état de la fiche selon la décision finale
   const d = DECISIONS[it.id];
@@ -154,10 +156,10 @@ function etat(it) {                       // état de la fiche selon la décisio
   if ((d.v || 1) < it.v) return "nouveau";
   return d.statut;
 }
-function monAvis(id) { return (PERSONNES[moi]?.avis || {})[id] || {}; }
+function monAvis(id) { return (MES()[moi]?.avis || {})[id] || {}; }
 function avisEquipe(it) {                 // [{pid, statut, note, maj, ancien}] des autres personnes
   const out = [];
-  for (const [pid, doc] of Object.entries(PERSONNES)) {
+  for (const [pid, doc] of Object.entries({ ...PERSONNES, ...INVITES })) {
     const a = (doc.avis || {})[it.id];
     if (!a || !a.statut && !a.note) continue;
     out.push({ pid, ...a, ancien: (a.v || 1) < it.v });
@@ -248,9 +250,9 @@ function majFiche(id) {      // sans toucher à la vidéo en cours ni au texte e
 }
 function toutMaj() { ITEMS.forEach((_, id) => majFiche(id)); compte(); noms(); }
 async function noms() {      // noms et photos résolus au rendu, jamais stockés
-  if (!user) return;
-  const ids = Object.keys(PERSONNES); if (!ids.length) return;
-  NOMS = await user.profiles(ids);
+  const ids = Object.keys(PERSONNES);
+  NOMS = ids.length && user ? await user.profiles(ids) : {};
+  for (const [pid, doc] of Object.entries(INVITES)) NOMS[pid] = { name: (doc.nom || "Invité") + " (invité)", avatarUrl: "" };
   document.querySelectorAll(".equipe li[data-pid]").forEach(li => {
     const p = NOMS[li.dataset.pid]; if (!p) return;
     $(".nom", li).textContent = p.name || "Quelqu'un"; $("img", li).src = p.avatarUrl;
@@ -263,14 +265,14 @@ function enregistrer(id, patch) {
   const ancien = proprio ? (DECISIONS[id] || {}) : monAvis(id);
   const val = { statut: ancien.statut ?? null, note: ancien.note ?? "", ...patch, v: it.v, maj: new Date().toISOString() };
   if (proprio) DECISIONS[id] = val;
-  else { PERSONNES[moi] = PERSONNES[moi] || { avis: {} }; PERSONNES[moi] = { ...PERSONNES[moi], avis: { ...(PERSONNES[moi].avis || {}), [id]: val } }; }
+  else { const M = MES(); M[moi] = M[moi] || { avis: {} }; M[moi] = { ...M[moi], avis: { ...(M[moi].avis || {}), [id]: val } }; }
   majFiche(id); compte();
   if (!db || !moi) return;
   file = file.then(async () => {
     if (proprio) return db.collection("decisions").doc(id).set(val);
-    const ref = db.collection("personnes").doc(moi);
+    const ref = db.collection(invite ? "invites" : "personnes").doc(moi);
     if (monDocExiste) return ref.update({ avis: { [id]: val } });
-    await ref.set({ avis: { ...(PERSONNES[moi].avis || {}) } }); monDocExiste = true;
+    await ref.set({ ...(invite ? { nom: MES()[moi].nom || "" } : {}), avis: { ...(MES()[moi].avis || {}) } }); monDocExiste = true;
   }).catch(e => {
     if (e && e.code === "invalid_argument") { peutEcrire = false; $("#etat").textContent = "Lecture seule : ton accès à cette page ne permet pas d'enregistrer d'avis."; toutMaj(); }
     else if (el) $(".saved", el).textContent = "Échec de l'enregistrement, réessaie dans un instant.";
@@ -344,8 +346,15 @@ fetch("media/manifest.json").then(r => r.json()).then(m => {
 
 (async () => {
   [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
-  if (user) { proprio = await user.isOwner(); moi = await user.id(); if (await user.can("data.write") === false) peutEcrire = false; }
+  let peut = null;
+  if (user) { proprio = await user.isOwner(); moi = await user.id(); peut = await user.can("data.write"); if (peut === false) peutEcrire = false; }
   if (!db) { $("#etat").textContent = "Connecte-toi à claude.ai pour voir et donner les avis."; toutMaj(); return; }
+  if (!moi && !proprio && peut !== false) {          // invité hors de l'organisation : avis sous son prénom
+    let nom = ""; try { nom = localStorage.getItem("avis-prenom") || ""; } catch (e) {}
+    while (!nom) nom = await demanderPrenom();
+    invite = true; moi = "invite-" + nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    INVITES[moi] = { nom, avis: {} };
+  }
   if (!moi) peutEcrire = false;
   $("#etat").textContent = peutEcrire ? "Chargement des avis…" : "Lecture seule : tu vois les avis sans pouvoir en donner.";
   toutMaj();
@@ -357,7 +366,22 @@ fetch("media/manifest.json").then(r => r.json()).then(m => {
   }, echec);
   db.collection("personnes").onSnapshot(snap => {
     const n = {}; snap.docs.forEach(d => { n[d.id] = d.data(); }); PERSONNES = n;
-    if (moi && n[moi]) monDocExiste = true; charge(snap); toutMaj();
+    if (!invite && moi && n[moi]) monDocExiste = true; charge(snap); toutMaj();
   }, echec);
+  db.collection("invites").onSnapshot(snap => {
+    const n = {}; snap.docs.forEach(d => { n[d.id] = d.data(); });
+    if (invite && !n[moi]) n[moi] = INVITES[moi]; INVITES = n;
+    if (invite && snap.docs.some(d => d.id === moi)) monDocExiste = true; toutMaj();
+  }, () => {});
 })();
+function demanderPrenom() {     // pour un invité sans identifiant claude.ai
+  return new Promise(ok => {
+    const e = $("#etat"); e.textContent = "Tu es invité hors de l'organisation : indique ton prénom pour signer tes avis. ";
+    const i = document.createElement("input"); i.placeholder = "Prénom"; i.maxLength = 30; i.style.cssText = "font:inherit;padding:4px 8px;border:1px solid currentColor;border-radius:6px;margin:0 6px";
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Valider"; b.style.cssText = "font:inherit;padding:4px 10px;border-radius:6px;cursor:pointer";
+    const go = () => { const v = i.value.trim(); if (!v) return; try { localStorage.setItem("avis-prenom", v); } catch (x) {} ok(v); };
+    b.onclick = go; i.onkeydown = ev => { if (ev.key === "Enter") go(); };
+    e.append(i, b); i.focus();
+  });
+}
 </script>
